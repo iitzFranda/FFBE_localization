@@ -10,11 +10,19 @@
 - 简中优先采用能与目标文本键对应的国服译文。本轮缺少译文的条目显示英文。切回 English 时显示原英文。
 - 保存玩家选定的语言，下次启动时恢复。文档用 `zh-CN` 指代简体中文。实际的语言值、资源目录和保存位置由客户端当前的加载方式决定。如果现有的 `zh` 代表繁体中文，保留它原有的含义。
 
-## 实施前核对
+## v0.1.93 定位结果
 
-先在原版 `v0.1.93` 确认 Options 是否保留语言挑选入口、现有语言列表，以及语言选择如何保存。随后记录首轮各项文案实际读取的文件和文本键，检查能否复用现有的语言切换入口。
+在 Android 模拟器实测，**Options → Language Settings → Language** 能打开选择弹窗，目前只显示 English。`shared_prefs/gamedata.xml` 中当前语言为 `keylocalization_language=LANGUAGE_ENGLISH`。
 
-汉化仓库已有[把繁中文本写进英文资源路径的构建方式](../scripts/README.md)。本项目的简中模式按语言选择加载对应文本。若离线版缺少可用的切换入口，先确认兼容做法，再决定改动位置。
+- 当前安装的数据中，`files/localized_texts/en/Ver265_0ThfQQWd.dat` 包含 `MENUSETTING_LANG_TOP`、`LANGUAGE_TOP`、`LANGUAGE_ENGLISH` 和 `LANGUAGE_CHINESE`。`LANGUAGE_CHINESE` 的值是「繁體中文」，而弹窗没有对应选项。
+- `game-assets.apk` 里的 `assets/cpk/layout.cpk` 包含 `layout_menu_setting_*.csv`。检查的 Options 页面布局记录了滚动区域和各设置区块的位置，未定义语言候选项。`assets/cpk/en/sd/resources/resources_pretutorial.cpk` 的 `menu.plist` 已包含英文和繁中语言按钮的贴图。
+- 游戏仓库的 `source/exvius/title_menu.js` 引用了 `MenuSettingScene::initialize()`，可作为定位设置场景的线索。当前发布包内的客户端逻辑需从 `lib/arm64-v8a/libgame.so` 确认，公开仓库未找到生成该弹窗候选项的源码。
+
+## 语言按钮接入点
+
+对 `ffbe-offline/release/exvius-offline-v0.1.93.apk`（versionCode `9133`）的 `lib/arm64-v8a/libgame.so` 进行只读定位。从 `MenuSettingScene::initialize()` 或 `MENUSETTING_LANG_TOP`、`LANGUAGE_TOP` 的引用追到打开 Language 弹窗、添加 English 按钮及处理点击的位置。找出当前只生成 English 的条件，确认候选项来自客户端列表、配置或本地资源可用性，并核对选中后写入的语言值及加载目录。记录函数名或模块内偏移和对应证据。
+
+首个可运行版本在现有弹窗增加可点击的「简体中文」。English 和简中应能分别选中并保存为不同的语言值。文案与字形覆盖按后续验收项逐步补齐。
 
 ## 模拟器验收
 
