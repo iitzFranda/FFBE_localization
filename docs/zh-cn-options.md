@@ -16,11 +16,23 @@
 
 - 当前安装的数据中，`files/localized_texts/en/Ver265_0ThfQQWd.dat` 包含 `MENUSETTING_LANG_TOP`、`LANGUAGE_TOP`、`LANGUAGE_ENGLISH` 和 `LANGUAGE_CHINESE`。`LANGUAGE_CHINESE` 的值是「繁體中文」，而弹窗没有对应选项。
 - `game-assets.apk` 里的 `assets/cpk/layout.cpk` 包含 `layout_menu_setting_*.csv`。检查的 Options 页面布局记录了滚动区域和各设置区块的位置，未定义语言候选项。`assets/cpk/en/sd/resources/resources_pretutorial.cpk` 的 `menu.plist` 已包含英文和繁中语言按钮的贴图。
-- 游戏仓库的 `source/exvius/title_menu.js` 引用了 `MenuSettingScene::initialize()`，可作为定位设置场景的线索。当前发布包内的客户端逻辑需从 `lib/arm64-v8a/libgame.so` 确认，公开仓库未找到生成该弹窗候选项的源码。
+- 模拟器的 `files/exvius/diagnostics/native-current.log` 在打开弹窗时记录了 `Current Scene=LanguageSelectPopup`。
 
 ## 语言按钮接入点
 
-对 `ffbe-offline/release/exvius-offline-v0.1.93.apk`（versionCode `9133`）的 `lib/arm64-v8a/libgame.so` 进行只读定位。从 `MenuSettingScene::initialize()` 或 `MENUSETTING_LANG_TOP`、`LANGUAGE_TOP` 的引用追到打开 Language 弹窗、添加 English 按钮及处理点击的位置。找出当前只生成 English 的条件，确认候选项来自客户端列表、配置或本地资源可用性，并核对选中后写入的语言值及加载目录。记录函数名或模块内偏移和对应证据。
+以下地址对应 `ffbe-offline/release/exvius-offline-v0.1.93.apk`（versionCode `9133`）的 `lib/arm64-v8a/libgame.so`，使用该文件的 ELF 虚拟地址。库的 SHA-256 为 `dc5ca54ba0fce486b52a2367aaf73a7d04ef6c69e269dcbc3b9baabc20f8d2aa`。
+
+| 位置 | 地址 | 作用 |
+| --- | --- | --- |
+| 内置 `GameSettingRequest` 回包中的 `P_GS_ACTIVE_LANGUAGES` | `0x043337F9`（值的文件偏移 `0x03DBF7F9`） | 当前值为 `en`。离线回包在 `0x0417C5DC` 从内置表读取设置。 |
+| `GameSettingResponse::readParam()` | `0x01986328`（匹配键的位置） | 将名单交给 `GameSettingInfo::setActiveLanguageList()`。 |
+| `GameSettingInfo::getActiveLanguages()` | `0x01E2064C` | 用 `:` 拆分名单，查找已注册的语言代码。 |
+| `LanguageSelectPopup::initialize()` | `0x02323860` | 取名单，为每个候选项创建按钮。 |
+| `LocalizationEnum` 构造函数 | `0x01A61058` | 注册语言及其文本标识、资源后缀和按钮贴图。其中 `zh` 是已有的繁中项。 |
+| `LanguageConfirmPopup::onConfirmOk()` | `0x02323338` | 设置当前语言，调用 `LocalizationManager::onLanguageChanged()`，刷新主文本。 |
+| `LocalizationManager::onLanguageChanged()` | `0x01A3EB60` | 保存 `localization_language`，对应 Android 上的 `keylocalization_language`。 |
+
+在现有弹窗增加简中时，先接入独立的简中语言定义和资源，再把其语言代码加入离线回包的名单。原生弹窗和确认流程可以复用。`en:zh` 对应 English 和已有的繁體中文。直接把未注册的 `zh-CN` 写入名单时，客户端会跳过该项。
 
 首个可运行版本在现有弹窗增加可点击的「简体中文」。English 和简中应能分别选中并保存为不同的语言值。文案与字形覆盖按后续验收项逐步补齐。
 
