@@ -63,3 +63,26 @@
 构建时加 `--navigation-text ../FFBE_localization/locales/zh-CN/navigation.json`。这份词表覆盖底栏六项、上方的等级和体力、主菜单，以及各一级页的常用标题和入口。底栏图标、触控范围和召唤标签的选中状态沿用客户端原有逻辑。界面标签按当前语言读取，存档中的页面筛选值和活动编号沿用原值。
 
 已在 `FFBE_ZH_CN_TEST` 点开六个底栏页面和主菜单，核对首页「世界」入口、召唤标签和赛季下拉，并在第 1 季和第 4 季之间切换。通过设置切换回 English 后，一级界面恢复英文。
+
+## 主线剧情简中
+
+主线剧情正文来自 `common_lang/sd/event` 与 `common_lang/sd/map` 下 CPK 里的 `*_event_text_sg.txt`、`*_map_text_sg.txt` 和 `*_teller_sg.txt`。国服 APK 在同一行的第 3 个 `^` 字段提供简中文本。构建时把这列抄到固件行的**行尾第 10 列**（`^` 字段下标 9），英文、繁中和其它语言列保持不变。
+
+`build_zh_cn_preview.py --story-column 8` 让 `LANGUAGE_SIMPLIFIED_CHINESE` 的剧情文本列指向追加列。同一补丁在选中列缺失时回退到英文列，因此未处理过的 CPK 不会显示 `MAP_TEXT_*` 键。角色说话人名单固定读英文列，避免简中模式下出现 `MAP_TELLER_*` 键。两处修改都只在简中语言生效或只影响剧情文本列，不改变 English 的选择列。
+
+剧情数据用下面的命令在本地处理。`--cn-apk` 指向国服 APK；`--source-root` 是已下载数据中 `common_lang/...` 的本地镜像；`--output-root` 只存补丁后的 CPK，均不提交。
+
+```powershell
+python FFBE_localization/scripts/patch_story_zh_cn.py `
+  --cn-apk <国服 APK> `
+  --source-root <本地 common_lang 镜像> `
+  --output-root <补丁输出目录>
+```
+
+默认处理主线路场景目录（`event/11`…`event/92`、`event/sub*`、`event/floor*`）和 `map/11`，只取以 `1` 开头的 9 位以上场景 ID。`--dir` 可重复追加其它目录。输出目录的 `report.json` 记录每个 CPK 的译文数、回退数、缺口和回退行。
+
+用 `ffbe-offline/source/exvius/deploy_zh_cn_story.py --patch-root <补丁输出目录>` 把补丁 CPK 写进已 root 的测试模拟器，脚本会先把原 CPK 备份到 `/data/local/tmp/zh_cn_story_original.tar`。构建 APK 时加 `--story-column 8`，安装后重启游戏。
+
+2026-12-08 的本地素材结果：614 个主线路场景目标，605 个成功写入；12,343 行剧情，12,287 行有国服简中（99.5%），56 行回退英文。8 个场景在国服 APK 中没有对应 CPK，1 个场景没有 `_sg` 行。`map/11` 以外的地图包在国服 APK 中没有对应资源，正文回退英文。战斗脚本对白和角色名来自 MST/服务器文本，不在这批 CPK 内，仍显示英文或原文。`zh`（繁體中文）的列和资源没有改动。
+
+已在 `FFBE_ZH_CN_TEST` 用新的语言列实播验收：新游戏序章的水晶场景、Earth Shrine 入口场景和 Latius Woods 前的对白显示简中；同一行切到 English 后显示原文。截图和录像保存在本地 `local-assets/zh-cn-options/test/story/`，不提交。

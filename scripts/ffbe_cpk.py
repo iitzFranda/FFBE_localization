@@ -506,6 +506,144 @@ def patch_cpk_sg_text(
     return bytes(out_cpk), t_zh, t_id, t_glob
 
 
+_PLACEHOLDER_RE = re.compile(r"%\([^)]+\)[sd]|%\d+\$[sd]|%[sd]|\{[^{}]*\}")
+_SG_RECORD_RE = re.compile(r"^\d+\^")
+
+
+def iter_sg_records(text: str) -> list[tuple[str, str]]:
+    """
+    按逻辑行拆分 _sg.txt 文本，返回 [(正文, 行尾符), ...]。
+
+    少数译文的字段内含真实换行，物理行并不总是以「行ID^」开头。
+    这里把不以数字行ID开头的物理行并回上一条记录，保留原始字节顺序。
+    """
+    records: list[list[str]] = []
+    for line in text.splitlines(keepends=True):
+        if line.endswith("\r\n"):
+            body, eol = line[:-2], "\r\n"
+        elif line.endswith("\n") or line.endswith("\r"):
+            body, eol = line[:-1], line[-1]
+        else:
+            body, eol = line, ""
+        if _SG_RECORD_RE.match(body) or not records:
+            records.append([body, eol])
+        else:
+            records[-1][0] += records[-1][1] + body
+            records[-1][1] = eol
+    return [(body, eol) for body, eol in records]
+
+
+def to_fullwidth_display(text: str) -> str:
+    """
+    将半角字母、数字和标点转换为全角，用于简中译文的显示文本。
+
+    空白、换行、控制标签（<...>）和占位符（%s、%1$s、{0} 等）原样保留。
+    """
+    out: list[str] = []
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == "<":
+            end = text.find(">", i + 1)
+            if end != -1:
+                out.append(text[i : end + 1])
+                i = end + 1
+                continue
+        match = _PLACEHOLDER_RE.match(text, i)
+        if match:
+            out.append(match.group(0))
+            i = match.end()
+            continue
+        code = ord(ch)
+        out.append(chr(code + 0xFEE0) if 0x21 <= code <= 0x7E else ch)
+        i += 1
+    return "".join(out)
+
+
+def patch_cpk_sg_zh_cn_column(
+    raw: bytes,
+    cn_rows: dict[str, dict[str, str]],
+    column: int = 9,
+) -> tuple[bytes, dict[str, int]]:
+    """
+    在 CPK 的每个 _sg.txt 行尾追加一列简中译文（原地修补字节流）。
+
+    Args:
+        raw     : CPK 原始字节。
+        cn_rows : { sg文件名 -> { 行ID -> 国服简中文本 } }。
+        column  : 追加列在 ^ 分隔字段中的下标（0 为行ID，1 为英文，默认 9）。
+
+    Returns:
+        (新CPK字节, 统计字典)。没有 _sg.txt 条目时返回原始 raw。
+    """
+    stats = {"rows": 0, "translated": 0, "fallback": 0, "entries": 0, "changed": False}
+    try:
+        parser = _TocParser(raw)
+    except Exception:
+        return raw, stats
+
+    out_cpk = bytearray(raw)
+    rows_by_file = cn_rows or {}
+
+    for fn, plain, fsize_pos, exsize_pos, foff_pos, fsize_dt, exsize_dt, foff_dt in parser.sg_entries():
+        text = plain.decode("utf-8", "replace")
+        translations = rows_by_file.get(fn, {})
+        out_lines: list[str] = []
+        translated = fallback = 0
+
+        for body, eol in iter_sg_records(text):
+            if "^" not in body:
+                out_lines.append(body + eol)
+                continue
+            parts = body.split("^")
+            if len(parts) < 3:
+                out_lines.append(body + eol)
+                continue
+
+            row_id = parts[0]
+            base = parts[:column]
+            if len(base) < column:
+                base.extend([""] * (column - len(base)))
+            zh = translations.get(row_id, "")
+            if zh.strip():
+                base.append(to_fullwidth_display(zh))
+                translated += 1
+            else:
+                base.append(base[1])
+                fallback += 1
+            out_lines.append("^".join(base) + eol)
+
+        if translated + fallback == 0:
+            continue
+
+        new_plain = "".join(out_lines).encode("utf-8")
+        pad = (16 - (len(out_cpk) % 16)) % 16
+        if pad:
+            out_cpk.extend(b"\x00" * pad)
+        new_rel_off = len(out_cpk) - parser.toc_idx
+        out_cpk.extend(new_plain)
+
+        _TocParser.write_int(fsize_dt, parser.toc, fsize_pos, len(new_plain))
+        _TocParser.write_int(exsize_dt, parser.toc, exsize_pos, len(new_plain))
+        _TocParser.write_int(foff_dt, parser.toc, foff_pos, new_rel_off)
+
+        stats["entries"] += 1
+        stats["rows"] += translated + fallback
+        stats["translated"] += translated
+        stats["fallback"] += fallback
+        stats["changed"] = True
+
+    if not stats["changed"]:
+        return raw, stats
+
+    new_toc = xor_utf(bytes(parser.toc)) if parser.was_enc else bytes(parser.toc)
+    if len(new_toc) != parser.toc_sz:
+        return raw, {"rows": 0, "translated": 0, "fallback": 0, "entries": 0, "changed": False}
+
+    out_cpk[parser.toc_idx + 16 : parser.toc_idx + 16 + parser.toc_sz] = new_toc
+    return bytes(out_cpk), stats
+
+
 def _extract_cpk_entries(
     path: Path,
     resolve_key,
