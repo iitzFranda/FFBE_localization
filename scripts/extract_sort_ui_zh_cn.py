@@ -9,7 +9,7 @@ import plistlib
 import tempfile
 import zipfile
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from ffbe_cpk import extract_files_from_cpk, list_cpk_filenames, parse_plist_frame_rect
 
@@ -239,8 +239,18 @@ def fit_companion_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Image |
     return fit_frame(tile, size)
 
 
+def keep_home_equipment_badge(tile: Image.Image, original: Image.Image) -> Image.Image:
+    # The offline client draws the changing count over this circle.
+    box = (76, 18, 110, 52)
+    badge = original.crop(box)
+    mask = Image.new("L", badge.size)
+    ImageDraw.Draw(mask).ellipse((0, 0, badge.width - 1, badge.height - 1), fill=255)
+    tile.paste(badge, box[:2], mask)
+    return tile
+
+
 def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
-                      cn_atlas=None, aliases=None, fit=fit_frame, restore_source=False):
+                      cn_atlas=None, aliases=None, fit=fit_frame, restore_source=False, compose=None):
     en_frames, en_image = read_atlas(en_cpk, atlas)
     cn_frames, cn_image = read_atlas(cn_cpk, cn_atlas or atlas)
     for names in frame_groups:
@@ -266,8 +276,11 @@ def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
         if len(pairs) != len(names):
             continue
         for key, old, cn_tile in pairs:
+            original = crop_frame(en_image, old)
+            if compose:
+                cn_tile = compose(cn_tile, original)
             metadata[key] = {"rect": old, "atlas": en_image.size}
-            bundle.writestr(f"en/{key}.rgba", premultiplied_rgba(crop_frame(en_image, old)))
+            bundle.writestr(f"en/{key}.rgba", premultiplied_rgba(original))
             bundle.writestr(f"cn/{key}.rgba", premultiplied_rgba(cn_tile))
 
 
@@ -313,6 +326,12 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
                 unit_atlas_files = list_cpk_filenames(en_unit_cpk)
+                if {"mypage_ext3.plist", "mypage_ext3.png"} <= unit_atlas_files & cn_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext3",
+                                      [("mypage_icon_dailyreward1.png", "mypage_icon_dailyreward2.png")])
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext3",
+                                      [("mypage_icon_eg1.png", "mypage_icon_eg2.png")],
+                                      compose=keep_home_equipment_badge)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [*((f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS),
                                    *((label,) for label in UNIT_MENU_LABELS),
@@ -339,8 +358,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   [(label,) for label in BATTLE_NUMBER_LABELS], restore_source=True)
                 if {"quest2.plist", "quest2.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest2",
-                                      [tuple(f"quest_tab_{tab}_{state}.png" for state in (1, 2))
-                                       for tab in COMPANION_TABS], fit=fit_companion_tab)
+                                      [*(tuple(f"quest_tab_{tab}_{state}.png" for state in (1, 2))
+                                         for tab in COMPANION_TABS),
+                                       ("rule_icon1.png", "rule_icon2.png")], fit=fit_companion_tab)
                 if {"create_ext2.plist", "create_ext2.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "create_ext2",
                                       [*((f"largebutton_label_create{kind}.png",) for kind in CRAFT_TYPES),
