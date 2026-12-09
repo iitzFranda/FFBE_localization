@@ -24,6 +24,12 @@ EXACT_CONDITIONS = {
     "No continues": "38",
     "Complete the quest": "68",
 }
+ELEMENTS = (
+    ("fire", "FIRE"), ("ice", "ICE"), ("lightning", "THUNDER"), ("water", "WATER"),
+    ("wind", "WIND"), ("earth", "EARTH"), ("light", "LIGHT"), ("dark", "DARK"),
+)
+ELEMENT_CONDITION = "CHALLENGE_COND_26"
+ELEMENT_LABEL_PREFIX = "SUMMON_BEAST_BOARD_RESIST_ELEMENT_"
 TITLE_PREFIX = "MST_CHALLENGE_NAME_"
 CHALLENGE_ID = "V36ygRYs"
 CHALLENGE_CONDITION = "Pzn5h0Ga"
@@ -36,6 +42,7 @@ def ndjson(path: Path):
 
 def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
     wanted = {f"CHALLENGE_COND_{condition}" for condition in EXACT_CONDITIONS.values()}
+    wanted |= {ELEMENT_CONDITION, *(ELEMENT_LABEL_PREFIX + key for _, key in ELEMENTS)}
     original_labels = defaultdict(set)
     with zipfile.ZipFile(cn_apk) as apk:
         source = apk.read("assets/cpk/Localized_Texts/text_Text_En.csv").decode("utf-8-sig")
@@ -45,8 +52,19 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
             original_labels[fields[0]].add(fields[2])
     if any(len(original_labels[key]) != 1 for key in wanted):
         raise ValueError("The mainland APK has missing or ambiguous common challenge labels")
-    labels = {key.removeprefix("CHALLENGE_COND_"): to_fullwidth_display(next(iter(values)))
-              for key, values in original_labels.items()}
+    labels = {key: next(iter(values)) for key, values in original_labels.items()}
+    rules = {english: (condition, labels[f"CHALLENGE_COND_{condition}"])
+             for english, condition in EXACT_CONDITIONS.items()}
+    element_slot = "属性攻击(指定属性)"
+    template = labels[ELEMENT_CONDITION]
+    if template.count(element_slot) != 1:
+        raise ValueError("Unexpected mainland elemental challenge label")
+    for element_id, (english, key) in enumerate(ELEMENTS, start=1):
+        resistance = labels[ELEMENT_LABEL_PREFIX + key]
+        if not resistance.endswith("属性耐性"):
+            raise ValueError(f"Unexpected mainland element label: {key}")
+        title = template.replace(element_slot, resistance.removesuffix("耐性") + "攻击")
+        rules[f"Deal {english} damage to an enemy"] = (f"26:{element_id}", title)
 
     conditions, titles = defaultdict(set), defaultdict(set)
     for row in ndjson(master):
@@ -59,9 +77,11 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
     for key, english in titles.items():
         if len(english) != 1:
             continue
-        condition = EXACT_CONDITIONS.get(next(iter(english)))
-        if condition is not None and conditions[key.removeprefix(TITLE_PREFIX)] == {condition}:
-            catalog[key] = labels[condition]
+        rule = rules.get(next(iter(english)))
+        if rule is not None:
+            condition, title = rule
+            if conditions[key.removeprefix(TITLE_PREFIX)] == {condition}:
+                catalog[key] = to_fullwidth_display(title)
     return catalog
 
 
