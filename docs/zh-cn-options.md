@@ -106,6 +106,8 @@ APK 构建器通过 `--unit-ui locales/zh-CN/unit-ui.json` 读取兵员页签、
 
 道具、素材、装备和能力列表的标题、空列表提示和排序标题取自国服 APK 的 `assets/cpk/Localized_Texts/text_Text_En.csv`。列表按钮文案以国服 `resources_pretutorial.cpk` 中的 `common_ext2` 图集为准。简中以外的语言及未匹配项继续读取客户端原文。
 
+装备和能力筛选里的稀有度、种类、种别、元素与状态异常分组，以及更换装备时的「可否装备」，按对应文本键复用同一份国服词表。
+
 排序筛选面板使用国服 `resources.cpk` 中可与 r39 对齐的图块。提取器要求两种按钮状态均能按资源名匹配。国服图块宽一像素时，只裁掉全透明的那一列。缺失或无法对齐的按钮继续使用原图。
 
 ```powershell
