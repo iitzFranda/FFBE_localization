@@ -140,6 +140,6 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 把生成的 ZIP 通过 `--ui-sprites` 传给 APK 构建器。`--sort-sprites` 是同一参数的旧名称。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
 
-挑战面板的页签和达成标记同样从国服图集提取，报酬标题和货币名取自国服文本表。用 `build_challenge_zh_cn.py --cn-apk <国服 APK> --master <F_CHALLENGE_MST.ndjson> --names <F_TEXT_CHALLENGE_NAME.ndjson> --mst-text <已有主词表> --output <新的本地主词表>` 加入常见挑战。脚本要求 r39 的任务编号、完整条件和英文标题一致。八种指定属性攻击使用国服条件和属性名称组合，逐条核对元素编号。其他带参数、区服专属或无法核对的条件沿用英文。将新的本地主词表传给 APK 构建器的 `--mst-text`。
+挑战面板的页签和达成标记同样从国服图集提取，报酬标题和货币名取自国服文本表。用 `build_challenge_zh_cn.py --cn-apk <国服 APK> --master <F_CHALLENGE_MST.ndjson> --names <F_TEXT_CHALLENGE_NAME.ndjson> --mst-text <已有主词表> --output <新的本地主词表>` 加入常见挑战。脚本要求 r39 的任务编号、完整条件和英文标题一致。指定属性和魔法种类逐条核对编号。使用次数和总回合数逐条核对上下限。具体波次回合、区服专属或无法核对的其他条件沿用英文。将新的本地主词表传给 APK 构建器的 `--mst-text`。
 
 用 `build_unit_item_zh_cn.py` 将 r39 本地 `text_decoded` 目录（`--base`）与封存国际服的繁中 `localized_texts/zh` 目录（`--reference`）对齐。传入基准 `--apk` 以读取清单，用 `--output` 生成本地 JSON，再传给 APK 构建器的 `--mst-text`。保留原版英文、控制标签和占位符，编号相同且原英文一致的唯一匹配可进入词库。构建需要 `cryptography` 和 `opencc-python-reimplemented`。

@@ -30,6 +30,20 @@ ELEMENTS = (
 )
 ELEMENT_CONDITION = "CHALLENGE_COND_26"
 ELEMENT_LABEL_PREFIX = "SUMMON_BEAST_BOARD_RESIST_ELEMENT_"
+MAGIC_KINDS = ("white", "black", "green", "blue")
+# Minimum-use predicates store an exclusive lower bound. Maximums and total
+# turn limits store the displayed inclusive bound.
+COUNT_RULES = {
+    "39": ("Use {count} or more items", 1, "以上"),
+    "40": ("Use no more than {count} items", 0, "以下"),
+    "41": ("Use magic {count} or more times", 1, "以上"),
+    "42": ("Use magic no more than {count} times", 0, "以下"),
+    "45": ("Evoke an esper {count} times or more", 1, "以上"),
+    "46": ("Evoke an esper no more than {count} times", 0, "以下"),
+    "49": ("Use {count} or more limit bursts", 1, "以上"),
+    "50": ("Use no more than {count} limit bursts", 0, "以下"),
+    "73": ("Clear within {count} turns", 0, "以下"),
+}
 TITLE_PREFIX = "MST_CHALLENGE_NAME_"
 CHALLENGE_ID = "V36ygRYs"
 CHALLENGE_CONDITION = "Pzn5h0Ga"
@@ -41,8 +55,10 @@ def ndjson(path: Path):
 
 
 def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
-    wanted = {f"CHALLENGE_COND_{condition}" for condition in EXACT_CONDITIONS.values()}
+    codes = {*EXACT_CONDITIONS.values(), *COUNT_RULES, "13"}
+    wanted = {f"CHALLENGE_COND_{condition}" for condition in codes}
     wanted |= {ELEMENT_CONDITION, *(ELEMENT_LABEL_PREFIX + key for _, key in ELEMENTS)}
+    wanted |= {f"UNIT_SORT_MAGIC_LV_{kind.upper()}" for kind in MAGIC_KINDS}
     original_labels = defaultdict(set)
     with zipfile.ZipFile(cn_apk) as apk:
         source = apk.read("assets/cpk/Localized_Texts/text_Text_En.csv").decode("utf-8-sig")
@@ -65,10 +81,33 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
             raise ValueError(f"Unexpected mainland element label: {key}")
         title = template.replace(element_slot, resistance.removesuffix("耐性") + "攻击")
         rules[f"Deal {english} damage to an enemy"] = (f"26:{element_id}", title)
+    magic_slot = "魔法(指定种类)"
+    template = labels["CHALLENGE_COND_13"]
+    if template.count(magic_slot) != 1:
+        raise ValueError("Unexpected mainland magic-kind challenge label")
+    for kind_id, kind in enumerate(MAGIC_KINDS, start=1):
+        level_label = labels[f"UNIT_SORT_MAGIC_LV_{kind.upper()}"]
+        if not level_label.endswith("魔法等级"):
+            raise ValueError(f"Unexpected mainland magic-kind label: {kind}")
+        rules[f"Use {kind} magic"] = (f"13:{kind_id}", template.replace(magic_slot, level_label.removesuffix("等级")))
 
     conditions, titles = defaultdict(set), defaultdict(set)
     for row in ndjson(master):
         conditions[str(row[CHALLENGE_ID])].add(str(row[CHALLENGE_CONDITION]))
+    for values in conditions.values():
+        if len(values) != 1:
+            continue
+        condition = next(iter(values))
+        code, _, argument = condition.partition(":")
+        if code not in COUNT_RULES or not (argument.isascii() and argument.isdecimal()):
+            continue
+        english, offset, bound = COUNT_RULES[code]
+        count = int(argument) + offset
+        template = labels[f"CHALLENGE_COND_{code}"]
+        if template.count(f"({bound})") != 1:
+            raise ValueError(f"Unexpected mainland count challenge label: {code}")
+        title = template.replace(f"({bound})", f"({count}{bound})")
+        rules[english.format(count=count)] = (condition, title)
     for row in ndjson(names):
         key, values = row["key"], row["v"]
         if key.startswith(TITLE_PREFIX) and values:
