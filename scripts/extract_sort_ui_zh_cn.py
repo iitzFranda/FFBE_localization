@@ -104,6 +104,10 @@ RAID_UI_LABELS = (
         "full", "hp", "info", "levelbonus", "lv", "orbcost", "orbcost_large", "stamina_large",
     )),
 )
+SUMMON_BUTTONS = (
+    "a_default", "a_multi", "c_default", "c_multi", "n", "n2", "n_default_l",
+    "n_default_r", "r", "r_default_l", "r_default_r", "r_ticket",
+)
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 VORTEX_TABS = ("event", "training", "special", "enemy")
@@ -195,6 +199,27 @@ def write_vortex_title(bundle, metadata, english_pack, chinese_pack):
     metadata[key] = {"rect": english[1], "atlas": english[0].size}
     for language, (image, rect) in (("en", english), ("cn", chinese)):
         bundle.writestr(f"{language}/{key}.rgba", premultiplied_rgba(crop_frame(image, rect)))
+
+
+def write_summon_buttons(bundle, metadata, english_pack, chinese_pack):
+    pairs = [tuple(f"gacha_btn_{stem}_{state}.png" for state in (1, 2)) for stem in SUMMON_BUTTONS]
+    targets = {key for pair in pairs for key in pair}
+    packs = {locale: extract_files_from_cpk(pack, targets)
+             for locale, pack in (("en", english_pack), ("cn", chinese_pack))}
+    for pair in pairs:
+        tiles = {}
+        for locale, files in packs.items():
+            for key in pair:
+                if key not in files:
+                    continue
+                with Image.open(io.BytesIO(files[key])) as image:
+                    if image.size == (304, 136):
+                        tiles[locale, key] = premultiplied_rgba(image.convert("RGBA"))
+        if len(tiles) != 4:
+            continue
+        for (locale, key), tile in tiles.items():
+            metadata[key] = {"rect": (0, 0, 304, 136), "atlas": (304, 136)}
+            bundle.writestr(f"{locale}/{key}.rgba", tile)
 
 
 def crop_frame(image: Image.Image, rect: tuple[int, int, int, int]) -> Image.Image:
@@ -341,13 +366,17 @@ def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
 
 
 def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | None = None,
-                  en_prompt_cpk: Path | None = None) -> None:
+                  en_prompt_cpk: Path | None = None, en_summon_cpk: Path | None = None) -> None:
     with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(cn_apk) as cn:
         cn_cpk = Path(work) / "resources.cpk"
         cn_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources.cpk"))
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             metadata = {}
+            if en_summon_cpk:
+                cn_summon = Path(work) / "gacha1.cpk"
+                cn_summon.write_bytes(cn.read("assets/cpk/zh/sd/gacha/gacha1.cpk"))
+                write_summon_buttons(bundle, metadata, en_summon_cpk, cn_summon)
             special_resource = "assets/cpk/zh/sd/resources/resources_special.cpk"
             if special_resource in cn.namelist() and "home_animation.ssbp" in list_cpk_filenames(en_cpk):
                 cn_special = Path(work) / "resources_special.cpk"
@@ -480,6 +509,7 @@ if __name__ == "__main__":
     parser.add_argument("--en-cpk", type=Path, required=True)
     parser.add_argument("--en-unit-cpk", type=Path, help="r39 English Ver162_resources_tutorial.cpk for unit and battle UI")
     parser.add_argument("--en-prompt-cpk", type=Path, help="r39 English Ver112_resources_pretutorial.cpk for prompt labels")
+    parser.add_argument("--en-summon-cpk", type=Path, help="r39 English Ver58_gacha1.cpk for summon buttons")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    extract_tiles(args.cn_apk, args.en_cpk, args.output, args.en_unit_cpk, args.en_prompt_cpk)
+    extract_tiles(args.cn_apk, args.en_cpk, args.output, args.en_unit_cpk, args.en_prompt_cpk, args.en_summon_cpk)
