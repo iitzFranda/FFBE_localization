@@ -10,9 +10,9 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-from build_cn_archive_zh_cn import match_text
+from build_cn_archive_zh_cn import base_table, match_text
 from build_cn_quest_names import tables, unique_rows
-from ffbe_utils import load_manifest_cache_from_paths
+from ffbe_utils import get_latest_files, load_manifest_cache_from_paths
 
 
 MASTER = "4b6NcpLo"
@@ -66,6 +66,7 @@ def main() -> None:
     parser.add_argument("--base", type=Path, required=True, help="Installed special quest master and English DAT directory")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing master-text JSON")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--details-output", type=Path, help="Local bilingual data for the offline detail page")
     args = parser.parse_args()
 
     manifest = load_manifest_cache_from_paths(args.manifest)
@@ -80,6 +81,15 @@ def main() -> None:
     args.output.write_text(
         json.dumps(catalog | names, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8"
     )
+    if args.details_output:
+        _, original_path = get_latest_files(args.base)[TEXT]
+        originals = quest_text(base_table(original_path, manifest[TEXT]), 1)
+        english = {key: next(iter(values)) for key, values in originals.items()
+                   if CHALLENGE.fullmatch(key) and len(values) == 1}
+        details = {"en": english, "zh-CN": {key: names[key] for key in english if key in names}}
+        args.details_output.parent.mkdir(parents=True, exist_ok=True)
+        args.details_output.write_text(json.dumps(details, ensure_ascii=False, sort_keys=True) + "\n",
+                                       encoding="utf-8")
     print(f"{len(names)} matched special quest entries")
 
 

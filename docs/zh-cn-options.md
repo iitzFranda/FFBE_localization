@@ -136,6 +136,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 用 `build_cn_special_quests.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 任务 DAT 目录> --mst-text <已有主词表> --output <新的本地主词表>` 加入匹配的新手等任务的名称和说明。DAT 目录需要 `files/mst` 下的 `Ver140_4b6NcpLo.dat` 和 `files/localized_texts/en` 下的 `Ver56_hge62ssc.dat`。按任务分组、编号、排序、条件、目标、进度和报酬交叉确认。两服条件或报酬有差异的条目沿用英文。任务的「详细」「领取报酬」图块来自国服 `mission` 图集。
 
+增加 `--details-output <本地详情 JSON>` 生成详情页所用的双语数据。构建测试 APK 时将同一文件传给 `build_zh_cn_preview.py --quest-details`。打开任务的「详细」后，页面在本地按任务编号和当前语种读取标题、达成条件及说明，缺少简中文案的字段显示英文。
+
 「区域数」「关卡数」和等级免体力提示也沿用国服 `quest_ext3` 图集。简中模式将客户端绘制的等级数字移到国服图块预留的位置，并按该位置缩放。
 
 土之神殿和拉迪乌斯之森的名称来自国服剧情 `111010202`，用同一剧情行的国际服对白核对。格兰谢尔特城内、芙兰街道和雷吉奥斯丘陵来自国服解锁提示。「小鬼住处」「王座前」「盗贼大本营」按 r39 的具体关卡键登记，缺少对应国服名称的关卡仍使用英文。
