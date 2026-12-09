@@ -10,6 +10,7 @@ import re
 import zipfile
 
 from build_cn_archive_zh_cn import cn_table, match_text, record_names
+from build_cn_monster_text import BATTLE_PREFIX
 from build_cn_quest_names import build_names as build_quest_names, unique_rows
 from ffbe_cpk import to_fullwidth_display
 from ffbe_utils import load_manifest_cache_from_paths
@@ -49,6 +50,11 @@ COUNT_RULES = {
     "50": ("Use no more than {count} limit bursts", 0, "以下"),
     "73": ("Clear within {count} turns", 0, "以下"),
 }
+FINISH_METHODS = {
+    "4": "item", "15": "magic", "18": "a limit burst", "23": "ability", "32": "an esper",
+}
+FINISH_CONDITION = re.compile(r"([0-9]+):[0-9]+:([0-9]+):1")
+MONSTER_KEY = re.compile(rf"{BATTLE_PREFIX}[0-9]+")
 TITLE_PREFIX = "MST_CHALLENGE_NAME_"
 CHALLENGE_ID = "V36ygRYs"
 CHALLENGE_CONDITION = "Pzn5h0Ga"
@@ -62,11 +68,7 @@ def ndjson(path: Path):
         yield from map(json.loads, source)
 
 
-def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
-    codes = {*EXACT_CONDITIONS.values(), *COUNT_RULES, "13"}
-    wanted = {f"CHALLENGE_COND_{condition}" for condition in codes}
-    wanted |= {ELEMENT_CONDITION, *(ELEMENT_LABEL_PREFIX + key for _, key in ELEMENTS)}
-    wanted |= {f"UNIT_SORT_MAGIC_LV_{kind.upper()}" for kind in MAGIC_KINDS}
+def read_official_labels(cn_apk: Path, wanted: set[str]) -> dict[str, str]:
     original_labels = defaultdict(set)
     with zipfile.ZipFile(cn_apk) as apk:
         source = apk.read("assets/cpk/Localized_Texts/text_Text_En.csv").decode("utf-8-sig")
@@ -76,7 +78,15 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
             original_labels[fields[0]].add(fields[2])
     if any(len(original_labels[key]) != 1 for key in wanted):
         raise ValueError("The mainland APK has missing or ambiguous common challenge labels")
-    labels = {key: next(iter(values)) for key, values in original_labels.items()}
+    return {key: next(iter(values)) for key, values in original_labels.items()}
+
+
+def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
+    codes = {*EXACT_CONDITIONS.values(), *COUNT_RULES, "13"}
+    wanted = {f"CHALLENGE_COND_{condition}" for condition in codes}
+    wanted |= {ELEMENT_CONDITION, *(ELEMENT_LABEL_PREFIX + key for _, key in ELEMENTS)}
+    wanted |= {f"UNIT_SORT_MAGIC_LV_{kind.upper()}" for kind in MAGIC_KINDS}
+    labels = read_official_labels(cn_apk, wanted)
     rules = {english: (condition, labels[f"CHALLENGE_COND_{condition}"])
              for english, condition in EXACT_CONDITIONS.items()}
     element_slot = "属性攻击(指定属性)"
@@ -132,6 +142,40 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
     return catalog
 
 
+def build_finish_catalog(cn_apk: Path, master: Path, names: Path, monster_names: Path,
+                         existing: dict[str, str]) -> dict[str, str]:
+    labels = read_official_labels(cn_apk, {f"CHALLENGE_COND_{code}" for code in FINISH_METHODS})
+    names_by_enemy = record_names([monster_names.read_text(encoding="utf-8-sig")], 1, MONSTER_KEY)
+    conditions, titles = defaultdict(set), defaultdict(set)
+    for row in ndjson(master):
+        conditions[str(row[CHALLENGE_ID])].add(str(row[CHALLENGE_CONDITION]))
+    for row in ndjson(names):
+        key, values = row["key"], row["v"]
+        if TITLE_KEY.fullmatch(key) and key not in existing and values and values[0]:
+            titles[key].add(values[0].casefold())
+
+    result = {}
+    for key, english in titles.items():
+        rules = conditions[key.removeprefix(TITLE_PREFIX)]
+        if len(english) != 1 or len(rules) != 1:
+            continue
+        condition = FINISH_CONDITION.fullmatch(next(iter(rules)))
+        if condition is None or condition[1] not in FINISH_METHODS:
+            continue
+        code, enemy_id = condition.groups()
+        enemy_key = BATTLE_PREFIX + enemy_id
+        originals = names_by_enemy.get(enemy_key, ())
+        translation = existing.get(enemy_key)
+        if len(originals) != 1 or not translation:
+            continue
+        enemy = next(iter(originals)).casefold()
+        method = FINISH_METHODS[code]
+        candidates = {f"defeat {article}{enemy} with {method}" for article in ("", "a ", "an ", "the ")}
+        if next(iter(english)) in candidates:
+            result[key] = to_fullwidth_display(labels[f"CHALLENGE_COND_{code}"] + translation)
+    return result
+
+
 def build_official_catalog(cn_apk: Path, base: Path, master: Path, names: Path, manifest: dict) -> dict[str, str]:
     with zipfile.ZipFile(cn_apk) as apk, zipfile.ZipFile(BytesIO(apk.read("assets/adx/mstdata.zip"))) as data:
         quest_names = build_quest_names(data, base, manifest)
@@ -160,6 +204,7 @@ def main() -> None:
     parser.add_argument("--names", type=Path, required=True, help="r39 F_TEXT_CHALLENGE_NAME.ndjson")
     parser.add_argument("--manifest", type=Path, help="Local manifest_cache.json")
     parser.add_argument("--quest-base", type=Path, help="Installed quest master and English DAT directory")
+    parser.add_argument("--monster-names", type=Path, help="Decoded r39 F_TEXT_MONSTER_NAME DAT for target checks")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing preview master text catalog")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -181,6 +226,10 @@ def main() -> None:
         added = len(official.keys() - catalog.keys())
         catalog = official | catalog
         print(f"{added} additional official challenge titles")
+    if args.monster_names:
+        finish = build_finish_catalog(args.cn_apk, args.master, args.names, args.monster_names, catalog)
+        catalog.update(finish)
+        print(f"{len(finish)} matched enemy-specific finishing conditions")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, sort_keys=True) + "\n",
                            encoding="utf-8")
