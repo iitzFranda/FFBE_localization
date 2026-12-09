@@ -115,6 +115,10 @@ SUMMON_BALANCE_FRAMES = (
     ("minibutton_label_campaign.png",), ("minibutton_label_unitlist.png",),
 )
 SUMMON_TICKET_INFO_FRAMES = (("gacha_lapisticketinfo_1.png", "gacha_lapisticketinfo_2.png"),)
+SUMMON_BOX_TABS = tuple(
+    tuple(f"gacha_boxtab_{color}_{number}_{state}.png" for state in (1, 2))
+    for color in ("green", "red") for number in range(1, 6)
+)
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 VORTEX_TABS = ("event", "training", "special", "enemy")
@@ -357,6 +361,12 @@ def keep_summon_ticket_balance(tile: Image.Image, original: Image.Image) -> Imag
     return tile
 
 
+def fit_summon_box_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if size == (136, 64) and tile.width in (132, 133) and tile.height in (63, 64):
+        return tile.resize(size, Image.Resampling.LANCZOS)
+    return None
+
+
 def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
                       cn_atlas=None, aliases=None, fit=fit_frame, restore_source=False, compose=None):
     en_frames, en_image = read_atlas(en_cpk, atlas)
@@ -461,6 +471,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "gacha2",
                                       SUMMON_TICKET_INFO_FRAMES, fit=fit_summon_ticket_info,
                                       compose=keep_summon_ticket_balance)
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "gacha2",
+                                      SUMMON_BOX_TABS, fit=fit_summon_box_tab)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [*((f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS),
                                    *((label,) for label in UNIT_MENU_LABELS),
