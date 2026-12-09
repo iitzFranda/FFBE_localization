@@ -138,6 +138,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 追加 `--include-locations` 可同时加入区域名、城镇名和简介、商店名与店主称谓。DAT 目录再加入 `files/mst` 下的 `Ver611_Fvix6V0n.dat`、`Ver64_6P9XZ7ts.dat`、`Ver54_QJF37LcR.dat`、`Ver323_v34C8PdG.dat`，以及 `files/localized_texts/en` 下的 `Ver219_4qiOcmtJ.dat`、`Ver20_N12vEZpN.dat`、`Ver20_KLoYS0Tj.dat`、`Ver260_h23JuUGF.dat`、`Ver85_KFL34pbm.dat`。城镇简介还需对上原文和缩略图，商店需对上所属城镇、店名、店主原称谓与店铺类型。
 
+使用 `--include-town-details` 可在地点文案的基础上加入传送点名称和店主对白。DAT 目录还需包含 `files/mst` 下的 `Ver63_zw0kb3To.dat`、`Ver322_ASh8IH0b.dat` 和 `files/localized_texts/en` 下的 `Ver24_ca5XNnWD.dat`、`Ver77_SZXTrTgq.dat`。传送点按城镇、目的地图、坐标和解锁开关核对，店主对白按店铺、对白槽位和主表原文核对。
+
 「城镇选项」「小地图」「选项」「世界」「攻略」使用国服 `quest_ext3` 图集，保留普通和按下两种状态。商店的「购买」「详情」「交换」取自 `town` 图集。
 
 入镇、返回地图和任务报告使用国服文本表。入镇提示沿用国服的「是否进入」，保留离线版传入镇名的 `%s`。任务报告保留进行中和已完成数量的参数标签，页签和切换按钮来自国服 `subquest` 图集。
