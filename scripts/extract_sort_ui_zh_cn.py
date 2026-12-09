@@ -290,6 +290,12 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("minibutton_label_set.png",),
                                    ("minibutton_label_rewards.png",),
                                    ("middlebutton_label_getreward.png",)], restore_source=True)
+            if {"subquest.plist", "subquest.png"} <= atlas_files & cn_atlas_files:
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "subquest",
+                                  [*(tuple(f"sq_label_{name}{state}.png" for state in (1, 2))
+                                     for name in ("quest", "episode")),
+                                   ("minibutton_label_complete.png", "minibutton_label_current.png")],
+                                  restore_source=True)
             if en_unit_cpk:
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
