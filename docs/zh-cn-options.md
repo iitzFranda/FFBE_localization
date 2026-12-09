@@ -122,6 +122,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 战斗菜单的「返回」「放弃」「对战」「回合」也来自这份国服图集。「对战」「回合」按照图集记录的原始位置补回被裁去的透明像素。`--en-prompt-cpk` 会另外匹配「设定」「是」「否」三张标签。战斗帮助、查看挑战任务和常规放弃确认取自国服文本表。
 
+世界地图和出发页的「首页」「夹缝」「难易度」「战斗数」「消耗体力」「出发」沿用国服 `quest_ext3` 图集。国服解锁提示里能直接核对的地名以 r39 文本键写入 `navigation.json`。世界地图、城镇与迷宫各自按自己的编号读取，未匹配的地点和关卡名沿用英文。
+
 把生成的 ZIP 通过 `--ui-sprites` 传给 APK 构建器。`--sort-sprites` 是同一参数的旧名称。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
 
 挑战面板的页签和达成标记同样从国服图集提取，报酬标题取自国服文本表。用 `build_challenge_zh_cn.py --cn-apk <国服 APK> --master <F_CHALLENGE_MST.ndjson> --names <F_TEXT_CHALLENGE_NAME.ndjson> --mst-text <已有主词表> --output <新的本地主词表>` 加入常见挑战。脚本要求 r39 的任务编号、完整条件和英文标题一致。带参数、区服专属或无法核对的条件沿用英文。将新的本地主词表传给 APK 构建器的 `--mst-text`。

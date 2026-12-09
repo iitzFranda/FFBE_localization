@@ -48,6 +48,15 @@ BATTLE_MENU_LABELS = (
     ("battle_list_return_btn1.png", "battle_list_return_btn2.png"),
 )
 BATTLE_NUMBER_LABELS = ("battlenum_battle.png", "battlenum_turn.png")
+WORLD_UI_LABELS = (
+    ("home_icon1.png", "home_icon2.png"),
+    ("sp_dungeon_icon1.png", "sp_dungeon_icon2.png"),
+    ("largebutton_label_departure.png",),
+    ("quest_level.png",),
+    ("quest_wave.png",),
+    ("quest_stamina.png",),
+    ("quest_stamina_large.png",),
+)
 PROMPT_LABELS = (
     "middlebutton_label_option.png", "middlebutton_label_yes.png", "middlebutton_label_no.png",
     "middlebutton_label_return.png", "middlebutton_label_next.png",
@@ -167,7 +176,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_ext3",
                                   [("escape_icon1.png", "escape_icon2.png"),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
-                                   ("quest_mission_cleared.png", "quest_mission_achieving.png")])
+                                   ("quest_mission_cleared.png", "quest_mission_achieving.png"),
+                                   *WORLD_UI_LABELS])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
             if en_prompt_cpk:
                 cn_prompt_cpk = Path(work) / "resources_pretutorial.cpk"
