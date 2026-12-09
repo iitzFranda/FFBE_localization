@@ -88,6 +88,7 @@ WORLD_UI_LABELS = (
 )
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
+VORTEX_TABS = ("event", "training", "special", "enemy")
 LIBRARY_LABELS = (
     "item", "material", "equip", "ability", "recipe", "unit", "monster", "summon", "gallery",
 )
@@ -142,15 +143,21 @@ def fit_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
     return None
 
 
-def restore_battle_number(image: Image.Image, frame: dict, size: tuple[int, int]) -> Image.Image | None:
-    # The CN atlas trims transparent columns. Restore the source canvas at its recorded origin.
+def restore_source_frame(image: Image.Image, frame: dict, size: tuple[int, int]) -> Image.Image | None:
+    # Use the recorded source origin for atlases with cropped or rotated frames.
     width, height = size
     left, top, trimmed_width, trimmed_height = parse_plist_frame_rect({"frame": frame["sourceColorRect"]})
-    tile = crop_frame(image, parse_plist_frame_rect(frame))
-    if (frame["rotated"] or frame["sourceSize"] != f"{{{width},{height}}}"
-            or tile.size != (trimmed_width, trimmed_height)
+    x, y, frame_width, frame_height = parse_plist_frame_rect(frame)
+    if (frame["sourceSize"] != f"{{{width},{height}}}"
+            or (frame_width, frame_height) != (trimmed_width, trimmed_height)
             or not (0 <= left <= width - trimmed_width and 0 <= top <= height - trimmed_height)):
         return None
+    stored_width, stored_height = (frame_height, frame_width) if frame["rotated"] else (frame_width, frame_height)
+    if not (0 <= x <= image.width - stored_width and 0 <= y <= image.height - stored_height):
+        return None
+    tile = crop_frame(image, (x, y, stored_width, stored_height))
+    if frame["rotated"]:
+        tile = tile.transpose(Image.Transpose.ROTATE_90)
     canvas = Image.new("RGBA", size)
     canvas.paste(tile, (left, top))
     return canvas
@@ -202,7 +209,7 @@ def fit_companion_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Image |
 
 
 def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
-                      cn_atlas=None, aliases=None, fit=fit_frame):
+                      cn_atlas=None, aliases=None, fit=fit_frame, restore_source=False):
     en_frames, en_image = read_atlas(en_cpk, atlas)
     cn_frames, cn_image = read_atlas(cn_cpk, cn_atlas or atlas)
     for names in frame_groups:
@@ -215,8 +222,8 @@ def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
             if old is None:
                 break
             cn_frame = cn_frames[cn_key]
-            if key in BATTLE_NUMBER_LABELS:
-                cn_tile = restore_battle_number(cn_image, cn_frame, old[2:])
+            if restore_source:
+                cn_tile = restore_source_frame(cn_image, cn_frame, old[2:])
             else:
                 new = whole_frame(cn_frame)
                 if new is None:
@@ -245,11 +252,17 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 frame_groups = [tuple(f"{base}{'_' if base.startswith('sort_tab_') else ''}{state}.png"
                                       for state in (1, 2)) for base in bases]
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups)
-            if {"sort2.plist", "sort2.png"} <= list_cpk_filenames(en_cpk):
+            atlas_files = list_cpk_filenames(en_cpk)
+            cn_atlas_files = list_cpk_filenames(cn_cpk)
+            if {"sort2.plist", "sort2.png"} <= atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "sort2",
                                   [tuple(f"sort_tab_{tab}_s_{state}.png" for state in ("off", "on"))
                                    for tab in ("sort", "filter")], cn_atlas="sort_ext2",
                                   aliases=COMPACT_SORT_TABS, fit=fit_compact_sort_tab)
+            if {"special.plist", "special.png"} <= atlas_files & cn_atlas_files:
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "special",
+                                  [tuple(f"spd_tab_{tab}{state}.png" for state in (1, 2))
+                                   for tab in VORTEX_TABS], restore_source=True)
             if en_unit_cpk:
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
@@ -274,7 +287,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    *((f"battle_com_{label}_btn1.png", f"battle_com_{label}_btn2.png")
                                      for label in BATTLE_LABELS)])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_wave",
-                                  [(label,) for label in BATTLE_NUMBER_LABELS])
+                                  [(label,) for label in BATTLE_NUMBER_LABELS], restore_source=True)
                 if {"quest2.plist", "quest2.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest2",
                                       [tuple(f"quest_tab_{tab}_{state}.png" for state in (1, 2))
