@@ -160,4 +160,6 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 挑战面板的页签和达成标记同样从国服图集提取，报酬标题和货币名取自国服文本表。用 `build_challenge_zh_cn.py --cn-apk <国服 APK> --master <F_CHALLENGE_MST.ndjson> --names <F_TEXT_CHALLENGE_NAME.ndjson> --mst-text <已有主词表> --output <新的本地主词表>` 加入常见挑战。脚本要求 r39 的任务编号、完整条件和英文标题一致。指定属性和魔法种类逐条核对编号。使用次数和总回合数逐条核对上下限。具体波次回合、区服专属或无法核对的其他条件沿用英文。将新的本地主词表传给 APK 构建器的 `--mst-text`。
 
+同时提供 `--manifest <本地 manifest_cache.json>` 和 `--quest-base <r39 迷宫和关卡 DAT 目录>` 可从国服主数据补充更多挑战。所属关卡须通过迷宫和关卡身份核对，挑战编号、槽位和完整条件也须一致，包括条件内的编号和数值。优先使用已有译文，未通过核对且无已有译文的挑战沿用英文。
+
 用 `build_unit_item_zh_cn.py` 将 r39 本地 `text_decoded` 目录（`--base`）与封存国际服的繁中 `localized_texts/zh` 目录（`--reference`）对齐。传入基准 `--apk` 以读取清单，用 `--output` 生成本地 JSON，再传给 APK 构建器的 `--mst-text`。保留原版英文、控制标签和占位符，编号相同且原英文一致的唯一匹配可进入词库。构建需要 `cryptography` 和 `opencc-python-reimplemented`。

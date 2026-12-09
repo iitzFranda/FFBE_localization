@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from io import BytesIO
 import json
 from pathlib import Path
+import re
 import zipfile
 
+from build_cn_archive_zh_cn import cn_table, match_text, record_names
+from build_cn_quest_names import build_names as build_quest_names, unique_rows
 from ffbe_cpk import to_fullwidth_display
+from ffbe_utils import load_manifest_cache_from_paths
 
 
 EXACT_CONDITIONS = {
@@ -47,6 +52,9 @@ COUNT_RULES = {
 TITLE_PREFIX = "MST_CHALLENGE_NAME_"
 CHALLENGE_ID = "V36ygRYs"
 CHALLENGE_CONDITION = "Pzn5h0Ga"
+CHALLENGE_MASTER_TOKEN = "GL9t6cMF"
+CHALLENGE_NAME_TOKEN = "4bQbA2FH"
+TITLE_KEY = re.compile(rf"{TITLE_PREFIX}[0-9]+")
 
 
 def ndjson(path: Path):
@@ -124,14 +132,39 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
     return catalog
 
 
+def build_official_catalog(cn_apk: Path, base: Path, master: Path, names: Path, manifest: dict) -> dict[str, str]:
+    with zipfile.ZipFile(cn_apk) as apk, zipfile.ZipFile(BytesIO(apk.read("assets/adx/mstdata.zip"))) as data:
+        quest_names = build_quest_names(data, base, manifest)
+        cn_rows = unique_rows(cn_table(data, CHALLENGE_MASTER_TOKEN, manifest[CHALLENGE_MASTER_TOKEN]),
+                              ("jCEDPXEKn4", "aJXBQ5g6xK", "kQq0rB23JT", "ePMk6QdFTn"))
+        cn_titles = record_names(cn_table(data, CHALLENGE_NAME_TOKEN, manifest[CHALLENGE_NAME_TOKEN]),
+                                 2, TITLE_KEY)
+
+    # Challenge ID followed by stage ID, slot and the complete rule.
+    en_rows = unique_rows([master.read_text(encoding="utf-8")],
+                          (CHALLENGE_ID, "qo3PECw6", "Z0EN6jSh", CHALLENGE_CONDITION))
+    en_titles = defaultdict(set)
+    for row in ndjson(names):
+        if TITLE_KEY.fullmatch(row["key"]) and row["v"] and row["v"][0]:
+            en_titles[row["key"]].add(row["v"][0])
+    ids = {key for key, identity in en_rows.items()
+           if f"MST_MISSION_NAME_{identity[0]}" in quest_names and cn_rows.get(key) == identity}
+    return {key: text for key, text in match_text(en_titles, cn_titles).items()
+            if key.removeprefix(TITLE_PREFIX) in ids}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cn-apk", type=Path, required=True)
     parser.add_argument("--master", type=Path, required=True, help="r39 F_CHALLENGE_MST.ndjson")
     parser.add_argument("--names", type=Path, required=True, help="r39 F_TEXT_CHALLENGE_NAME.ndjson")
+    parser.add_argument("--manifest", type=Path, help="Local manifest_cache.json")
+    parser.add_argument("--quest-base", type=Path, help="Installed quest master and English DAT directory")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing preview master text catalog")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if (args.manifest is None) != (args.quest_base is None):
+        parser.error("--manifest and --quest-base must be supplied together")
     base = json.loads(args.mst_text.read_text(encoding="utf-8"))
     challenges = build_catalog(args.cn_apk, args.master, args.names)
     if not challenges:
@@ -139,8 +172,17 @@ def main() -> None:
     conflicts = {key for key in challenges.keys() & base.keys() if challenges[key] != base[key]}
     if conflicts:
         parser.error(f"Conflicting master text for {len(conflicts)} challenge keys")
+    catalog = base | challenges
+    if args.quest_base:
+        official = build_official_catalog(args.cn_apk, args.quest_base, args.master, args.names,
+                                          load_manifest_cache_from_paths(args.manifest))
+        if not official:
+            parser.error("No official challenge titles matched both versions")
+        added = len(official.keys() - catalog.keys())
+        catalog = official | catalog
+        print(f"{added} additional official challenge titles")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(base | challenges, ensure_ascii=False, sort_keys=True) + "\n",
+    args.output.write_text(json.dumps(catalog, ensure_ascii=False, sort_keys=True) + "\n",
                            encoding="utf-8")
     print(f"{len(challenges)} matched common challenge titles")
 
