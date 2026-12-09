@@ -146,6 +146,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 详细战绩的统计项取自国服 APK 内 `assets/adx/mstdata.zip` 的 `F_TEXT_ARCHIVE_NAME` 表。用 `build_cn_archive_zh_cn.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 英文 Ver5_QR3zeiJr.dat> --mst-text <已有主词表> --output <新的本地主词表>` 按统计项键合并。两份表中的键都必须有唯一文案，无法匹配的离线版统计项沿用英文。将输出传给 APK 构建器的 `--mst-text`。
 
+追加 `--trophies-base <本地 DAT 目录>` 可同时加入勋章名称和说明。该目录需要 r39 的 `files/mst` 下的勋章和阶级配置（`Ver28_xH4WGNk8.dat`、`Ver28_9ZN4Eo1m.dat`）及 `files/localized_texts/en` 下的勋章名称和说明（`Ver2_mGPBqPdv.dat`、`Ver2_TlrlvFx5.dat`）。只有勋章编号、主表原名和每个阶级的计数键及门槛一致时才使用国服文案。
+
 图鉴首页的分类按钮来自国服 `dictionary` 图集，分类标题来自同版本的国服文本表。幻兵卡图鉴缺少对应资源，继续使用英文。图鉴列表的排序筛选按钮使用从 `common_ext2` 匹配的普通和筛选中图块。
 
 兵员列表与图鉴共用筛选面板。稀有度、基础稀有度、属性耐性等分组标题来自国服文本表，常用排序项和基础星级按钮来自 `sort_ext2`、`sort_ext3`、`sort_ext4` 图集。「清除选择」「全部选择」来自 `common_ext2`。三栏布局的「排序」「筛选」使用国服宽页签素材，压缩文字与边框之间的背景以适配窄页签。分类筛选和未匹配的新条件保留英文。
