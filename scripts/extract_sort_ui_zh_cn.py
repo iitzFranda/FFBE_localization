@@ -1,4 +1,4 @@
-"""Extract matching official sorting and equipment slot sprites for the offline preview."""
+"""Extract matching official UI sprites for the offline preview."""
 from __future__ import annotations
 
 import argparse
@@ -35,6 +35,14 @@ ATLAS_NAMES = {
 EQUIPMENT_SLOTS = (
     "rhand", "lhand", "bothhand", "head", "body", "accessory1", "accessory2",
     "materia1", "materia2", "materia3", "materia4", "materia5", "materia6",
+)
+BATTLE_LABELS = (
+    "auto", "memory", "reload", "menu", "item", "magic", "quest",
+    "targetmonster", "targetparty", "targetrival",
+)
+EVENT_LABELS = (
+    ("event_skip.png", "event_skipbutton1.png", "event_skipbutton2.png"),
+    ("event_pause-08.png",),
 )
 
 
@@ -123,6 +131,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [(f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS])
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_ext2",
+                                  [(f"battle_com_{label}_btn1.png", f"battle_com_{label}_btn2.png")
+                                   for label in BATTLE_LABELS])
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
             if not metadata:
                 raise ValueError("No compatible UI sprites")
             bundle.writestr("frames.json", json.dumps(metadata, sort_keys=True))
@@ -133,7 +145,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cn-apk", type=Path, required=True)
     parser.add_argument("--en-cpk", type=Path, required=True)
-    parser.add_argument("--en-unit-cpk", type=Path, help="r39 English Ver162_resources_tutorial.cpk")
+    parser.add_argument("--en-unit-cpk", type=Path, help="r39 English Ver162_resources_tutorial.cpk for unit and battle UI")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     extract_tiles(args.cn_apk, args.en_cpk, args.output, args.en_unit_cpk)

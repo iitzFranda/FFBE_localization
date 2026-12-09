@@ -117,7 +117,7 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
   --output <本地 equipment-sort-ui.zip>
 ```
 
-提供 `--en-unit-cpk` 时，提取器还从国服 `resources_tutorial.cpk` 的 `unit_ext3` 图集匹配装备槽标签，保留原图自带的槽位图标。国服未提供对应标签的槽位沿用英文。
+提供 `--en-unit-cpk` 时，提取器还从国服 `resources_tutorial.cpk` 匹配装备槽、战斗指令按钮和剧情的跳过与暂停图块。战斗按钮保留原版的普通和按下两种图块。国服未提供对应资源的控件沿用英文。
 
 把生成的 ZIP 通过 `--ui-sprites` 传给 APK 构建器。`--sort-sprites` 是同一参数的旧名称。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
 
