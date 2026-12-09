@@ -277,8 +277,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   [*(tuple(f"achieve_tab_{tab}_{state}.png" for state in (1, 2))
                                      for tab in AWARD_TABS),
                                    ("minibutton_label_achievedetail.png",),
+                                   ("minibutton_label_medals.png",),
                                    ("minibutton_label_set.png",),
-                                   ("minibutton_label_rewards.png",)], restore_source=True)
+                                   ("minibutton_label_rewards.png",),
+                                   ("middlebutton_label_getreward.png",)], restore_source=True)
             if en_unit_cpk:
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))

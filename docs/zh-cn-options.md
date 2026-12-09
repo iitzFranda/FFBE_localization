@@ -144,6 +144,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 玩家情报的三个操作按钮来自国服 `menu` 图集。勋章的六个分类页签和详细战绩、领取报酬入口来自 `achieve` 图集。两页的标题、等级与已匹配的战绩分组使用国服文本表。
 
+详细战绩返回「勋章」的按钮和勋章详情的「领取报酬」按钮也来自国服 `achieve` 图集。领取确认标题取自国服文本表。
+
 详细战绩的统计项取自国服 APK 内 `assets/adx/mstdata.zip` 的 `F_TEXT_ARCHIVE_NAME` 表。用 `build_cn_archive_zh_cn.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 英文 Ver5_QR3zeiJr.dat> --mst-text <已有主词表> --output <新的本地主词表>` 按统计项键合并。两份表中的键都必须有唯一文案，无法匹配的离线版统计项沿用英文。将输出传给 APK 构建器的 `--mst-text`。
 
 追加 `--trophies-base <本地 DAT 目录>` 可同时加入勋章名称和说明。该目录需要 r39 的 `files/mst` 下的勋章和阶级配置（`Ver28_xH4WGNk8.dat`、`Ver28_9ZN4Eo1m.dat`）及 `files/localized_texts/en` 下的勋章名称和说明（`Ver2_mGPBqPdv.dat`、`Ver2_TlrlvFx5.dat`）。只有勋章编号、主表原名和每个阶级的计数键及门槛一致时才使用国服文案。
