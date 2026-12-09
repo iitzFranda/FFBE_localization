@@ -99,6 +99,7 @@ CRAFT_EQUIPMENT_TABS = ("weapon", "armor", "accessory")
 AWARD_TABS = ("achieve", "quest", "colosseum", "arena", "enemy", "total")
 TOWN_MAP_ICONS = ("townmenu", "minimap", "menu", "worldmap", "hint")
 TOWN_SHOP_LABELS = ("buy", "detail", "trade")
+TOWN_SELL_CATEGORIES = ("item", "material", "equip", "ability")
 PLAYER_INFO_BUTTONS = ("commentedit", "changename", "setemblem")
 LIBRARY_LABELS = (
     "item", "material", "equip", "ability", "recipe", "unit", "monster", "summon", "gallery",
@@ -158,6 +159,12 @@ def fit_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
             return tile.crop((0, 0, width, height))
         if not alpha.crop((0, 0, 1, height)).getbbox():
             return tile.crop((1, 0, width + 1, height))
+    if tile.width == width and tile.height == height + 1:
+        alpha = tile.getchannel("A")
+        if not alpha.crop((0, height, width, height + 1)).getbbox():
+            return tile.crop((0, 0, width, height))
+        if not alpha.crop((0, 0, width, 1)).getbbox():
+            return tile.crop((0, 1, width, height + 1))
     return None
 
 
@@ -342,7 +349,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
                 if {"town.plist", "town.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "town",
-                                      [(f"middlebutton_label_{label}_town.png",) for label in TOWN_SHOP_LABELS])
+                                      [*((f"middlebutton_label_{label}_town.png",) for label in TOWN_SHOP_LABELS),
+                                       ("largebutton_label_buy_item.png", "largebutton_label_sell_item.png"),
+                                       *((f"largebutton_label_sell_category_{name}.png",)
+                                         for name in TOWN_SELL_CATEGORIES)])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "dictionary",
                                   [(f"largebutton_label_dic_{label}.png",) for label in LIBRARY_LABELS])
             if en_prompt_cpk:
