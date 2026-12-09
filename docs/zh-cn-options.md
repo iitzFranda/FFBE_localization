@@ -114,10 +114,13 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
   --cn-apk <国服 APK> `
   --en-cpk <r39 的 en/sd/resources/Ver202_resources.cpk> `
   --en-unit-cpk <r39 的 en/sd/resources/Ver162_resources_tutorial.cpk> `
+  --en-prompt-cpk <r39 的 en/sd/resources/Ver112_resources_pretutorial.cpk> `
   --output <本地 equipment-sort-ui.zip>
 ```
 
 提供 `--en-unit-cpk` 时，提取器还从国服 `resources_tutorial.cpk` 匹配装备槽、战斗指令按钮和剧情的跳过与暂停图块。战斗按钮保留原版的普通和按下两种图块。国服未提供对应资源的控件沿用英文。
+
+战斗菜单的「返回」「放弃」「对战」「回合」也来自这份国服图集。「对战」「回合」按照图集记录的原始位置补回被裁去的透明像素。`--en-prompt-cpk` 会另外匹配「设定」「是」「否」三张标签。战斗帮助、查看挑战任务和常规放弃确认取自国服文本表。
 
 把生成的 ZIP 通过 `--ui-sprites` 传给 APK 构建器。`--sort-sprites` 是同一参数的旧名称。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
 

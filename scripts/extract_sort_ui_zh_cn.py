@@ -44,6 +44,11 @@ EVENT_LABELS = (
     ("event_skip.png", "event_skipbutton1.png", "event_skipbutton2.png"),
     ("event_pause-08.png",),
 )
+BATTLE_MENU_LABELS = (
+    ("battle_list_return_btn1.png", "battle_list_return_btn2.png"),
+)
+BATTLE_NUMBER_LABELS = ("battlenum_battle.png", "battlenum_turn.png")
+PROMPT_LABELS = ("middlebutton_label_option.png", "middlebutton_label_yes.png", "middlebutton_label_no.png")
 
 
 def read_atlas(pack: Path, name: str) -> tuple[dict, Image.Image]:
@@ -91,6 +96,20 @@ def fit_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
     return None
 
 
+def restore_battle_number(image: Image.Image, frame: dict, size: tuple[int, int]) -> Image.Image | None:
+    # The CN atlas trims transparent columns. Restore the source canvas at its recorded origin.
+    width, height = size
+    left, top, trimmed_width, trimmed_height = parse_plist_frame_rect({"frame": frame["sourceColorRect"]})
+    tile = crop_frame(image, parse_plist_frame_rect(frame))
+    if (frame["rotated"] or frame["sourceSize"] != f"{{{width},{height}}}"
+            or tile.size != (trimmed_width, trimmed_height)
+            or not (0 <= left <= width - trimmed_width and 0 <= top <= height - trimmed_height)):
+        return None
+    canvas = Image.new("RGBA", size)
+    canvas.paste(tile, (left, top))
+    return canvas
+
+
 def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups):
     en_frames, en_image = read_atlas(en_cpk, atlas)
     cn_frames, cn_image = read_atlas(cn_cpk, atlas)
@@ -100,10 +119,14 @@ def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups):
             if key not in en_frames or key not in cn_frames:
                 break
             old = whole_frame(en_frames[key])
-            new = whole_frame(cn_frames[key])
-            if old is None or new is None:
+            if old is None:
                 break
-            cn_tile = fit_frame(crop_frame(cn_image, new), old[2:])
+            cn_frame = cn_frames[key]
+            if key in BATTLE_NUMBER_LABELS:
+                cn_tile = restore_battle_number(cn_image, cn_frame, old[2:])
+            else:
+                new = whole_frame(cn_frame)
+                cn_tile = fit_frame(crop_frame(cn_image, new), old[2:]) if new is not None else None
             if cn_tile is None:
                 break
             pairs.append((key, old, cn_tile))
@@ -115,7 +138,8 @@ def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups):
             bundle.writestr(f"cn/{key}.rgba", premultiplied_rgba(cn_tile))
 
 
-def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | None = None) -> None:
+def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | None = None,
+                  en_prompt_cpk: Path | None = None) -> None:
     with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(cn_apk) as cn:
         cn_cpk = Path(work) / "resources.cpk"
         cn_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources.cpk"))
@@ -132,9 +156,19 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [(f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_ext2",
-                                  [(f"battle_com_{label}_btn1.png", f"battle_com_{label}_btn2.png")
-                                   for label in BATTLE_LABELS])
+                                  [*BATTLE_MENU_LABELS,
+                                   *((f"battle_com_{label}_btn1.png", f"battle_com_{label}_btn2.png")
+                                     for label in BATTLE_LABELS)])
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_wave",
+                                  [(label,) for label in BATTLE_NUMBER_LABELS])
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_ext3",
+                                  [("escape_icon1.png", "escape_icon2.png")])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
+            if en_prompt_cpk:
+                cn_prompt_cpk = Path(work) / "resources_pretutorial.cpk"
+                cn_prompt_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_pretutorial.cpk"))
+                write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "common_ext2",
+                                  [(label,) for label in PROMPT_LABELS])
             if not metadata:
                 raise ValueError("No compatible UI sprites")
             bundle.writestr("frames.json", json.dumps(metadata, sort_keys=True))
@@ -146,6 +180,7 @@ if __name__ == "__main__":
     parser.add_argument("--cn-apk", type=Path, required=True)
     parser.add_argument("--en-cpk", type=Path, required=True)
     parser.add_argument("--en-unit-cpk", type=Path, help="r39 English Ver162_resources_tutorial.cpk for unit and battle UI")
+    parser.add_argument("--en-prompt-cpk", type=Path, help="r39 English Ver112_resources_pretutorial.cpk for prompt labels")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    extract_tiles(args.cn_apk, args.en_cpk, args.output, args.en_unit_cpk)
+    extract_tiles(args.cn_apk, args.en_cpk, args.output, args.en_unit_cpk, args.en_prompt_cpk)
