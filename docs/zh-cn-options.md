@@ -90,4 +90,6 @@ python FFBE_localization/scripts/patch_story_zh_cn.py `
 
 对 r39 的活动 CPK 使用 `patch_story_zh_cn.py --story-events`。该模式只在对应的 `SP*`、`SPR*` 目录内查找国服同名包，检查除换行标签外的控制标签，无法安全匹配的行沿用英文。将生成的 CPK 与主线补丁放入同一个本地 TAR 后交给 APK 构建器。
 
-战斗对白用 `patch_battle_zh_cn.py` 处理 r39 的 `Ver127_dhR7sSxt.dat`，以 `locales/zh-CN/battle-dialogue.json` 为文案表。本批文案只含 Lasswell 的战斗样本 `111020303`。生成器保留原命令和英文，并在对应参数列里添加简中变体。构建 APK 时传入 `--battle-patch` 以启用语言选择。
+战斗对白用 `patch_battle_zh_cn.py` 处理 r39 的 `Ver127_dhR7sSxt.dat`。把历史国际服 `localized_texts/zh/Ver131_dhR7sSxt.dat` 下载到本地，用 `--reference` 指向该文件，用 `--reference-apk` 指向原版离线 APK 以读取加密表清单。该模式需要 Python 的 `cryptography` 和 `opencc-python-reimplemented`。
+
+生成器按脚本 ID、条件、命令和原英文匹配历史繁中资源并转简体。`locales/zh-CN/battle-dialogue.json` 补齐缺口并优先保留已验收的 Lasswell 译句，`sha256:` 键对应原英文 UTF-8 的摘要。输出统计将可识别的非空对白和无法解析的带引号命令分别计数。生成器保留原命令、英文和首通跳过标志，只在对应参数列里添加简中变体。构建 APK 时传入 `--battle-patch` 以启用语言选择。
