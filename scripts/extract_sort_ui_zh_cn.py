@@ -42,6 +42,10 @@ EQUIPMENT_SLOTS = (
     "rhand", "lhand", "bothhand", "head", "body", "accessory1", "accessory2",
     "materia1", "materia2", "materia3", "materia4", "materia5", "materia6",
 )
+UNIT_MENU_LABELS = (
+    "middlebutton_label_change.png", "middlebutton_label_powerup.png",
+    "middlebutton_label_evo.png", "minibutton_label_leaderchange.png",
+)
 BATTLE_LABELS = (
     "auto", "memory", "reload", "menu", "item", "magic", "quest",
     "targetmonster", "targetparty", "targetrival",
@@ -68,7 +72,7 @@ LIBRARY_LABELS = (
 )
 PROMPT_LABELS = (
     "middlebutton_label_option.png", "middlebutton_label_yes.png", "middlebutton_label_no.png",
-    "middlebutton_label_return.png", "middlebutton_label_next.png",
+    "middlebutton_label_return.png", "middlebutton_label_next.png", "minibutton_label_close.png",
 )
 
 
@@ -175,7 +179,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
-                                  [(f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS])
+                                  [*((f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS),
+                                   *((label,) for label in UNIT_MENU_LABELS)])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_ext2",
                                   [*BATTLE_MENU_LABELS,
                                    *((f"battle_com_{label}_btn1.png", f"battle_com_{label}_btn2.png")
