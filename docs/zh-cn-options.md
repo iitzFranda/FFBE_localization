@@ -168,6 +168,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 图鉴首页的分类按钮来自国服 `dictionary` 图集，分类标题来自同版本的国服文本表。幻兵卡图鉴缺少对应资源，继续使用英文。图鉴列表的排序筛选按钮使用从 `common_ext2` 匹配的普通和筛选中图块。
 
+用 `build_cn_monster_text.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 怪物 DAT 目录> --mst-text <已有主词表> --output <新的本地主词表>` 加入怪物名称和图鉴说明。DAT 目录需要 `files/mst` 下的 `Ver255_1r6jb9wB.dat`、`Ver251_Svq1K0rh.dat`，以及 `files/localized_texts/en` 下的 `Ver211_F1VQsGpG.dat`、`Ver227_0xkPiwVI.dat`、`Ver216_zf7USTwU.dat`、`Ver225_xe6RH45K.dat`。图鉴按编号、原名、种族和资源引用核对，说明还需对上主表原文。战斗变体必须在两服分别与所属图鉴条目同名。无法核对的词条沿用英文。
+
 兵员列表与图鉴共用筛选面板。稀有度、基础稀有度、属性耐性等分组标题来自国服文本表，常用排序项和基础星级按钮来自 `sort_ext2`、`sort_ext3`、`sort_ext4` 图集。「清除选择」「全部选择」来自 `common_ext2`。三栏布局的「排序」「筛选」使用国服宽页签素材，压缩文字与边框之间的背景以适配窄页签。分类筛选和未匹配的新条件保留英文。
 
 把生成的 ZIP 通过 `--ui-sprites` 传给 APK 构建器。`--sort-sprites` 是同一参数的旧名称。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
