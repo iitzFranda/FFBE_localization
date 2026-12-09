@@ -18,7 +18,7 @@ ATLAS_NAMES = {
     "sort_ext2": (
         "sort_tab_sort", "sort_tab_filter", "sort_label_recovery_l",
         "sort_label_strecovery_l", "sort_label_support_l",
-        "sort_label_other_l", "sort_label_special_s", "sort_label_rare_l",
+        "sort_label_other_l", "sort_label_special_s", "sort_label_rare_l", "sort_label_rank_l",
         "sort_label_recovery_s", "sort_label_support_s", "sort_label_other_s",
     ),
     "sort_ext3": (
@@ -30,6 +30,7 @@ ATLAS_NAMES = {
         "sort_label_attack_s", "sort_label_defense_s",
         "sort_label_magic_white_s", "sort_label_magic_black_s",
         "sort_label_magic_green_s", "sort_label_magic_blue_s",
+        "sort_label_lastplay_l", "sort_label_addfriend_l",
     ),
     "sort_ext4": (
         "sort_label_all_s", "sort_label_combat_auxiliary_s",
@@ -40,6 +41,7 @@ ATLAS_NAMES = {
         "sort_label_series_l", "sort_label_unitname_l",
         "sort_label_rare3start_s", "sort_label_rare4start_s", "sort_label_rare5start_s",
         "sort_label_on_s", "sort_label_off_s", "sort_label_enlightenment_l",
+        "sort_label_numhelp_l",
     ),
 }
 EQUIPMENT_SLOTS = (
