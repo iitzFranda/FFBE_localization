@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import plistlib
+import struct
 import tempfile
 import zipfile
 
@@ -148,6 +149,46 @@ def premultiplied_rgba(image: Image.Image) -> bytes:
         for channel in range(offset, offset + 3):
             pixels[channel] = (pixels[channel] * alpha) >> 8
     return bytes(pixels)
+
+
+def vortex_title(pack: Path) -> tuple[Image.Image, tuple[int, int, int, int]] | None:
+    files = extract_files_from_cpk(pack, {"home_animation.ssbp", "home_animation.png"})
+    if len(files) != 2:
+        return None
+    project = files["home_animation.ssbp"]
+    if project[:8] != b"SSPB\x01\0\0\0" or len(project) < 26:
+        return None
+    offset, count = struct.unpack_from("<I4xH", project, 16)
+    if offset + count * 20 > len(project):
+        return None
+    rects = []
+    for index in range(count):
+        name, cell_map, _, x, y, width, height = struct.unpack_from("<IIhhhHH", project, offset + 20 * index)
+        if not project.startswith(b"res_spd_title\0", name):
+            continue
+        if cell_map + 8 > len(project):
+            return None
+        atlas, = struct.unpack_from("<I", project, cell_map + 4)
+        if not project.startswith(b"home_animation.png\0", atlas):
+            return None
+        rects.append((x, y, width, height))
+    if rects != [(2, 2, 240, 56)]:
+        return None
+    with Image.open(io.BytesIO(files["home_animation.png"])) as image:
+        if image.size != (810, 640):
+            return None
+        return image.convert("RGBA"), rects[0]
+
+
+def write_vortex_title(bundle, metadata, english_pack, chinese_pack):
+    english = vortex_title(english_pack)
+    chinese = vortex_title(chinese_pack)
+    if english is None or chinese is None:
+        return
+    key = "res_spd_title.png"
+    metadata[key] = {"rect": english[1], "atlas": english[0].size}
+    for language, (image, rect) in (("en", english), ("cn", chinese)):
+        bundle.writestr(f"{language}/{key}.rgba", premultiplied_rgba(crop_frame(image, rect)))
 
 
 def crop_frame(image: Image.Image, rect: tuple[int, int, int, int]) -> Image.Image:
@@ -301,6 +342,11 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             metadata = {}
+            special_resource = "assets/cpk/zh/sd/resources/resources_special.cpk"
+            if special_resource in cn.namelist() and "home_animation.ssbp" in list_cpk_filenames(en_cpk):
+                cn_special = Path(work) / "resources_special.cpk"
+                cn_special.write_bytes(cn.read(special_resource))
+                write_vortex_title(bundle, metadata, en_cpk, cn_special)
             for atlas, bases in ATLAS_NAMES.items():
                 frame_groups = [tuple(f"{base}{'_' if base.startswith('sort_tab_') else ''}{state}.png"
                                       for state in (1, 2)) for base in bases]
