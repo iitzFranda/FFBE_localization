@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from io import BytesIO
 import json
 from pathlib import Path
@@ -126,6 +127,22 @@ def build_town_details(data: ZipFile, base: Path, manifest: dict, towns: set[str
                               ("NbpX7iHCpL", "FAVWo7MRDx", "VDxso0SkA5", "HaV50343SY", "w77Fihwt2C", "E8994HgE44"))
     teleports = {key for key, identity in en_teleports.items()
                  if identity[0] in towns and cn_teleports.get(key) == identity}
+    # Some shared destinations have different record IDs. An alternate ID may
+    # be used only when the full destination is unique in both tables.
+    en_counts = Counter(en_teleports.values())
+    cn_counts = Counter(cn_teleports.values())
+    cn_by_destination = {identity: key for key, identity in cn_teleports.items()
+                         if cn_counts[identity] == 1 and key not in en_teleports}
+    en_names = record_names(en["ca5XNnWD"], 1, re.compile(r"MST_TELEPO_NAME_[0-9]+"))
+    cn_names = record_names(cn["ca5XNnWD"], 2, re.compile(r"MST_TELEPO_NAME_[0-9]+"))
+    remapped = {}
+    for key, identity in en_teleports.items():
+        if identity[0] not in towns or key in cn_teleports or en_counts[identity] != 1:
+            continue
+        if alternate := cn_by_destination.get(identity):
+            candidates = cn_names.get(f"MST_TELEPO_NAME_{alternate}")
+            if candidates:
+                remapped[f"MST_TELEPO_NAME_{key}"] = candidates
     en_comments = unique_rows(en[STORE_COMMENT_MASTER], ("Z20mNDvL", "5uDYV3nK", "85DIQ1nK"), key_count=2)
     cn_comments = unique_rows(cn[STORE_COMMENT_MASTER], ("C6LrMn9aCd", "0l8x65F5s4", "l8F0d3non5"), key_count=2)
     comments = {key for key, identity in en_comments.items()
@@ -133,7 +150,7 @@ def build_town_details(data: ZipFile, base: Path, manifest: dict, towns: set[str
     return label_catalog(en, cn, manifest, (
         ("ca5XNnWD", "MST_TELEPO_NAME_", teleports),
         ("SZXTrTgq", "MST_TOWNSTORE_COMMENT_", comments),
-    ))
+    )) | match_text(en_names, remapped)
 
 
 def main() -> None:

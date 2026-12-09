@@ -152,6 +152,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 使用 `--include-town-details` 可在地点文案的基础上加入传送点名称和店主对白。DAT 目录还需包含 `files/mst` 下的 `Ver63_zw0kb3To.dat`、`Ver322_ASh8IH0b.dat` 和 `files/localized_texts/en` 下的 `Ver24_ca5XNnWD.dat`、`Ver77_SZXTrTgq.dat`。传送点按城镇、目的地图、坐标和解锁开关核对，店主对白按店铺、对白槽位和主表原文核对。
 
+两服编号不同的传送点还需核对日文原名，且完整目的地必须在两份表中都唯一。简中名称写入离线客户端使用的编号。
+
 「城镇选项」「小地图」「选项」「世界」「攻略」使用国服 `quest_ext3` 图集，保留普通和按下两种状态。商店的「购买」「详情」「交换」取自 `town` 图集。
 
 商店首页的「购买道具」「出售道具」和出售分类也取自国服 `town` 图集。购买按钮比离线版高一个像素，提取时裁去全透明的一行。出售标题、商品持有数、交易数量、合计金额和配方类型取自国服文本表。
