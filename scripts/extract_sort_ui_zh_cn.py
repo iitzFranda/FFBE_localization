@@ -397,6 +397,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext3",
                                       [("mypage_icon_eg1.png", "mypage_icon_eg2.png")],
                                       compose=keep_home_equipment_badge)
+                if {"gacha.plist", "gacha.png"} <= unit_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "gacha",
+                                      [("minibutton_label_percentage.png",)])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [*((f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS),
                                    *((label,) for label in UNIT_MENU_LABELS),
