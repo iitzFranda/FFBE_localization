@@ -11,7 +11,7 @@ import zipfile
 
 from PIL import Image
 
-from ffbe_cpk import extract_files_from_cpk, parse_plist_frame_rect
+from ffbe_cpk import extract_files_from_cpk, list_cpk_filenames, parse_plist_frame_rect
 
 
 ATLAS_NAMES = {
@@ -47,6 +47,11 @@ UNIT_MENU_LABELS = (
     "middlebutton_label_evo.png", "minibutton_label_leaderchange.png",
 )
 UNIT_LIST_TABS = ("normal", "other", "all")
+COMPACT_SORT_TABS = {
+    f"sort_tab_{tab}_s_{state}.png": f"sort_tab_{tab}_{index}.png"
+    for tab in ("sort", "filter")
+    for index, state in ((1, "off"), (2, "on"))
+}
 BATTLE_LABELS = (
     "auto", "memory", "reload", "menu", "item", "magic", "quest",
     "targetmonster", "targetparty", "targetrival",
@@ -136,23 +141,44 @@ def restore_battle_number(image: Image.Image, frame: dict, size: tuple[int, int]
     return canvas
 
 
-def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups):
+def fit_compact_sort_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if tile.size != (264, 98) or size != (176, 88):
+        return None
+    # The CN release has two wide tabs. Keep its border and centered lettering
+    # at full width, and compress the green space between them for the GL layout.
+    canvas = Image.new("RGBA", (176, 98))
+    strips = ((0, 24, 24), (24, 84, 16), (84, 180, 96), (180, 240, 16), (240, 264, 24))
+    x = 0
+    for left, right, width in strips:
+        strip = tile.crop((left, 0, right, 98))
+        if strip.width != width:
+            strip = strip.resize((width, 98), Image.Resampling.LANCZOS)
+        canvas.paste(strip, (x, 0))
+        x += width
+    return canvas.resize(size, Image.Resampling.LANCZOS)
+
+
+def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *, cn_atlas=None):
     en_frames, en_image = read_atlas(en_cpk, atlas)
-    cn_frames, cn_image = read_atlas(cn_cpk, atlas)
+    cn_frames, cn_image = read_atlas(cn_cpk, cn_atlas or atlas)
     for names in frame_groups:
         pairs = []
         for key in names:
-            if key not in en_frames or key not in cn_frames:
+            cn_key = COMPACT_SORT_TABS.get(key, key)
+            if key not in en_frames or cn_key not in cn_frames:
                 break
             old = whole_frame(en_frames[key])
             if old is None:
                 break
-            cn_frame = cn_frames[key]
+            cn_frame = cn_frames[cn_key]
             if key in BATTLE_NUMBER_LABELS:
                 cn_tile = restore_battle_number(cn_image, cn_frame, old[2:])
             else:
                 new = whole_frame(cn_frame)
-                cn_tile = fit_frame(crop_frame(cn_image, new), old[2:]) if new is not None else None
+                if new is None:
+                    break
+                fit = fit_compact_sort_tab if cn_key != key else fit_frame
+                cn_tile = fit(crop_frame(cn_image, new), old[2:])
             if cn_tile is None:
                 break
             pairs.append((key, old, cn_tile))
@@ -176,6 +202,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 frame_groups = [tuple(f"{base}{'_' if base.startswith('sort_tab_') else ''}{state}.png"
                                       for state in (1, 2)) for base in bases]
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups)
+            if {"sort2.plist", "sort2.png"} <= list_cpk_filenames(en_cpk):
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "sort2",
+                                  [tuple(f"sort_tab_{tab}_s_{state}.png" for state in ("off", "on"))
+                                   for tab in ("sort", "filter")], cn_atlas="sort_ext2")
             if en_unit_cpk:
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
