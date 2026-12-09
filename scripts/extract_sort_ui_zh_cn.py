@@ -83,7 +83,10 @@ WORLD_UI_LABELS = (
     ("quest_wave.png",),
     ("quest_stamina.png",),
     ("quest_stamina_large.png",),
+    ("quest_clear.png",),
+    ("quest_clear_big.png",),
 )
+QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 LIBRARY_LABELS = (
     "item", "material", "equip", "ability", "recipe", "unit", "monster", "summon", "gallery",
 )
@@ -183,6 +186,12 @@ def fit_ability_tab_label(tile: Image.Image, size: tuple[int, int]) -> Image.Ima
     return canvas
 
 
+def fit_quest_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if tile.size == (130, 39) and size == (102, 31):
+        return tile.resize(size, Image.Resampling.LANCZOS)
+    return fit_frame(tile, size)
+
+
 def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
                       cn_atlas=None, aliases=None, fit=fit_frame):
     en_frames, en_image = read_atlas(en_cpk, atlas)
@@ -239,7 +248,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   [*((f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS),
                                    *((label,) for label in UNIT_MENU_LABELS),
                                    *(tuple(f"unit_tab_{tab}_{state}.png" for state in (1, 2))
-                                     for tab in UNIT_LIST_TABS)])
+                                     for tab in UNIT_LIST_TABS),
+                                   ("party_load_icon1.png", "party_load_icon2.png"),
+                                   ("party_save_icon1.png", "party_save_icon2.png")])
                 if {"unit3.plist", "unit3.png"} <= list_cpk_filenames(en_unit_cpk):
                     for atlas, labels in ABILITY_TAB_LABELS.items():
                         groups = [tuple(f"unit_btn9_text_{name}_{state}.png" for state in (1, 2))
@@ -258,7 +269,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   [("escape_icon1.png", "escape_icon2.png"),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
                                    ("quest_mission_cleared.png", "quest_mission_achieving.png"),
-                                   *WORLD_UI_LABELS])
+                                   *WORLD_UI_LABELS,
+                                   *((f"quest_unavailable_{label}.png",) for label in QUEST_UNAVAILABLE_LABELS)],
+                                  fit=fit_quest_frame)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "dictionary",
                                   [(f"largebutton_label_dic_{label}.png",) for label in LIBRARY_LABELS])
