@@ -564,6 +564,8 @@ def patch_cpk_sg_zh_cn_column(
     raw: bytes,
     cn_rows: dict[str, dict[str, str]],
     column: int = 9,
+    *,
+    teller_names_only: bool = False,
 ) -> tuple[bytes, dict[str, int]]:
     """
     在 CPK 的每个 _sg.txt 行尾追加一列简中译文（原地修补字节流）。
@@ -586,6 +588,8 @@ def patch_cpk_sg_zh_cn_column(
     rows_by_file = cn_rows or {}
 
     for fn, plain, fsize_pos, exsize_pos, foff_pos, fsize_dt, exsize_dt, foff_dt in parser.sg_entries():
+        if teller_names_only and fn not in rows_by_file:
+            continue
         text = plain.decode("utf-8", "replace")
         translations = rows_by_file.get(fn, {})
         out_lines: list[str] = []
@@ -601,10 +605,20 @@ def patch_cpk_sg_zh_cn_column(
                 continue
 
             row_id = parts[0]
+            zh = translations.get(row_id, "")
+            if teller_names_only:
+                if len(parts) != column + 1:
+                    raise ValueError(f"Expected an existing story column in {fn}:{row_id}")
+                if not zh:
+                    out_lines.append(body + eol)
+                    continue
+                parts[column] = to_fullwidth_display(zh)
+                out_lines.append("^".join(parts) + eol)
+                translated += 1
+                continue
             base = parts[:column]
             if len(base) < column:
                 base.extend([""] * (column - len(base)))
-            zh = translations.get(row_id, "")
             if zh.strip():
                 base.append(to_fullwidth_display(zh))
                 translated += 1

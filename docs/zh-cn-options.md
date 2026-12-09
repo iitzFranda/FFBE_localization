@@ -68,7 +68,7 @@
 
 主线剧情正文来自 `common_lang/sd/event` 与 `common_lang/sd/map` 下 CPK 里的 `*_event_text_sg.txt`、`*_map_text_sg.txt` 和 `*_teller_sg.txt`。国服 APK 在同一行的第 3 个 `^` 字段提供简中文本。构建时把这列抄到固件行的**行尾第 10 列**（`^` 字段下标 9），英文、繁中和其它语言列保持不变。
 
-`build_zh_cn_preview.py --story-column 8` 让 `LANGUAGE_SIMPLIFIED_CHINESE` 的剧情文本列指向追加列。同一补丁在选中列缺失时回退到英文列，因此未处理过的 CPK 不会显示 `MAP_TEXT_*` 键。角色说话人名单固定读英文列，避免简中模式下出现 `MAP_TELLER_*` 键。两处修改都只在简中语言生效或只影响剧情文本列，不改变 English 的选择列。
+`build_zh_cn_preview.py --story-column 8` 让 `LANGUAGE_SIMPLIFIED_CHINESE` 的剧情正文和说话人读取追加列。遇到未添加该列的资源，剧情对白和说话人标签各自回退到英文列。
 
 剧情数据用下面的命令在本地处理。`--cn-apk` 指向国服 APK；`--source-root` 是已下载数据中 `common_lang/...` 的本地镜像；`--output-root` 只存补丁后的 CPK，均不提交。
 
@@ -93,3 +93,9 @@ python FFBE_localization/scripts/patch_story_zh_cn.py `
 战斗对白用 `patch_battle_zh_cn.py` 处理 r39 的 `Ver127_dhR7sSxt.dat`。把历史国际服 `localized_texts/zh/Ver131_dhR7sSxt.dat` 下载到本地，用 `--reference` 指向该文件，用 `--reference-apk` 指向原版离线 APK 以读取加密表清单。该模式需要 Python 的 `cryptography` 和 `opencc-python-reimplemented`。
 
 生成器按脚本 ID、条件、命令和原英文匹配历史繁中资源并转简体。`locales/zh-CN/battle-dialogue.json` 补齐缺口并优先保留已验收的 Lasswell 译句，`sha256:` 键对应原英文 UTF-8 的摘要。输出统计将可识别的非空对白和无法解析的带引号命令分别计数。生成器保留原命令、英文和首通跳过标志，只在对应参数列里添加简中变体。构建 APK 时传入 `--battle-patch` 以启用语言选择。
+
+### 对白说话人
+
+对合并后的剧情 TAR 运行 `patch_teller_zh_cn.py --names locales/zh-CN/speaker-names.json --output ...`，保留已有国服姓名并填补缺失标签。为剧情里的 NPC 名单同时提供本地 `F_TEXT_NPC_NAME.ndjson`（`--npc-base`）、历史 `Ver32_A55coosK.dat`（`--npc-reference`）、用于读清单的 `--reference-apk` 和 `--npc-output`。APK 构建器用 `--npc-names` 接收生成的名单。
+
+战斗对白构建器用 `--speakers locales/zh-CN/speaker-names.json` 启用姓名映射。它优先使用该名单中的译名，并按说话人 ID 和英文标签复用档案中唯一匹配的译名。战斗指令、角色 ID 和英文标签原样保留。
