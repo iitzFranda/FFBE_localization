@@ -376,6 +376,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    *((f"quest_unavailable_{label}.png",) for label in QUEST_UNAVAILABLE_LABELS)],
                                   fit=fit_quest_frame)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
+                if {"mission.plist", "mission.png"} <= unit_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "mission",
+                                      [("middlebutton_red_label_details.png",),
+                                       ("middlebutton_red_label_receivingreward.png",)])
                 if {"town.plist", "town.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "town",
                                       [*((f"middlebutton_label_{label}_town.png",) for label in TOWN_SHOP_LABELS),
