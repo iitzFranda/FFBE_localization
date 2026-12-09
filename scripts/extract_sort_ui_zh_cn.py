@@ -107,6 +107,7 @@ RAID_UI_LABELS = (
 SUMMON_BUTTONS = (
     "a_default", "a_multi", "c_default", "c_multi", "n", "n2", "n_default_l",
     "n_default_r", "r", "r_default_l", "r_default_r", "r_ticket",
+    "r_free", "r_multi", "r_2times", "r_3times", "r_4times", "r_5times", "r_6times", "r_7times",
 )
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
