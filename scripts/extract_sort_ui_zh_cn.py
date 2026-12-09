@@ -174,6 +174,15 @@ def fit_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
     return None
 
 
+def fit_home_mode(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if tile.size != (336, 280) or size != (344, 280):
+        return None
+    # The carousel keeps the international button geometry and centers the official art.
+    frame = Image.new("RGBA", size)
+    frame.paste(tile, (4, 0))
+    return frame
+
+
 def restore_source_frame(image: Image.Image, frame: dict, size: tuple[int, int]) -> Image.Image | None:
     # Use the recorded source origin for atlases with cropped or rotated frames.
     width, height = size
@@ -326,6 +335,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
                 unit_atlas_files = list_cpk_filenames(en_unit_cpk)
+                if {"mypage_ext2.plist", "mypage_ext2.png"} <= unit_atlas_files & cn_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext2",
+                                      [tuple(f"mypage_{mode}{state}.png" for state in (1, 2, 3))
+                                       for mode in ("craft", "expedition", "summon")], fit=fit_home_mode)
                 if {"mypage_ext3.plist", "mypage_ext3.png"} <= unit_atlas_files & cn_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext3",
                                       [("mypage_icon_dailyreward1.png", "mypage_icon_dailyreward2.png")])
