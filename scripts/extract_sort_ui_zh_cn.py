@@ -96,6 +96,8 @@ COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 VORTEX_TABS = ("event", "training", "special", "enemy")
 CRAFT_TYPES = ("equip", "item", "ability")
 CRAFT_EQUIPMENT_TABS = ("weapon", "armor", "accessory")
+AWARD_TABS = ("achieve", "quest", "colosseum", "arena", "enemy", "total")
+PLAYER_INFO_BUTTONS = ("commentedit", "changename", "setemblem")
 LIBRARY_LABELS = (
     "item", "material", "equip", "ability", "recipe", "unit", "monster", "summon", "gallery",
 )
@@ -270,6 +272,13 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "special",
                                   [tuple(f"spd_tab_{tab}{state}.png" for state in (1, 2))
                                    for tab in VORTEX_TABS], restore_source=True)
+            if {"achieve.plist", "achieve.png"} <= atlas_files & cn_atlas_files:
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "achieve",
+                                  [*(tuple(f"achieve_tab_{tab}_{state}.png" for state in (1, 2))
+                                     for tab in AWARD_TABS),
+                                   ("minibutton_label_achievedetail.png",),
+                                   ("minibutton_label_set.png",),
+                                   ("minibutton_label_rewards.png",)], restore_source=True)
             if en_unit_cpk:
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
@@ -321,6 +330,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   [*((label,) for label in PROMPT_LABELS),
                                    ("minibutton_label_sortfilter.png", "minibutton_label_filtering.png"),
                                    ("minibutton_label_selectall.png", "minibutton_label_selectclear.png")])
+                if {"menu.plist", "menu.png"} <= list_cpk_filenames(en_prompt_cpk) & list_cpk_filenames(cn_prompt_cpk):
+                    write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "menu",
+                                      [(f"largebutton_label_{name}.png",) for name in PLAYER_INFO_BUTTONS],
+                                      restore_source=True)
             if not metadata:
                 raise ValueError("No compatible UI sprites")
             bundle.writestr("frames.json", json.dumps(metadata, sort_keys=True))
