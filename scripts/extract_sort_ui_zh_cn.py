@@ -109,6 +109,12 @@ SUMMON_BUTTONS = (
     "n_default_r", "r", "r_default_l", "r_default_r", "r_ticket",
     "r_free", "r_multi", "r_2times", "r_3times", "r_4times", "r_5times", "r_6times", "r_7times",
 )
+SUMMON_BALANCE_FRAMES = (
+    ("gacha_arenaticketinfo.png",), ("gacha_bondsinfo.png",),
+    ("gacha_ticketinfo_1.png", "gacha_ticketinfo_2.png"),
+    ("minibutton_label_campaign.png",), ("minibutton_label_unitlist.png",),
+)
+SUMMON_TICKET_INFO_FRAMES = (("gacha_lapisticketinfo_1.png", "gacha_lapisticketinfo_2.png"),)
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 VORTEX_TABS = ("event", "training", "special", "enemy")
@@ -331,6 +337,26 @@ def keep_home_equipment_badge(tile: Image.Image, original: Image.Image) -> Image
     return tile
 
 
+def fit_summon_balance(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if size == (212, 68) and tile.size in {(212, 69), (213, 69)}:
+        return tile.resize(size, Image.Resampling.LANCZOS)
+    return fit_frame(tile, size)
+
+
+def fit_summon_ticket_info(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if size != (212, 42) or tile.size not in {(218, 38), (219, 38)}:
+        return None
+    result = Image.new("RGBA", size)
+    result.paste(tile.crop((144, 0, 207, 38)), (141, 2))
+    return result
+
+
+def keep_summon_ticket_balance(tile: Image.Image, original: Image.Image) -> Image.Image:
+    # The ticket icon differs and the counter is positioned by the GL layout.
+    tile.paste(original.crop((0, 0, 141, 42)), (0, 0))
+    return tile
+
+
 def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
                       cn_atlas=None, aliases=None, fit=fit_frame, restore_source=False, compose=None):
     en_frames, en_image = read_atlas(en_cpk, atlas)
@@ -429,7 +455,12 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                       compose=keep_home_equipment_badge)
                 if {"gacha.plist", "gacha.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "gacha",
-                                      [("minibutton_label_percentage.png",)])
+                                      [("minibutton_label_percentage.png",), *SUMMON_BALANCE_FRAMES],
+                                      fit=fit_summon_balance)
+                if {"gacha2.plist", "gacha2.png"} <= unit_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "gacha2",
+                                      SUMMON_TICKET_INFO_FRAMES, fit=fit_summon_ticket_info,
+                                      compose=keep_summon_ticket_balance)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [*((f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS),
                                    *((label,) for label in UNIT_MENU_LABELS),
