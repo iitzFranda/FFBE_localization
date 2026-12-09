@@ -19,6 +19,7 @@ ATLAS_NAMES = {
         "sort_tab_sort", "sort_tab_filter", "sort_label_recovery_l",
         "sort_label_strecovery_l", "sort_label_support_l",
         "sort_label_other_l", "sort_label_special_s", "sort_label_rare_l",
+        "sort_label_recovery_s", "sort_label_support_s", "sort_label_other_s",
     ),
     "sort_ext3": (
         "sort_label_asc_l", "sort_label_desc_l", "sort_label_asc_s", "sort_label_desc_s",
@@ -26,6 +27,9 @@ ATLAS_NAMES = {
         "sort_label_evomaterial_l", "sort_label_hp_l", "sort_label_mp_l",
         "sort_label_attack_l", "sort_label_defense_l", "sort_label_mind_l",
         "sort_label_lv_l", "sort_label_no_l", "sort_label_get_l",
+        "sort_label_attack_s", "sort_label_defense_s",
+        "sort_label_magic_white_s", "sort_label_magic_black_s",
+        "sort_label_magic_green_s", "sort_label_magic_blue_s",
     ),
     "sort_ext4": (
         "sort_label_all_s", "sort_label_combat_auxiliary_s",
@@ -51,6 +55,13 @@ COMPACT_SORT_TABS = {
     f"sort_tab_{tab}_s_{state}.png": f"sort_tab_{tab}_{index}.png"
     for tab in ("sort", "filter")
     for index, state in ((1, "off"), (2, "on"))
+}
+ABILITY_TAB_LABELS = {
+    "sort_ext4": {
+        "all": "all", "buttlesupport": "combat_auxiliary", "statussupport": "status_auxiliary",
+        "magic": "magic",
+    },
+    "sort_ext2": {"special": "special"},
 }
 BATTLE_LABELS = (
     "auto", "memory", "reload", "menu", "item", "magic", "quest",
@@ -158,13 +169,28 @@ def fit_compact_sort_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Imag
     return canvas.resize(size, Image.Resampling.LANCZOS)
 
 
-def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *, cn_atlas=None):
+def fit_ability_tab_label(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if tile.size not in {(104, 64), (105, 64)} or size not in {(98, 40), (98, 56)}:
+        return None
+    bounds = tile.getchannel("A").getbbox()
+    if bounds is None:
+        return None
+    label = tile.crop(bounds)
+    width, height = size
+    label.thumbnail((width - 8, height - 4), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGBA", size)
+    canvas.paste(label, ((width - label.width) // 2, (height - label.height) // 2))
+    return canvas
+
+
+def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
+                      cn_atlas=None, aliases=None, fit=fit_frame):
     en_frames, en_image = read_atlas(en_cpk, atlas)
     cn_frames, cn_image = read_atlas(cn_cpk, cn_atlas or atlas)
     for names in frame_groups:
         pairs = []
         for key in names:
-            cn_key = COMPACT_SORT_TABS.get(key, key)
+            cn_key = aliases[key] if aliases else key
             if key not in en_frames or cn_key not in cn_frames:
                 break
             old = whole_frame(en_frames[key])
@@ -177,7 +203,6 @@ def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *, 
                 new = whole_frame(cn_frame)
                 if new is None:
                     break
-                fit = fit_compact_sort_tab if cn_key != key else fit_frame
                 cn_tile = fit(crop_frame(cn_image, new), old[2:])
             if cn_tile is None:
                 break
@@ -205,7 +230,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
             if {"sort2.plist", "sort2.png"} <= list_cpk_filenames(en_cpk):
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "sort2",
                                   [tuple(f"sort_tab_{tab}_s_{state}.png" for state in ("off", "on"))
-                                   for tab in ("sort", "filter")], cn_atlas="sort_ext2")
+                                   for tab in ("sort", "filter")], cn_atlas="sort_ext2",
+                                  aliases=COMPACT_SORT_TABS, fit=fit_compact_sort_tab)
             if en_unit_cpk:
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
@@ -214,6 +240,14 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    *((label,) for label in UNIT_MENU_LABELS),
                                    *(tuple(f"unit_tab_{tab}_{state}.png" for state in (1, 2))
                                      for tab in UNIT_LIST_TABS)])
+                if {"unit3.plist", "unit3.png"} <= list_cpk_filenames(en_unit_cpk):
+                    for atlas, labels in ABILITY_TAB_LABELS.items():
+                        groups = [tuple(f"unit_btn9_text_{name}_{state}.png" for state in (1, 2))
+                                  for name in labels]
+                        aliases = {f"unit_btn9_text_{name}_{state}.png": f"sort_label_{label}_s{state}.png"
+                                   for name, label in labels.items() for state in (1, 2)}
+                        write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "unit3", groups,
+                                          cn_atlas=atlas, aliases=aliases, fit=fit_ability_tab_label)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_ext2",
                                   [*BATTLE_MENU_LABELS,
                                    *((f"battle_com_{label}_btn1.png", f"battle_com_{label}_btn2.png")
