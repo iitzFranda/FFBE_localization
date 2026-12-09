@@ -84,6 +84,7 @@ WORLD_UI_LABELS = (
     ("home_icon1.png", "home_icon2.png"),
     ("sp_dungeon_icon1.png", "sp_dungeon_icon2.png"),
     ("largebutton_label_departure.png",),
+    ("middlebutton_label_itemedit.png",),
     ("quest_level.png",),
     ("quest_wave.png",),
     ("quest_stamina.png",),
@@ -318,7 +319,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    *(tuple(f"unit_tab_{tab}_{state}.png" for state in (1, 2))
                                      for tab in UNIT_LIST_TABS),
                                    ("party_load_icon1.png", "party_load_icon2.png"),
-                                   ("party_save_icon1.png", "party_save_icon2.png")])
+                                   ("party_save_icon1.png", "party_save_icon2.png"),
+                                   ("unit_partyload.png", "unit_partysave.png"),
+                                   ("normal_party_icon1.png", "normal_party_icon2.png"),
+                                   ("arena_party_icon1.png", "arena_party_icon2.png")])
                 if {"unit3.plist", "unit3.png"} <= unit_atlas_files:
                     for atlas, labels in ABILITY_TAB_LABELS.items():
                         groups = [tuple(f"unit_btn9_text_{name}_{state}.png" for state in (1, 2))
