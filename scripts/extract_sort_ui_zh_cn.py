@@ -57,6 +57,9 @@ WORLD_UI_LABELS = (
     ("quest_stamina.png",),
     ("quest_stamina_large.png",),
 )
+LIBRARY_LABELS = (
+    "item", "material", "equip", "ability", "recipe", "unit", "monster", "summon", "gallery",
+)
 PROMPT_LABELS = (
     "middlebutton_label_option.png", "middlebutton_label_yes.png", "middlebutton_label_no.png",
     "middlebutton_label_return.png", "middlebutton_label_next.png",
@@ -179,11 +182,14 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("quest_mission_cleared.png", "quest_mission_achieving.png"),
                                    *WORLD_UI_LABELS])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "dictionary",
+                                  [(f"largebutton_label_dic_{label}.png",) for label in LIBRARY_LABELS])
             if en_prompt_cpk:
                 cn_prompt_cpk = Path(work) / "resources_pretutorial.cpk"
                 cn_prompt_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_pretutorial.cpk"))
                 write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "common_ext2",
-                                  [(label,) for label in PROMPT_LABELS])
+                                  [*((label,) for label in PROMPT_LABELS),
+                                   ("minibutton_label_sortfilter.png", "minibutton_label_filtering.png")])
             if not metadata:
                 raise ValueError("No compatible UI sprites")
             bundle.writestr("frames.json", json.dumps(metadata, sort_keys=True))
