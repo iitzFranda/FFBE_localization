@@ -99,3 +99,9 @@ python FFBE_localization/scripts/patch_story_zh_cn.py `
 对合并后的剧情 TAR 运行 `patch_teller_zh_cn.py --names locales/zh-CN/speaker-names.json --output ...`，保留已有国服姓名并填补缺失标签。为剧情里的 NPC 名单同时提供本地 `F_TEXT_NPC_NAME.ndjson`（`--npc-base`）、历史 `Ver32_A55coosK.dat`（`--npc-reference`）、用于读清单的 `--reference-apk` 和 `--npc-output`。APK 构建器用 `--npc-names` 接收生成的名单。
 
 战斗对白构建器用 `--speakers locales/zh-CN/speaker-names.json` 启用姓名映射。它优先使用该名单中的译名，并按说话人 ID 和英文标签复用档案中唯一匹配的译名。战斗指令、角色 ID 和英文标签原样保留。
+
+### 兵员详情和道具
+
+APK 构建器通过 `--unit-ui locales/zh-CN/unit-ui.json` 读取兵员页签、装备栏和详情按钮的简中标签。
+
+用 `build_unit_item_zh_cn.py` 将 r39 本地 `text_decoded` 目录（`--base`）与封存国际服的繁中 `localized_texts/zh` 目录（`--reference`）对齐。传入基准 `--apk` 以读取清单，用 `--output` 生成本地 JSON，再传给 APK 构建器的 `--mst-text`。保留原版英文、控制标签和占位符，编号相同且原英文一致的唯一匹配可进入词库。构建需要 `cryptography` 和 `opencc-python-reimplemented`。
