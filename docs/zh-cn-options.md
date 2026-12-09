@@ -104,4 +104,6 @@ python FFBE_localization/scripts/patch_story_zh_cn.py `
 
 APK 构建器通过 `--unit-ui locales/zh-CN/unit-ui.json` 读取兵员页签、装备栏和详情按钮的简中标签。
 
+道具、素材、装备和能力列表的标题、空列表提示和排序标题取自国服 APK 的 `assets/cpk/Localized_Texts/text_Text_En.csv`。列表按钮文案以国服 `resources_pretutorial.cpk` 中的 `common_ext2` 图集为准。简中以外的语言及未匹配项继续读取客户端原文。
+
 用 `build_unit_item_zh_cn.py` 将 r39 本地 `text_decoded` 目录（`--base`）与封存国际服的繁中 `localized_texts/zh` 目录（`--reference`）对齐。传入基准 `--apk` 以读取清单，用 `--output` 生成本地 JSON，再传给 APK 构建器的 `--mst-text`。保留原版英文、控制标签和占位符，编号相同且原英文一致的唯一匹配可进入词库。构建需要 `cryptography` 和 `opencc-python-reimplemented`。
