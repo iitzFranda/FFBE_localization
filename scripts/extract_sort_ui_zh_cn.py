@@ -20,6 +20,7 @@ ATLAS_NAMES = {
         "sort_label_strecovery_l", "sort_label_support_l",
         "sort_label_other_l", "sort_label_special_s", "sort_label_rare_l", "sort_label_rank_l",
         "sort_label_recovery_s", "sort_label_support_s", "sort_label_other_s",
+        "sort_label_possible_l",
     ),
     "sort_ext3": (
         "sort_label_asc_l", "sort_label_desc_l", "sort_label_asc_s", "sort_label_desc_s",
@@ -31,6 +32,7 @@ ATLAS_NAMES = {
         "sort_label_magic_white_s", "sort_label_magic_black_s",
         "sort_label_magic_green_s", "sort_label_magic_blue_s",
         "sort_label_lastplay_l", "sort_label_addfriend_l",
+        "sort_label_impossible_l",
     ),
     "sort_ext4": (
         "sort_label_all_s", "sort_label_combat_auxiliary_s",
@@ -42,6 +44,7 @@ ATLAS_NAMES = {
         "sort_label_rare3start_s", "sort_label_rare4start_s", "sort_label_rare5start_s",
         "sort_label_on_s", "sort_label_off_s", "sort_label_enlightenment_l",
         "sort_label_numhelp_l",
+        "sort_label_possession_l", "sort_label_notpossession_l", "sort_label_kind_l",
     ),
 }
 EQUIPMENT_SLOTS = (
@@ -91,6 +94,8 @@ WORLD_UI_LABELS = (
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 VORTEX_TABS = ("event", "training", "special", "enemy")
+CRAFT_TYPES = ("equip", "item", "ability")
+CRAFT_EQUIPMENT_TABS = ("weapon", "armor", "accessory")
 LIBRARY_LABELS = (
     "item", "material", "equip", "ability", "recipe", "unit", "monster", "summon", "gallery",
 )
@@ -294,6 +299,11 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest2",
                                       [tuple(f"quest_tab_{tab}_{state}.png" for state in (1, 2))
                                        for tab in COMPANION_TABS], fit=fit_companion_tab)
+                if {"create_ext2.plist", "create_ext2.png"} <= unit_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "create_ext2",
+                                      [*((f"largebutton_label_create{kind}.png",) for kind in CRAFT_TYPES),
+                                       *(tuple(f"cre_label_{tab}_{state}.png" for state in (1, 2))
+                                         for tab in CRAFT_EQUIPMENT_TABS)], restore_source=True)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_ext3",
                                   [("escape_icon1.png", "escape_icon2.png"),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
