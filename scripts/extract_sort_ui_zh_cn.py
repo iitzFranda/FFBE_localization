@@ -46,6 +46,7 @@ UNIT_MENU_LABELS = (
     "middlebutton_label_change.png", "middlebutton_label_powerup.png",
     "middlebutton_label_evo.png", "minibutton_label_leaderchange.png",
 )
+UNIT_LIST_TABS = ("normal", "other", "all")
 BATTLE_LABELS = (
     "auto", "memory", "reload", "menu", "item", "magic", "quest",
     "targetmonster", "targetparty", "targetrival",
@@ -180,7 +181,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [*((f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS),
-                                   *((label,) for label in UNIT_MENU_LABELS)])
+                                   *((label,) for label in UNIT_MENU_LABELS),
+                                   *(tuple(f"unit_tab_{tab}_{state}.png" for state in (1, 2))
+                                     for tab in UNIT_LIST_TABS)])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_ext2",
                                   [*BATTLE_MENU_LABELS,
                                    *((f"battle_com_{label}_btn1.png", f"battle_com_{label}_btn2.png")
