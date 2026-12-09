@@ -36,6 +36,10 @@ MAIN_STORY_DIRS = (
     "map/11",
 )
 STORY_PACK_RE = re.compile(r"^1\d{8,}$")
+STORY_EVENT_DIRS = tuple(f"event/{suffix}" for suffix in (
+    "SP", "SP2", "SP3", "SP4", "SP5", "SPR1", "SPR2", "SPR3", "SPR4", "SPR5",
+))
+CONTROL_TAG = re.compile(r"<[^>]+>")
 
 
 def pack_id(filename: str) -> str:
@@ -82,6 +86,22 @@ def verify_pack(path: Path, column: int) -> tuple[int, list[str]]:
     return checked, bad
 
 
+def keep_compatible_scene_rows(raw: bytes, cn_rows: dict[str, dict[str, str]]) -> int:
+    rejected = 0
+    for name, plain, *_ in _TocParser(raw).sg_entries():
+        translations = cn_rows.get(name, {})
+        for body, _ in iter_sg_records(plain.decode("utf-8")):
+            parts = body.split("^")
+            if len(parts) < 3 or parts[0] not in translations:
+                continue
+            original = CONTROL_TAG.findall(parts[1].replace("<br>", ""))
+            translated = CONTROL_TAG.findall(translations[parts[0]].replace("<br>", ""))
+            if original != translated:
+                del translations[parts[0]]
+                rejected += 1
+    return rejected
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cn-apk", type=Path, required=True, help="CN server APK containing assets/cpk/common_lang")
@@ -92,11 +112,13 @@ def main() -> None:
                         help="Zero-based ^ field for the appended text column (default 9)")
     parser.add_argument("--dir", action="append", dest="dirs", metavar="EVENT_DIR",
                         help="Story event directory under common_lang/sd, repeatable")
+    parser.add_argument("--story-events", action="store_true",
+                        help="Patch activity scenes in SP and SPR using matching paths and control tags")
     args = parser.parse_args()
 
     if not 0 <= args.column < 32:
         parser.error("--column must be between 0 and 31")
-    dirs = tuple(args.dirs) if args.dirs else MAIN_STORY_DIRS
+    dirs = tuple(args.dirs) if args.dirs else (STORY_EVENT_DIRS if args.story_events else MAIN_STORY_DIRS)
     allowed = {f"common_lang/sd/{d}" for d in dirs}
 
     cn_index = load_cn_index(args.cn_apk)
@@ -112,6 +134,7 @@ def main() -> None:
     total_rows = total_tr = total_fb = 0
 
     with zipfile.ZipFile(args.cn_apk) as archive:
+        members = set(archive.namelist())
         for path in sorted(source_root.rglob("*.cpk")):
             rel = path.relative_to(source_root)
             rel_posix = rel.as_posix()
@@ -119,19 +142,26 @@ def main() -> None:
             if parent not in allowed:
                 continue
             target_id = pack_id(path.name)
-            if not STORY_PACK_RE.match(target_id):
+            if not (target_id.isdecimal() if args.story_events else STORY_PACK_RE.match(target_id)):
                 continue
 
             bucket = by_dir[parent]
             bucket["targets"] += 1
-            if target_id not in cn_index:
+            if args.story_events:
+                exact_path = f"assets/cpk/{parent}/{target_id}.cpk"
+                cn_member = exact_path if exact_path in members else None
+            else:
+                cn_member = cn_index.get(target_id)
+            if cn_member is None:
                 missing_cn.append({"pack": rel_posix, "id": target_id, "reason": "no_cn_pack"})
                 bucket["no_cn_pack"] += 1
                 continue
 
             try:
-                cn_rows = read_cn_rows(archive, cn_index[target_id])
+                cn_rows = read_cn_rows(archive, cn_member)
                 gl_raw = path.read_bytes()
+                if args.story_events:
+                    bucket["incompatible_controls"] += keep_compatible_scene_rows(gl_raw, cn_rows)
                 patched, stats = patch_cpk_sg_zh_cn_column(gl_raw, cn_rows, args.column)
             except Exception as exc:  # noqa: BLE001 - report per-pack and continue
                 errors.append({"pack": rel_posix, "id": target_id, "error": str(exc)})
@@ -196,6 +226,7 @@ def main() -> None:
             "total": total_rows,
             "translated": total_tr,
             "fallback": total_fb,
+            "incompatible_controls": sum(v["incompatible_controls"] for v in by_dir.values()),
         },
         "by_dir": {k: dict(v) for k, v in sorted(by_dir.items())},
         "patched_packs": results,

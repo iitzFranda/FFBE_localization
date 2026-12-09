@@ -86,3 +86,8 @@ python FFBE_localization/scripts/patch_story_zh_cn.py `
 2026-12-08 的本地素材结果：614 个主线路场景目标，605 个成功写入；12,343 行剧情，12,287 行有国服简中（99.5%），56 行回退英文。8 个场景在国服 APK 中没有对应 CPK，1 个场景没有 `_sg` 行。`map/11` 以外的地图包在国服 APK 中没有对应资源，正文回退英文。战斗脚本对白和角色名来自 MST/服务器文本，不在这批 CPK 内，仍显示英文或原文。`zh`（繁體中文）的列和资源没有改动。
 
 已在 `FFBE_ZH_CN_TEST` 用新的语言列实播验收：新游戏序章的水晶场景、Earth Shrine 入口场景和 Latius Woods 前的对白显示简中；同一行切到 English 后显示原文。截图和录像保存在本地 `local-assets/zh-cn-options/test/story/`，不提交。
+### 活动和战斗对白
+
+对 r39 的活动 CPK 使用 `patch_story_zh_cn.py --story-events`。该模式只在对应的 `SP*`、`SPR*` 目录内查找国服同名包，检查除换行标签外的控制标签，无法安全匹配的行沿用英文。将生成的 CPK 与主线补丁放入同一个本地 TAR 后交给 APK 构建器。
+
+战斗对白用 `patch_battle_zh_cn.py` 处理 r39 的 `Ver127_dhR7sSxt.dat`，以 `locales/zh-CN/battle-dialogue.json` 为文案表。本批文案只含 Lasswell 的战斗样本 `111020303`。生成器保留原命令和英文，并在对应参数列里添加简中变体。构建 APK 时传入 `--battle-patch` 以启用语言选择。
