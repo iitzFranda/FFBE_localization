@@ -81,6 +81,7 @@ BATTLE_MENU_LABELS = (
     ("battle_list_return_btn1.png", "battle_list_return_btn2.png"),
 )
 BATTLE_NUMBER_LABELS = ("battlenum_battle.png", "battlenum_turn.png")
+BATTLE_LIMIT_GAUGES = (("battle_unit_limit_gauge.png", "battle_unit_limit_gauge_full.png"),)
 WORLD_UI_LABELS = (
     ("home_icon1.png", "home_icon2.png"),
     ("sp_dungeon_icon1.png", "sp_dungeon_icon2.png"),
@@ -497,6 +498,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                      for label in BATTLE_LABELS)])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_wave",
                                   [(label,) for label in BATTLE_NUMBER_LABELS], restore_source=True)
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle", BATTLE_LIMIT_GAUGES)
                 if {"quest2.plist", "quest2.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest2",
                                       [*(tuple(f"quest_tab_{tab}_{state}.png" for state in (1, 2))
