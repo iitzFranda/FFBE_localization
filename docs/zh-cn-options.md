@@ -113,9 +113,12 @@ python -m pip install Pillow
 python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
   --cn-apk <国服 APK> `
   --en-cpk <r39 的 en/sd/resources/Ver202_resources.cpk> `
-  --output <本地 sort-ui.zip>
+  --en-unit-cpk <r39 的 en/sd/resources/Ver162_resources_tutorial.cpk> `
+  --output <本地 equipment-sort-ui.zip>
 ```
 
-把生成的 ZIP 通过 `--sort-sprites` 传给 APK 构建器。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
+提供 `--en-unit-cpk` 时，提取器还从国服 `resources_tutorial.cpk` 的 `unit_ext3` 图集匹配装备槽标签，保留原图自带的槽位图标。国服未提供对应标签的槽位沿用英文。
+
+把生成的 ZIP 通过 `--ui-sprites` 传给 APK 构建器。`--sort-sprites` 是同一参数的旧名称。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
 
 用 `build_unit_item_zh_cn.py` 将 r39 本地 `text_decoded` 目录（`--base`）与封存国际服的繁中 `localized_texts/zh` 目录（`--reference`）对齐。传入基准 `--apk` 以读取清单，用 `--output` 生成本地 JSON，再传给 APK 构建器的 `--mst-text`。保留原版英文、控制标签和占位符，编号相同且原英文一致的唯一匹配可进入词库。构建需要 `cryptography` 和 `opencc-python-reimplemented`。

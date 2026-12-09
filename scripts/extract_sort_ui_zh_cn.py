@@ -1,4 +1,4 @@
-"""Extract matching official sorter sprites for the offline preview."""
+"""Extract matching official sorting and equipment slot sprites for the offline preview."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,8 @@ ATLAS_NAMES = {
         "sort_label_other_l", "sort_label_special_s",
     ),
     "sort_ext3": (
-        "sort_label_asc_l", "sort_label_desc_l", "sort_label_material_l",
+        "sort_label_asc_l", "sort_label_desc_l", "sort_label_asc_s", "sort_label_desc_s",
+        "sort_label_material_l", "sort_label_magic_l",
         "sort_label_evomaterial_l", "sort_label_hp_l", "sort_label_mp_l",
         "sort_label_attack_l", "sort_label_defense_l", "sort_label_mind_l",
     ),
@@ -31,6 +32,10 @@ ATLAS_NAMES = {
         "sort_label_item_l", "sort_label_name_ability_l", "sort_label_type_l",
     ),
 }
+EQUIPMENT_SLOTS = (
+    "rhand", "lhand", "bothhand", "head", "body", "accessory1", "accessory2",
+    "materia1", "materia2", "materia3", "materia4", "materia5", "materia6",
+)
 
 
 def read_atlas(pack: Path, name: str) -> tuple[dict, Image.Image]:
@@ -78,7 +83,31 @@ def fit_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
     return None
 
 
-def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path) -> None:
+def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups):
+    en_frames, en_image = read_atlas(en_cpk, atlas)
+    cn_frames, cn_image = read_atlas(cn_cpk, atlas)
+    for names in frame_groups:
+        pairs = []
+        for key in names:
+            if key not in en_frames or key not in cn_frames:
+                break
+            old = whole_frame(en_frames[key])
+            new = whole_frame(cn_frames[key])
+            if old is None or new is None:
+                break
+            cn_tile = fit_frame(crop_frame(cn_image, new), old[2:])
+            if cn_tile is None:
+                break
+            pairs.append((key, old, cn_tile))
+        if len(pairs) != len(names):
+            continue
+        for key, old, cn_tile in pairs:
+            metadata[key] = {"rect": old, "atlas": en_image.size}
+            bundle.writestr(f"en/{key}.rgba", premultiplied_rgba(crop_frame(en_image, old)))
+            bundle.writestr(f"cn/{key}.rgba", premultiplied_rgba(cn_tile))
+
+
+def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | None = None) -> None:
     with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(cn_apk) as cn:
         cn_cpk = Path(work) / "resources.cpk"
         cn_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources.cpk"))
@@ -86,38 +115,25 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path) -> None:
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             metadata = {}
             for atlas, bases in ATLAS_NAMES.items():
-                en_frames, en_image = read_atlas(en_cpk, atlas)
-                cn_frames, cn_image = read_atlas(cn_cpk, atlas)
-                for base in bases:
-                    names = [f"{base}{'_' if base.startswith('sort_tab_') else ''}{state}.png"
-                             for state in (1, 2)]
-                    if not all(key in en_frames and key in cn_frames for key in names):
-                        continue
-                    pairs = []
-                    for key in names:
-                        old, new = whole_frame(en_frames[key]), whole_frame(cn_frames[key])
-                        if old is None or new is None:
-                            break
-                        cn_tile = fit_frame(crop_frame(cn_image, new), old[2:])
-                        if cn_tile is None:
-                            break
-                        pairs.append((key, old, cn_tile))
-                    if len(pairs) != len(names):
-                        continue
-                    for key, old, cn_tile in pairs:
-                        metadata[key] = {"rect": old, "atlas": en_image.size}
-                        bundle.writestr(f"en/{key}.rgba", premultiplied_rgba(crop_frame(en_image, old)))
-                        bundle.writestr(f"cn/{key}.rgba", premultiplied_rgba(cn_tile))
+                frame_groups = [tuple(f"{base}{'_' if base.startswith('sort_tab_') else ''}{state}.png"
+                                      for state in (1, 2)) for base in bases]
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups)
+            if en_unit_cpk:
+                cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
+                cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
+                                  [(f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS])
             if not metadata:
-                raise ValueError("No compatible sorter sprites")
+                raise ValueError("No compatible UI sprites")
             bundle.writestr("frames.json", json.dumps(metadata, sort_keys=True))
-    print(f"Extracted {len(metadata)} matched sorter sprites")
+    print(f"Extracted {len(metadata)} matched UI sprites")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cn-apk", type=Path, required=True)
     parser.add_argument("--en-cpk", type=Path, required=True)
+    parser.add_argument("--en-unit-cpk", type=Path, help="r39 English Ver162_resources_tutorial.cpk")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    extract_tiles(args.cn_apk, args.en_cpk, args.output)
+    extract_tiles(args.cn_apk, args.en_cpk, args.output, args.en_unit_cpk)
