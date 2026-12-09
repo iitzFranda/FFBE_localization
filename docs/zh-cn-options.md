@@ -138,6 +138,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 追加 `--include-locations` 可同时加入区域名、城镇名和简介、商店名与店主称谓。DAT 目录再加入 `files/mst` 下的 `Ver611_Fvix6V0n.dat`、`Ver64_6P9XZ7ts.dat`、`Ver54_QJF37LcR.dat`、`Ver323_v34C8PdG.dat`，以及 `files/localized_texts/en` 下的 `Ver219_4qiOcmtJ.dat`、`Ver20_N12vEZpN.dat`、`Ver20_KLoYS0Tj.dat`、`Ver260_h23JuUGF.dat`、`Ver85_KFL34pbm.dat`。城镇简介还需对上原文和缩略图，商店需对上所属城镇、店名、店主原称谓与店铺类型。
 
+「城镇选项」「小地图」「选项」「世界」「攻略」使用国服 `quest_ext3` 图集，保留普通和按下两种状态。商店的「购买」「详情」「交换」取自 `town` 图集。
+
 关卡的「通关」和行动限制标记也来自 `quest_ext3`，关卡列表的小号通关标记按 r39 的图块尺寸缩放。编队的「唤出」和「保存」取自 `unit_ext3`，保留普通和按下两种状态。
 
 同行者列表的标题、排序和出发选项取自国服文本表。五个分类页签取自 `quest2`，国服素材比 r39 少的一行用透明像素补齐。

@@ -97,6 +97,8 @@ VORTEX_TABS = ("event", "training", "special", "enemy")
 CRAFT_TYPES = ("equip", "item", "ability")
 CRAFT_EQUIPMENT_TABS = ("weapon", "armor", "accessory")
 AWARD_TABS = ("achieve", "quest", "colosseum", "arena", "enemy", "total")
+TOWN_MAP_ICONS = ("townmenu", "minimap", "menu", "worldmap", "hint")
+TOWN_SHOP_LABELS = ("buy", "detail", "trade")
 PLAYER_INFO_BUTTONS = ("commentedit", "changename", "setemblem")
 LIBRARY_LABELS = (
     "item", "material", "equip", "ability", "recipe", "unit", "monster", "summon", "gallery",
@@ -115,6 +117,13 @@ def read_atlas(pack: Path, name: str) -> tuple[dict, Image.Image]:
 
 
 def whole_frame(frame: dict) -> tuple[int, int, int, int] | None:
+    if "textureRect" in frame:
+        rect = parse_plist_frame_rect({"frame": frame["textureRect"]})
+        size = f"{{{rect[2]},{rect[3]}}}"
+        if (not frame["textureRotated"] and frame["spriteOffset"] == "{0,0}"
+                and frame["spriteSize"] == frame["spriteSourceSize"] == size):
+            return rect
+        return None
     rect = parse_plist_frame_rect(frame)
     width, height = rect[2:]
     if (frame["rotated"] or frame["offset"] != "{0,0}"
@@ -319,10 +328,15 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   [("escape_icon1.png", "escape_icon2.png"),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
                                    ("quest_mission_cleared.png", "quest_mission_achieving.png"),
+                                   *(tuple(f"{name}_icon{state}.png" for state in (1, 2))
+                                     for name in TOWN_MAP_ICONS),
                                    *WORLD_UI_LABELS,
                                    *((f"quest_unavailable_{label}.png",) for label in QUEST_UNAVAILABLE_LABELS)],
                                   fit=fit_quest_frame)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
+                if {"town.plist", "town.png"} <= unit_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "town",
+                                      [(f"middlebutton_label_{label}_town.png",) for label in TOWN_SHOP_LABELS])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "dictionary",
                                   [(f"largebutton_label_dic_{label}.png",) for label in LIBRARY_LABELS])
             if en_prompt_cpk:
