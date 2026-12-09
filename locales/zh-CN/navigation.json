@@ -50,6 +50,8 @@
   "GATE_NO_QUEST": "现在没有任务。",
   "GATE_NOTHING_DUNGEON": "没有活动迷宫",
   "GATE_NOTHING_MISSION": "没有挑战",
+  "RAID_UNTIL_LEVEL_DOWN": "距离降级",
+  "RAID_LEFT": "剩余",
   "UNIT_TOP": "队伍编成",
   "ARENA_PARTY_EDIT": "斗技场队伍编成",
   "COMMON_LIST": "兵员一览",
