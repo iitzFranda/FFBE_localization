@@ -98,6 +98,12 @@ WORLD_UI_LABELS = (
     ("campaign_rank.png",),
     ("campaign_stamina.png",),
 )
+RAID_UI_LABELS = (
+    ("raid_gacha_icon1.png", "raid_gacha_icon2.png"),
+    *((f"quest_raid_{label}.png",) for label in (
+        "full", "hp", "info", "levelbonus", "lv", "orbcost", "orbcost_large", "stamina_large",
+    )),
+)
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 VORTEX_TABS = ("event", "training", "special", "enemy")
@@ -432,6 +438,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    *(tuple(f"{name}_icon{state}.png" for state in (1, 2))
                                      for name in TOWN_MAP_ICONS),
                                    *WORLD_UI_LABELS,
+                                   *RAID_UI_LABELS,
                                    *((f"quest_unavailable_{label}.png",) for label in QUEST_UNAVAILABLE_LABELS)],
                                   fit=fit_quest_frame)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
