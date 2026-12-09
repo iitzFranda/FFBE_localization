@@ -134,6 +134,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 土之神殿和拉迪乌斯之森的名称来自国服剧情 `111010202`，用同一剧情行的国际服对白核对。格兰谢尔特城内、芙兰街道和雷吉奥斯丘陵来自国服解锁提示。「小鬼住处」「王座前」「盗贼大本营」按 r39 的具体关卡键登记，缺少对应国服名称的关卡仍使用英文。
 
+用 `build_cn_quest_names.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 DAT 目录> --navigation locales/zh-CN/navigation.json --output <本地导航词表>` 批量加入国服迷宫和关卡名称。DAT 目录需要 `files/mst` 下的 `Ver422_1Bj4oy5Q.dat`、`Ver527_24Eka6wL.dat` 以及 `files/localized_texts/en` 下的 `Ver224_AyVqkz2B.dat`、`Ver241_pa6vblsG.dat`。迷宫按编号、所属区域、主表原名和首关编号核对。关卡还须对上所属迷宫、排序、通关标记和剧情引用。通过核对的官方名称优先，其余沿用原有导航词表或英文。把输出传给 APK 构建器的 `--navigation-text`。
+
 关卡的「通关」和行动限制标记也来自 `quest_ext3`，关卡列表的小号通关标记按 r39 的图块尺寸缩放。编队的「唤出」和「保存」取自 `unit_ext3`，保留普通和按下两种状态。
 
 同行者列表的标题、排序和出发选项取自国服文本表。五个分类页签取自 `quest2`，国服素材比 r39 少的一行用透明像素补齐。
