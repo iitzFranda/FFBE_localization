@@ -132,6 +132,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 世界地图和出发页的「首页」「夹缝」「难易度」「战斗数」「消耗体力」「出发」沿用国服 `quest_ext3` 图集。国服解锁提示里能直接核对的地名以 r39 文本键写入 `navigation.json`。世界地图、城镇与迷宫各自按自己的编号读取，未匹配的地点和关卡名沿用英文。
 
+「区域数」「关卡数」和等级免体力提示也沿用国服 `quest_ext3` 图集。简中模式将客户端绘制的等级数字移到国服图块预留的位置，并按该位置缩放。
+
 土之神殿和拉迪乌斯之森的名称来自国服剧情 `111010202`，用同一剧情行的国际服对白核对。格兰谢尔特城内、芙兰街道和雷吉奥斯丘陵来自国服解锁提示。「小鬼住处」「王座前」「盗贼大本营」按 r39 的具体关卡键登记，缺少对应国服名称的关卡仍使用英文。
 
 用 `build_cn_quest_names.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 DAT 目录> --navigation locales/zh-CN/navigation.json --output <本地导航词表>` 批量加入国服迷宫和关卡名称。DAT 目录需要 `files/mst` 下的 `Ver422_1Bj4oy5Q.dat`、`Ver527_24Eka6wL.dat` 以及 `files/localized_texts/en` 下的 `Ver224_AyVqkz2B.dat`、`Ver241_pa6vblsG.dat`。迷宫按编号、所属区域、主表原名和首关编号核对。关卡还须对上所属迷宫、排序、通关标记和剧情引用。通过核对的官方名称优先，其余沿用原有导航词表或英文。把输出传给 APK 构建器的 `--navigation-text`。

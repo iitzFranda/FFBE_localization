@@ -90,6 +90,11 @@ WORLD_UI_LABELS = (
     ("quest_stamina_large.png",),
     ("quest_clear.png",),
     ("quest_clear_big.png",),
+    ("thenumberof_area.png",),
+    ("thenumberof_stage.png",),
+    ("quest_rankbonus.png",),
+    ("campaign_rank.png",),
+    ("campaign_stamina.png",),
 )
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
