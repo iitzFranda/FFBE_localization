@@ -126,6 +126,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 图鉴首页的分类按钮来自国服 `dictionary` 图集，分类标题来自同版本的国服文本表。幻兵卡图鉴缺少对应资源，继续使用英文。图鉴列表的排序筛选按钮使用从 `common_ext2` 匹配的普通和筛选中图块。
 
+兵员列表与图鉴共用筛选面板。稀有度、基础稀有度、属性耐性等分组标题来自国服文本表，常用排序项和基础星级按钮来自 `sort_ext2`、`sort_ext3`、`sort_ext4` 图集。「清除选择」「全部选择」来自 `common_ext2`。三栏页签和未匹配的新条件保留英文。
+
 把生成的 ZIP 通过 `--ui-sprites` 传给 APK 构建器。`--sort-sprites` 是同一参数的旧名称。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
 
 挑战面板的页签和达成标记同样从国服图集提取，报酬标题取自国服文本表。用 `build_challenge_zh_cn.py --cn-apk <国服 APK> --master <F_CHALLENGE_MST.ndjson> --names <F_TEXT_CHALLENGE_NAME.ndjson> --mst-text <已有主词表> --output <新的本地主词表>` 加入常见挑战。脚本要求 r39 的任务编号、完整条件和英文标题一致。带参数、区服专属或无法核对的条件沿用英文。将新的本地主词表传给 APK 构建器的 `--mst-text`。

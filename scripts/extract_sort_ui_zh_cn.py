@@ -18,18 +18,24 @@ ATLAS_NAMES = {
     "sort_ext2": (
         "sort_tab_sort", "sort_tab_filter", "sort_label_recovery_l",
         "sort_label_strecovery_l", "sort_label_support_l",
-        "sort_label_other_l", "sort_label_special_s",
+        "sort_label_other_l", "sort_label_special_s", "sort_label_rare_l",
     ),
     "sort_ext3": (
         "sort_label_asc_l", "sort_label_desc_l", "sort_label_asc_s", "sort_label_desc_s",
         "sort_label_material_l", "sort_label_magic_l",
         "sort_label_evomaterial_l", "sort_label_hp_l", "sort_label_mp_l",
         "sort_label_attack_l", "sort_label_defense_l", "sort_label_mind_l",
+        "sort_label_lv_l", "sort_label_no_l", "sort_label_get_l",
     ),
     "sort_ext4": (
         "sort_label_all_s", "sort_label_combat_auxiliary_s",
         "sort_label_status_auxiliary_s", "sort_label_magic_s",
         "sort_label_item_l", "sort_label_name_ability_l", "sort_label_type_l",
+        "sort_label_trustname_l", "sort_label_trustvalue_l",
+        "sort_label_supertrustname_l", "sort_label_supertrustvalue_l",
+        "sort_label_series_l", "sort_label_unitname_l",
+        "sort_label_rare3start_s", "sort_label_rare4start_s", "sort_label_rare5start_s",
+        "sort_label_on_s", "sort_label_off_s", "sort_label_enlightenment_l",
     ),
 }
 EQUIPMENT_SLOTS = (
@@ -189,7 +195,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 cn_prompt_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_pretutorial.cpk"))
                 write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "common_ext2",
                                   [*((label,) for label in PROMPT_LABELS),
-                                   ("minibutton_label_sortfilter.png", "minibutton_label_filtering.png")])
+                                   ("minibutton_label_sortfilter.png", "minibutton_label_filtering.png"),
+                                   ("minibutton_label_selectall.png", "minibutton_label_selectclear.png")])
             if not metadata:
                 raise ValueError("No compatible UI sprites")
             bundle.writestr("frames.json", json.dumps(metadata, sort_keys=True))
