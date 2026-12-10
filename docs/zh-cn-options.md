@@ -210,4 +210,10 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 同时提供 `--manifest <本地 manifest_cache.json>` 和 `--quest-base <r39 迷宫和关卡 DAT 目录>` 可从国服主数据补充更多挑战。所属关卡须通过迷宫和关卡身份核对，挑战编号、槽位和完整条件也须一致，包括条件内的编号和数值。优先使用已有译文，未通过核对且无已有译文的挑战沿用英文。
 
+## 能力与能力道具
+
+用 `build_cn_ability_text.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 DAT 目录> --mst-text <已有主词表> --output <新的本地主词表>` 补充技能名称和简述，以及可装备能力道具的名称、简述和详情。DAT 目录需要 `files/mst` 下的 `Ver669_TK61DudV.dat`、`Ver404_7FGj2bCh.dat`、`Ver274_Af46DrVW.dat`，以及 `files/localized_texts/en` 下的 `Ver252_eSB5Ry3E.dat`、`Ver269_8GJBzdQV.dat`、`Ver210_2Eg5s20D.dat`、`Ver214_8g18k8jD.dat`、`Ver214_QEbXmDTD.dat`。
+
+脚本核对两版的共用技能配置和日文主表简述。可装备能力道具还须匹配道具编号、读音、类型、关联技能和图标资源。已有译文优先，缺少对应文案的条目沿用英文。将输出传给 APK 构建器的 `--mst-text`。
+
 用 `build_unit_item_zh_cn.py` 将 r39 本地 `text_decoded` 目录（`--base`）与封存国际服的繁中 `localized_texts/zh` 目录（`--reference`）对齐。传入基准 `--apk` 以读取清单，用 `--output` 生成本地 JSON，再传给 APK 构建器的 `--mst-text`。保留原版英文、控制标签和占位符，编号相同且原英文一致的唯一匹配可进入词库。构建需要 `cryptography` 和 `opencc-python-reimplemented`。
