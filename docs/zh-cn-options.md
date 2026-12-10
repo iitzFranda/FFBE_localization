@@ -226,4 +226,6 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 召唤兽列表标题来自国服文本表。详情的耐性、魔法、特殊、育成板重置、强化幻兽、幻兽成长和等级字样来自 `summon_ext3` 图集，核对两版同名图块的尺寸。
 
+选择、强化和魔法／特殊列表的标题、空列表提示，以及成长节点的属性、耐性和技能点不足提示，按国服文本表的同名键匹配。
+
 用 `build_unit_item_zh_cn.py` 将 r39 本地 `text_decoded` 目录（`--base`）与封存国际服的繁中 `localized_texts/zh` 目录（`--reference`）对齐。传入基准 `--apk` 以读取清单，用 `--output` 生成本地 JSON，再传给 APK 构建器的 `--mst-text`。保留原版英文、控制标签和占位符，编号相同且原英文一致的唯一匹配可进入词库。构建需要 `cryptography` 和 `opencc-python-reimplemented`。
