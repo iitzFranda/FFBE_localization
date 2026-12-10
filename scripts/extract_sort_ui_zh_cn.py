@@ -176,7 +176,7 @@ EQUIPMENT_ENHANCEMENT_LABELS = (
     ("rareability_icon1.png", "rareability_icon2.png"),
     ("settingequipment_icon1.png", "settingequipment_icon2.png"),
     *((f"eg_{label}.png",) for label in (
-        "ability_new", "acquire", "chooseability_bg_top", "difficulty", "difficulty_large", "floor",
+        "ability_new", "abilitybg", "acquire", "chooseability_bg_top", "difficulty", "difficulty_large", "floor",
         "frame_big", "frame_small", "growable_frame", "next_arrow", "orbcost", "orbcost_large",
         "rareability_line",
     )),
