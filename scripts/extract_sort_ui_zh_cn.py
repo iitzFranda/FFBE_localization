@@ -80,7 +80,10 @@ EVENT_LABELS = (
 BATTLE_MENU_LABELS = (
     ("battle_list_return_btn1.png", "battle_list_return_btn2.png"),
 )
-BATTLE_NUMBER_LABELS = ("battlenum_battle.png", "battlenum_turn.png")
+BATTLE_WAVE_LABELS = (
+    "battlenum_battle.png", "battlenum_turn.png",
+    "battle_prog_start.png", "battle_prog_boss.png",
+)
 BATTLE_UNIT_GAUGES = (
     ("battle_unit_limit_gauge.png", "battle_unit_limit_gauge_full.png"),
     ("battle_unit_hp_gauge.png", "battle_unit_mp_gauge.png", "battle_unit_mp_long_gauge.png"),
@@ -606,7 +609,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    *((f"battle_com_{label}_btn1.png", f"battle_com_{label}_btn2.png")
                                      for label in BATTLE_LABELS)])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_wave",
-                                  [(label,) for label in BATTLE_NUMBER_LABELS], restore_source=True)
+                                  [(label,) for label in BATTLE_WAVE_LABELS], restore_source=True)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle", BATTLE_UNIT_GAUGES)
                 if {"summon_ext3.plist", "summon_ext3.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "summon_ext3",
