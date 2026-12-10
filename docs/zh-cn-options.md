@@ -161,7 +161,7 @@ r39 的结算汇总页使用文本标签。「结算」「等级经验」和「�
 
 用 `build_cn_tutorial_names.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --story-master <r39 Ver89_PSDIR8b1.dat> --story-text <r39 英文 Ver17_j525zYCH.dat> --mst-text <已有主词表> --output <新的本地主词表>` 加入教程课程名。两服按课程编号、主表原名、触发场景、相关开关和插图列表核对。编号相同的国服专用插图也可用于确认课程。其余标题沿用英文。将新词表传给构建器的 `--mst-text`。
 
-提取图块时传入 `--en-early-tutorial-cpk <r39 英文 Ver22_tuto_tutorial.cpk>` 和 `--en-tutorial-cpk <r39 英文 Ver92_tuto.cpk>`，可加入「探索地图」「兵员③」「魔法钥匙」的国服课件。整门课的页码、文件名和尺寸必须齐全，客户端沿用国际版分页和滑动操作。
+提取图块时传入 `--en-early-tutorial-cpk <r39 英文 Ver22_tuto_tutorial.cpk>` 和 `--en-tutorial-cpk <r39 英文 Ver92_tuto.cpk>`，可加入已有对应页的国服课件，包括「探索地图」「兵员③」「魔法钥匙」「异界」「回忆之屋」「移动至帕拉迪亚」「设定同行者」「斗技场②」和四组远征说明。整门课的页码、文件名和尺寸必须齐全，客户端沿用国际版分页和滑动操作。
 
 队伍预设的读取、储存、确认和错误提示复用国服同名文本键，槽位名和队伍名继续由客户端填入。国际版槽位编号前缀 `SLOT #` 沿用英文，因为国服同名文本键的值是「排名」。
 

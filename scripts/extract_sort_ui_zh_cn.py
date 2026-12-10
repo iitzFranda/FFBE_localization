@@ -155,7 +155,13 @@ SUMMON_BOX_TABS = tuple(
 )
 TUTORIAL_PAGE_SIZE = (640, 755)
 EXPLORATION_TUTORIAL_PAGES = tuple(f"tuto9000_{page}.png" for page in range(1, 4))
-TUTORIAL_PAGE_GROUPS = (("tuto6000_1.png",), ("tuto12000_1.png",))
+TUTORIAL_PAGE_GROUPS = (
+    *(tuple(f"tuto{lesson}_{page}.png" for page in range(1, count + 1))
+      for lesson, count in ((6000, 1), (8000, 1), (12000, 1), (18000, 2),
+                            (19000, 1), (20000, 2), (28000, 3))),
+    *(tuple(f"global_expd_tuto{lesson}_{page}.png" for page in range(1, count + 1))
+      for lesson, count in ((2000, 3), (3000, 2), (4000, 2), (5000, 2))),
+)
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 COMPANION_STATS = ("hp", "mp", "attack", "defense", "magic", "mind")
