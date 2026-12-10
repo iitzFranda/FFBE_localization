@@ -138,6 +138,21 @@ RAID_UI_LABELS = (
         "full", "hp", "info", "levelbonus", "lv", "orbcost", "orbcost_large", "stamina_large",
     )),
 )
+ARENA_LABELS = (
+    ("rb_colosseum_icon1.png", "rb_colosseum_icon2.png"),
+    ("largebutton_label_rb_battlestart.png",),
+    ("largebutton_label_rb_start.png",),
+    ("rb_button_label_partyedit.png",),
+    ("rb_button_label_selectopponent.png",),
+    ("rb_minibutton_label_currentranking.png",),
+    ("rb_minibutton_label_lastranking.png",),
+    ("rb_arenapt_total.png",),
+    ("rb_result_arenapt.png",),
+    ("rb_rankingpt.png",),
+    ("rb_rankingpt_total.png",),
+    ("rb_result_rankingpt.png",),
+    ("rb_button_ranker1.png", "rb_button_ranker2.png"),
+)
 SUMMON_BUTTONS = (
     "a_default", "a_multi", "c_default", "c_multi", "n", "n2", "n_default_l",
     "n_default_r", "r", "r_default_l", "r_default_r", "r_ticket",
@@ -635,6 +650,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext3",
                                       [("mypage_icon_dailyreward1.png", "mypage_icon_dailyreward2.png")])
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext3",
+                                      [tuple(f"mypage_colosseum{state}.png" for state in (1, 2, 3))],
+                                      fit=fit_home_mode)
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext3",
                                       [("mypage_icon_eg1.png", "mypage_icon_eg2.png")],
                                       compose=keep_home_equipment_badge)
                 if {"gacha.plist", "gacha.png"} <= unit_atlas_files:
@@ -682,6 +700,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_wave",
                                   [(label,) for label in BATTLE_WAVE_LABELS], restore_source=True)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle", BATTLE_UNIT_GAUGES)
+                if {"rankingbattle.plist", "rankingbattle.png"} <= unit_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "rankingbattle", ARENA_LABELS)
                 if {"summon_ext3.plist", "summon_ext3.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "summon_ext3",
                                       [(label,) for label in ESPER_CONTROLS])

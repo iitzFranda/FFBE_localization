@@ -182,6 +182,8 @@ r39 的结算汇总页使用文本标签。「结算」「等级经验」和「�
 
 首页轮播的「制作」「远征」「召唤兽」采用国服 `mypage_ext2` 图集。普通、按下和锁定三种状态必须整组匹配。图块居中放进国际服原按钮尺寸。
 
+首页「斗技场」使用国服 `mypage_ext3` 的三态图块。斗技场内的竞技场入口、对手选择、队伍编辑、开始战斗和排名标签使用国服 `rankingbattle` 图集。两版用语指向不同货币的图块沿用英文。
+
 「次元夹缝」取自国服 `resources_special.cpk` 中 `home_animation` 的标题图块。提取器核对两版 SpriteStudio 的图集尺寸、素材名与矩形位置，只打包对应的中英文标题像素。语言切换时更新标题区域，传送门继续播放原动画。
 
 用 `build_cn_special_quests.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 任务 DAT 目录> --mst-text <已有主词表> --output <新的本地主词表>` 加入匹配的新手等任务的名称和说明。DAT 目录需要 `files/mst` 下的 `Ver140_4b6NcpLo.dat` 和 `files/localized_texts/en` 下的 `Ver56_hge62ssc.dat`。按任务分组、编号、排序、条件、目标、进度和报酬交叉确认。两服条件或报酬有差异的条目沿用英文。任务的「详细」「领取报酬」图块来自国服 `mission` 图集。
