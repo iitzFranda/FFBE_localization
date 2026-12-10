@@ -140,6 +140,7 @@ SUMMON_BOX_TABS = tuple(
 )
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
+COMPANION_STATS = ("hp", "mp", "attack", "defense", "magic", "mind")
 VORTEX_TABS = ("event", "training", "special", "enemy")
 CRAFT_TYPES = ("equip", "item", "ability")
 CRAFT_TABS = (
@@ -528,6 +529,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("party_save_icon1.png", "party_save_icon2.png"),
                                    ("unit_partyload.png", "unit_partysave.png"),
                                    ("minibutton_label_load.png", "minibutton_label_save.png"),
+                                   ("unit_chara_label_friend.png", "unit_chara_label_guest.png"),
                                    ("normal_party_icon1.png", "normal_party_icon2.png"),
                                    ("arena_party_icon1.png", "arena_party_icon2.png")])
                 if {"unit.plist", "unit.png"} <= unit_atlas_files:
@@ -568,6 +570,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_ext3",
                                   [("escape_icon1.png", "escape_icon2.png"),
                                    ("battle_txt_turn.png",),
+                                   tuple(f"fellow_status_label_{stat}.png" for stat in COMPANION_STATS),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
                                    ("quest_mission_cleared.png", "quest_mission_achieving.png"),
                                    *(tuple(f"{name}_icon{state}.png" for state in (1, 2))
@@ -594,6 +597,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 cn_prompt_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_pretutorial.cpk"))
                 write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "common_ext2",
                                   [*((label,) for label in PROMPT_LABELS),
+                                   ("rank.png",),
                                    ("minibutton_label_sortfilter.png", "minibutton_label_filtering.png"),
                                    ("minibutton_label_selectall.png", "minibutton_label_selectclear.png")])
                 if {"menu.plist", "menu.png"} <= list_cpk_filenames(en_prompt_cpk) & list_cpk_filenames(cn_prompt_cpk):
