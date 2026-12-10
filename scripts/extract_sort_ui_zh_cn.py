@@ -99,6 +99,11 @@ BATTLE_CHAIN_CELLS = (
     "Mresist1", "Mresist2", "Presist1", "Presist2",
     "OVERKILL", "OVERKILL_eff", "OVERKILL_shadow",
 )
+QUEST_RESULT_CELLS = (
+    "STAGECLEAR", "resRESULT", "resRANKUP",
+    "resBONUS", "resBONUS_lb", "resITEM_GET", "resLEVEL_UP", "resLIMITBURST_UP",
+    "resMASTER", "resNEWABILITY", "resNEWMAGIC",
+)
 BATTLE_UNIT_GAUGES = (
     ("battle_unit_limit_gauge.png", "battle_unit_limit_gauge_full.png"),
     ("battle_unit_hp_gauge.png", "battle_unit_mp_gauge.png", "battle_unit_mp_long_gauge.png"),
@@ -687,8 +692,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
                 write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_result_animation",
-                                      ("STAGECLEAR", "resRESULT", "resRANKUP"), ((1024, 512), (1022, 520)),
-                                      (1, 342, 611, 146))
+                                      QUEST_RESULT_CELLS, ((1024, 512), (1022, 520)), (1, 1, 943, 510))
                 write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_animation",
                                       ("boss_GRATS", "battle_com_auto_btn1", "boss_BOSSy", "boss_BATTLEy"),
                                       ((952, 765), (1024, 1024)), (1, 1, 880, 496))
