@@ -19,6 +19,7 @@ from ffbe_utils import load_manifest_cache_from_paths
 EXACT_CONDITIONS = {
     "Use an item": "0",
     "No items": "1",
+    "No items used": "1",
     "Use magic": "5",
     "No magic": "6",
     "Use a limit burst": "16",
@@ -154,6 +155,8 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
             raise ValueError(f"Unexpected mainland count challenge label: {code}")
         title = template.replace(f"({bound})", f"({count}{bound})")
         rules[english.format(count=count)] = (condition, title)
+        if code == "73":
+            rules[f"Clear within {count} turns total"] = (condition, title)
     for row in ndjson(names):
         key, values = row["key"], row["v"]
         if key.startswith(TITLE_PREFIX) and values:
