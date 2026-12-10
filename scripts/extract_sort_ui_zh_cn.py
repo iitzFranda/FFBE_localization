@@ -93,6 +93,7 @@ WORLD_UI_LABELS = (
     ("quest_stamina_large.png",),
     ("quest_clear.png",),
     ("quest_clear_big.png",),
+    ("quest_nocontinue.png",),
     ("thenumberof_area.png",),
     ("thenumberof_stage.png",),
     ("quest_rankbonus.png",),
