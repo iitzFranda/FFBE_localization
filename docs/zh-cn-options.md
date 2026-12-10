@@ -222,4 +222,6 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 追加 `--limit-burst-base <r39 极限技 DAT 目录>` 可一并加入极限技名称和说明。该目录需要 `files/mst` 下的 `Ver351_c5T4PIyL.dat` 与 `Ver325_0EvyjKh8.dat`，以及 `files/localized_texts/en` 下的 `Ver228_XBS8hLZD.dat` 与 `Ver231_EUsG7rlQ.dat`。两版的极限技编号、主表配置和各等级参数须一致。
 
+用 `build_cn_esper_text.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 召唤兽 DAT 目录> --mst-text <已有主词表> --output <新的本地主词表>` 加入召唤兽名称和召唤技说明。DAT 目录需要 `files/mst` 下的 `Ver32_WF57bvfG.dat`、`Ver36_tWp7f5Ma.dat`、`Ver42_zE1hx53P.dat`，以及 `files/localized_texts/en` 下的 `Ver3_148O76GI.dat`、`Ver5_k51drhZ6.dat`、`Ver5_Yjq14lAB.dat`。召唤技按两服的召唤兽编号、星级、技能关联和效果配置核对。
+
 用 `build_unit_item_zh_cn.py` 将 r39 本地 `text_decoded` 目录（`--base`）与封存国际服的繁中 `localized_texts/zh` 目录（`--reference`）对齐。传入基准 `--apk` 以读取清单，用 `--output` 生成本地 JSON，再传给 APK 构建器的 `--mst-text`。保留原版英文、控制标签和占位符，编号相同且原英文一致的唯一匹配可进入词库。构建需要 `cryptography` 和 `opencc-python-reimplemented`。
