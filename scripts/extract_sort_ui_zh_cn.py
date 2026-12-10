@@ -91,6 +91,11 @@ ESPER_CONTROLS = (
     "minibutton_long_label_boardreset.png",
     "summon_label_lv_big.png",
 )
+UNIT_STAT_LABELS = (
+    ("unit_status_label_lv.png",),
+    *(tuple(f"unit_status_label_{stat}{state}.png" for state in ("", "_off"))
+      for stat in ("hp", "mp", "attack", "defense", "magic", "mind")),
+)
 WORLD_UI_LABELS = (
     ("home_icon1.png", "home_icon2.png"),
     ("sp_dungeon_icon1.png", "sp_dungeon_icon2.png"),
@@ -504,6 +509,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                       SUMMON_BOX_TABS, fit=fit_summon_box_tab)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [*((f"unit_equip_category_{slot}.png",) for slot in EQUIPMENT_SLOTS),
+                                   *UNIT_STAT_LABELS,
                                    *((label,) for label in UNIT_MENU_LABELS),
                                    *(tuple(f"unit_tab_{tab}_{state}.png" for state in (1, 2))
                                      for tab in UNIT_LIST_TABS),
