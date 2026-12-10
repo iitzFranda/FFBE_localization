@@ -170,6 +170,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 商店和制作详情使用国服配方名称模板「`%s`的配方」，保留物品名占位符。用 `build_cn_recipe_names.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 配方 DAT 目录> --navigation <已有导航词表> --output <新的本地导航词表>` 加入配方书名称。DAT 目录需包含 `files/mst` 下的 `Ver318_yu5rvEI3.dat`、`Ver323_27pGMZDm.dat` 和 `files/localized_texts/en` 下的 `Ver166_tFnHkR8G.dat`。配方按产物种类、编号、数量和材料核对，配方书还需对上所指向的配方。物品名称缺少汉字时沿用完整的英文配方名。
 
+制作页的配方获取说明可随配方名一并生成。运行 `build_cn_recipe_names.py` 时追加 `--acquisition-text`，并在 `--base` 目录中放入 r39 的 `files/localized_texts/en/Ver166_DS21iNC5.dat`。脚本核对成品、材料、制作时间、费用和获取开关。将结果传给 APK 构建器的 `--navigation-text`。
+
 装备详情的「无特殊效果」、配方的「制作素材」「持有数」「所需金币」及开始制作的确认文字使用国服文本表。伤害、命中与回避率的英文标签由图块绘制，国服图集缺少对应项，沿用原图。
 
 入镇、返回地图和任务报告使用国服文本表。入镇提示沿用国服的「是否进入」，保留离线版传入镇名的 `%s`。任务报告保留进行中和已完成数量的参数标签，页签和切换按钮来自国服 `subquest` 图集。
