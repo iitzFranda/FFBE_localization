@@ -69,6 +69,7 @@
   "AWARD_ARCHIVE_SUB_TITLE_TOTAL": "累计功绩",
   "AWARD_ARCHIVE_SUB_TITLE_QUEST": "任务功绩",
   "AWARD_ARCHIVE_SUB_TITLE_CLSM": "竞技场功绩",
+  "AWARD_ARCHIVE_SUB_TITLE_ARENA": "斗技场功绩",
   "AWARD_ARCHIVE_SUB_TITLE_TRAINING": "育成实绩",
   "AWARD_REWARD_LIST": "报酬一览",
   "AWARD_REWARD_SUBTEXT": "<param=award_name><param=trophy_color>获得报酬",
