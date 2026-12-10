@@ -31,6 +31,14 @@ EXACT_CONDITIONS = {
     "No continues": "38",
     "Complete the quest": "68",
 }
+# Whole labels from F_TEXT_CHALLENGE_NAME, checked against the mainland
+# F_CHALLENGE_MST rules. Recovery is a skill type, separate from magic color.
+MAGIC_RESTRICTIONS = {
+    "No recovery magic": ("12:3", "不使用「恢复魔法」"),
+    "No white magic": ("14:1", "不使用「白魔法」"),
+    "No black magic": ("14:2", "不使用「黑魔法」"),
+    "No green magic": ("14:3", "不使用「绿魔法」"),
+}
 ELEMENTS = (
     ("fire", "FIRE"), ("ice", "ICE"), ("lightning", "THUNDER"), ("water", "WATER"),
     ("wind", "WIND"), ("earth", "EARTH"), ("light", "LIGHT"), ("dark", "DARK"),
@@ -125,6 +133,7 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
     labels = read_official_labels(cn_apk, wanted)
     rules = {english: (condition, labels[f"CHALLENGE_COND_{condition}"])
              for english, condition in EXACT_CONDITIONS.items()}
+    rules.update(MAGIC_RESTRICTIONS)
     for element_id, (english, key) in enumerate(ELEMENTS, start=1):
         title = element_attack_title(labels, key)
         rules[f"Deal {english} damage to an enemy"] = (f"26:{element_id}", title)
