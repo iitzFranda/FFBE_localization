@@ -199,33 +199,50 @@ def premultiplied_rgba(image: Image.Image) -> bytes:
     return bytes(pixels)
 
 
-def vortex_title(pack: Path) -> tuple[Image.Image, tuple[int, int, int, int]] | None:
-    files = extract_files_from_cpk(pack, {"home_animation.ssbp", "home_animation.png"})
+def sprite_studio_atlas(pack, name, cell_names):
+    texture = f"{name}.png"
+    project_name = f"{name}.ssbp"
+    files = extract_files_from_cpk(pack, {project_name, texture})
     if len(files) != 2:
         return None
-    project = files["home_animation.ssbp"]
+    project = files[project_name]
     if project[:8] != b"SSPB\x01\0\0\0" or len(project) < 26:
         return None
     offset, count = struct.unpack_from("<I4xH", project, 16)
     if offset + count * 20 > len(project):
         return None
-    rects = []
+    names = {key.encode("ascii") + b"\0": key for key in cell_names}
+    rects = {}
     for index in range(count):
-        name, cell_map, _, x, y, width, height = struct.unpack_from("<IIhhhHH", project, offset + 20 * index)
-        if not project.startswith(b"res_spd_title\0", name):
+        name_offset, cell_map, _, x, y, width, height = struct.unpack_from("<IIhhhHH", project, offset + 20 * index)
+        end = project.find(b"\0", name_offset)
+        key = names.get(project[name_offset:end + 1])
+        if key is None:
             continue
-        if cell_map + 8 > len(project):
+        if key in rects or cell_map + 8 > len(project):
             return None
         atlas, = struct.unpack_from("<I", project, cell_map + 4)
-        if not project.startswith(b"home_animation.png\0", atlas):
+        if not project.startswith(texture.encode("ascii") + b"\0", atlas):
             return None
-        rects.append((x, y, width, height))
-    if rects != [(2, 2, 240, 56)]:
+        rects[key] = (x, y, width, height)
+    if set(rects) != set(cell_names):
         return None
-    with Image.open(io.BytesIO(files["home_animation.png"])) as image:
-        if image.size != (810, 640):
+    with Image.open(io.BytesIO(files[texture])) as image:
+        if any(x < 0 or y < 0 or not w or not h or x + w > image.width or y + h > image.height
+               for x, y, w, h in rects.values()):
             return None
-        return image.convert("RGBA"), rects[0]
+        return image.convert("RGBA"), rects
+
+
+def vortex_title(pack: Path) -> tuple[Image.Image, tuple[int, int, int, int]] | None:
+    atlas = sprite_studio_atlas(pack, "home_animation", ("res_spd_title",))
+    if atlas is None:
+        return None
+    image, rects = atlas
+    rect = rects["res_spd_title"]
+    if image.size == (810, 640) and rect == (2, 2, 240, 56):
+        return image, rect
+    return None
 
 
 def write_vortex_title(bundle, metadata, english_pack, chinese_pack):
@@ -237,6 +254,36 @@ def write_vortex_title(bundle, metadata, english_pack, chinese_pack):
     metadata[key] = {"rect": english[1], "atlas": english[0].size}
     for language, (image, rect) in (("en", english), ("cn", chinese)):
         bundle.writestr(f"{language}/{key}.rgba", premultiplied_rgba(crop_frame(image, rect)))
+
+
+def write_result_animation_titles(bundle, metadata, english_pack, chinese_pack):
+    name = "quest_result_animation"
+    cells = ("STAGECLEAR", "resRESULT", "resRANKUP")
+    english = sprite_studio_atlas(english_pack, name, cells)
+    chinese = sprite_studio_atlas(chinese_pack, name, cells)
+    if english is None or chinese is None:
+        return
+    en_image, en_rects = english
+    cn_image, cn_rects = chinese
+    if en_image.size != (1024, 512) or cn_image.size != (1022, 520):
+        return
+    # Keep all other animation cells at their original pixels and coordinates.
+    rect = (1, 342, 611, 146)
+    strip = crop_frame(en_image, rect)
+    localized = strip.copy()
+    for cell in cells:
+        x, y, width, height = en_rects[cell]
+        if x < rect[0] or y < rect[1] or x + width > rect[0] + rect[2] or y + height > rect[1] + rect[3]:
+            return
+        tile = crop_frame(cn_image, cn_rects[cell])
+        tile.thumbnail((width, height), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGBA", (width, height))
+        canvas.paste(tile, ((width - tile.width) // 2, (height - tile.height) // 2))
+        localized.paste(canvas, (x - rect[0], y - rect[1]))
+    key = f"{name}.png"
+    metadata[key] = {"rect": rect, "atlas": en_image.size}
+    for language, image in (("en", strip), ("cn", localized)):
+        bundle.writestr(f"{language}/{key}.rgba", premultiplied_rgba(image))
 
 
 def write_summon_buttons(bundle, metadata, english_pack, chinese_pack):
@@ -500,6 +547,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
             if en_unit_cpk:
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
+                write_result_animation_titles(bundle, metadata, en_unit_cpk, cn_unit_cpk)
                 unit_atlas_files = list_cpk_filenames(en_unit_cpk)
                 if {"mypage_ext2.plist", "mypage_ext2.png"} <= unit_atlas_files & cn_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext2",
