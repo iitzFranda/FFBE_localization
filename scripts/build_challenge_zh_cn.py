@@ -55,6 +55,8 @@ FINISH_METHODS = {
 }
 FINISH_CONDITION = re.compile(r"([0-9]+):[0-9]+:([0-9]+):1")
 MONSTER_KEY = re.compile(rf"{BATTLE_PREFIX}[0-9]+")
+WAVE_LIMIT = "CHALLENGE_COND_75"
+WAVE_CONDITION = re.compile(r"75:([1-9][0-9]*):([1-9][0-9]*)")
 TITLE_PREFIX = "MST_CHALLENGE_NAME_"
 CHALLENGE_ID = "V36ygRYs"
 CHALLENGE_CONDITION = "Pzn5h0Ga"
@@ -176,6 +178,42 @@ def build_finish_catalog(cn_apk: Path, master: Path, names: Path, monster_names:
     return result
 
 
+def build_wave_catalog(cn_apk: Path, master: Path, names: Path, mission_master: Path,
+                       existing: dict[str, str]) -> dict[str, str]:
+    template = read_official_labels(cn_apk, {WAVE_LIMIT})[WAVE_LIMIT]
+    if template != "指定WAVE回合数(以下)":
+        raise ValueError("Unexpected mainland wave-turn challenge label")
+    stages = unique_rows([mission_master.read_text(encoding="utf-8-sig")], ("qo3PECw6", "8xi6Xvyk"))
+    rows = unique_rows([master.read_text(encoding="utf-8")], (CHALLENGE_ID, "qo3PECw6", CHALLENGE_CONDITION))
+    titles = defaultdict(set)
+    for row in ndjson(names):
+        key, values = row["key"], row["v"]
+        if TITLE_KEY.fullmatch(key) and key not in existing and values and values[0]:
+            titles[key].add(values[0])
+
+    result = {}
+    for key, english in titles.items():
+        row = rows.get(key.removeprefix(TITLE_PREFIX))
+        if row is None or len(english) != 1:
+            continue
+        mission, rule = row
+        condition = WAVE_CONDITION.fullmatch(rule)
+        if condition is None:
+            continue
+        wave, turns = condition.groups()
+        if stages.get(mission) != (wave,):
+            continue
+        if english == {f"Clear the last battle within {turns} turns"}:
+            target = "最后一场战斗"
+        elif wave == "1" and english == {f"Clear within {turns} turns"}:
+            target = "战斗"
+        else:
+            continue
+        title = template.replace("指定WAVE", target).replace("(以下)", f"({turns}以下)")
+        result[key] = to_fullwidth_display(title)
+    return result
+
+
 def build_official_catalog(cn_apk: Path, base: Path, master: Path, names: Path, manifest: dict) -> dict[str, str]:
     with zipfile.ZipFile(cn_apk) as apk, zipfile.ZipFile(BytesIO(apk.read("assets/adx/mstdata.zip"))) as data:
         quest_names = build_quest_names(data, base, manifest)
@@ -205,6 +243,7 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, help="Local manifest_cache.json")
     parser.add_argument("--quest-base", type=Path, help="Installed quest master and English DAT directory")
     parser.add_argument("--monster-names", type=Path, help="Decoded r39 F_TEXT_MONSTER_NAME DAT for target checks")
+    parser.add_argument("--mission-master", type=Path, help="Decoded r39 F_MISSION_MST DAT for wave counts")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing preview master text catalog")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -230,6 +269,10 @@ def main() -> None:
         finish = build_finish_catalog(args.cn_apk, args.master, args.names, args.monster_names, catalog)
         catalog.update(finish)
         print(f"{len(finish)} matched enemy-specific finishing conditions")
+    if args.mission_master:
+        waves = build_wave_catalog(args.cn_apk, args.master, args.names, args.mission_master, catalog)
+        catalog.update(waves)
+        print(f"{len(waves)} verified wave-turn challenges")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, sort_keys=True) + "\n",
                            encoding="utf-8")

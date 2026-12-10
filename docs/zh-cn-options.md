@@ -200,8 +200,9 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 把生成的 ZIP 通过 `--ui-sprites` 传给 APK 构建器。`--sort-sprites` 是同一参数的旧名称。切换语言后重新进入面板时，预览包按当前语言使用对应的图块。提取产物留在本地。
 
-挑战面板的页签和达成标记同样从国服图集提取，报酬标题和货币名取自国服文本表。用 `build_challenge_zh_cn.py --cn-apk <国服 APK> --master <F_CHALLENGE_MST.ndjson> --names <F_TEXT_CHALLENGE_NAME.ndjson> --mst-text <已有主词表> --output <新的本地主词表>` 加入常见挑战。脚本要求 r39 的任务编号、完整条件和英文标题一致。指定属性和魔法种类逐条核对编号。使用次数和总回合数逐条核对上下限。具体波次回合、区服专属或无法核对的其他条件沿用英文。将新的本地主词表传给 APK 构建器的 `--mst-text`。
+挑战面板的页签和达成标记同样从国服图集提取，报酬标题和货币名取自国服文本表。用 `build_challenge_zh_cn.py --cn-apk <国服 APK> --master <F_CHALLENGE_MST.ndjson> --names <F_TEXT_CHALLENGE_NAME.ndjson> --mst-text <已有主词表> --output <新的本地主词表>` 加入常见挑战。脚本要求 r39 的任务编号、完整条件和英文标题一致。指定属性和魔法种类逐条核对编号。使用次数和总回合数逐条核对上下限。区服专属或无法核对的条件沿用英文。将新的本地主词表传给 APK 构建器的 `--mst-text`。
 已有主词表包含已核对的怪物译名时，可加 `--monster-names <解码后的 r39 Ver227_0xkPiwVI.dat>`。脚本按条件里的怪物编号核对英文目标，再用国服终结模板和怪物译名补齐缺项，保留已有的整句官中。
+加 `--mission-master <解码后的 r39 Ver527_24Eka6wL.dat>` 可核对指定战斗的回合上限。脚本要求英文标题和上限一致，并用关卡表验证末场编号。只有单场关卡才将未指明场次的标题转成简中。
 
 同时提供 `--manifest <本地 manifest_cache.json>` 和 `--quest-base <r39 迷宫和关卡 DAT 目录>` 可从国服主数据补充更多挑战。所属关卡须通过迷宫和关卡身份核对，挑战编号、槽位和完整条件也须一致，包括条件内的编号和数值。优先使用已有译文，未通过核对且无已有译文的挑战沿用英文。
 
