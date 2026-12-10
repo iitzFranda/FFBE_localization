@@ -468,6 +468,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups)
             atlas_files = list_cpk_filenames(en_cpk)
             cn_atlas_files = list_cpk_filenames(cn_cpk)
+            if {"equipgrow.plist", "equipgrow.png"} <= atlas_files & cn_atlas_files:
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow", [("minibutton_label_cancel.png",)])
             if {"sort2.plist", "sort2.png"} <= atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "sort2",
                                   [tuple(f"sort_tab_{tab}_s_{state}.png" for state in ("off", "on"))
@@ -525,6 +527,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("party_load_icon1.png", "party_load_icon2.png"),
                                    ("party_save_icon1.png", "party_save_icon2.png"),
                                    ("unit_partyload.png", "unit_partysave.png"),
+                                   ("minibutton_label_load.png", "minibutton_label_save.png"),
                                    ("normal_party_icon1.png", "normal_party_icon2.png"),
                                    ("arena_party_icon1.png", "arena_party_icon2.png")])
                 if {"unit.plist", "unit.png"} <= unit_atlas_files:
