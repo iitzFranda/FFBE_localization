@@ -520,6 +520,14 @@ def fit_compact_resistance_source(tile: Image.Image, size: tuple[int, int]) -> I
     return tile if tile.size == (640, 232) and size == (640, 156) else None
 
 
+def fit_limit_burst_proficiency(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if tile.size != (48, 18) or size != (100, 18):
+        return None
+    canvas = Image.new("RGBA", size)
+    canvas.paste(tile)
+    return canvas
+
+
 def compact_unit_resistance(tile: Image.Image, original: Image.Image) -> Image.Image:
     # Keep the three dividers and overall height of the compact r39 frame.
     # Copy the two mainland captions at their original height.
@@ -692,8 +700,11 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("minibutton_label_load.png", "minibutton_label_save.png"),
                                    ("unit_chara_label_friend.png", "unit_chara_label_guest.png"),
                                    *((label,) for label in UNIT_PARTY_LABELS),
+                                   ("unit_chara_label_lv.png",), ("unit_magic_category_trust.png",),
                                    ("normal_party_icon1.png", "normal_party_icon2.png"),
                                    ("arena_party_icon1.png", "arena_party_icon2.png")])
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
+                                  [("unit_skill_info.png",)], fit=fit_limit_burst_proficiency)
                 if {"unit.plist", "unit.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit", [("unit_resistbg.png",)])
                 if {"unit3.plist", "unit3.png"} <= unit_atlas_files:
