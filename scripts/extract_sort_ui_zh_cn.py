@@ -790,7 +790,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   [*((label,) for label in PROMPT_LABELS),
                                    ("rank.png",),
                                    ("minibutton_label_sortfilter.png", "minibutton_label_filtering.png"),
-                                   ("minibutton_label_selectall.png", "minibutton_label_selectclear.png")])
+                                   ("minibutton_label_selectall.png", "minibutton_label_selectclear.png"),
+                                   ("middlebutton_label_sell.png",),
+                                   *(tuple(f"minibutton_label_select{mode}{suffix}.png" for mode in ("multi", "single"))
+                                     for suffix in ("", "_s"))])
                 if {"menu.plist", "menu.png"} <= list_cpk_filenames(en_prompt_cpk) & list_cpk_filenames(cn_prompt_cpk):
                     write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "menu",
                                       [*((f"largebutton_label_{name}.png",) for name in PLAYER_INFO_BUTTONS),
