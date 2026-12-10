@@ -124,6 +124,7 @@ WORLD_UI_LABELS = (
     ("quest_stamina_large.png",),
     ("quest_clear.png",),
     ("quest_clear_big.png",),
+    ("quest_new.png",),
     ("quest_nocontinue.png",),
     ("thenumberof_area.png",),
     ("thenumberof_stage.png",),
@@ -410,7 +411,7 @@ def fit_ability_tab_label(tile: Image.Image, size: tuple[int, int]) -> Image.Ima
 
 
 def fit_quest_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
-    if tile.size == (130, 39) and size == (102, 31):
+    if (tile.size, size) in {((130, 39), (102, 31)), ((130, 40), (102, 32))}:
         return tile.resize(size, Image.Resampling.LANCZOS)
     return fit_frame(tile, size)
 
@@ -551,8 +552,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   aliases=COMPACT_SORT_TABS, fit=fit_compact_sort_tab)
             if {"special.plist", "special.png"} <= atlas_files & cn_atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "special",
-                                  [tuple(f"spd_tab_{tab}{state}.png" for state in (1, 2))
-                                   for tab in VORTEX_TABS], restore_source=True)
+                                  [*(tuple(f"spd_tab_{tab}{state}.png" for state in (1, 2))
+                                     for tab in VORTEX_TABS), ("spd_new.png",)], restore_source=True)
             if {"achieve.plist", "achieve.png"} <= atlas_files & cn_atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "achieve",
                                   [*(tuple(f"achieve_tab_{tab}_{state}.png" for state in (1, 2))
@@ -566,6 +567,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "subquest",
                                   [*(tuple(f"sq_label_{name}{state}.png" for state in (1, 2))
                                      for name in ("quest", "episode")),
+                                   ("sq_new.png",),
                                    ("minibutton_label_complete.png", "minibutton_label_current.png")],
                                   restore_source=True)
             if en_unit_cpk:
@@ -701,7 +703,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("minibutton_label_selectall.png", "minibutton_label_selectclear.png")])
                 if {"menu.plist", "menu.png"} <= list_cpk_filenames(en_prompt_cpk) & list_cpk_filenames(cn_prompt_cpk):
                     write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "menu",
-                                      [(f"largebutton_label_{name}.png",) for name in PLAYER_INFO_BUTTONS],
+                                      [*((f"largebutton_label_{name}.png",) for name in PLAYER_INFO_BUTTONS),
+                                       ("help_new.png",)],
                                       restore_source=True)
             if not metadata:
                 raise ValueError("No compatible UI sprites")
