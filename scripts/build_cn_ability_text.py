@@ -22,6 +22,10 @@ MATERIA_TEXT = (
     ("8g18k8jD", "MST_MATERIA_SHORTDESCRIPTION_"),
     ("QEbXmDTD", "MST_MATERIA_LONGDESCRIPTION_"),
 )
+MAGIC_MASTER = "6J8jwSDW"
+MAGIC_EXPLAIN = "8qbVQUx5"
+MAGIC_NAME = "1ZqISaBp"
+MAGIC_SHORT = "Hs9KVVnj"
 BURST_MASTER = "c5T4PIyL"
 BURST_LEVELS = "0EvyjKh8"
 BURST_TEXT = (
@@ -46,6 +50,24 @@ ABILITY_CN = (
     "kf9C5tuXFs", "ynC6ZpOGL5", "6L8FcbEdE0", "TuB64VvNsy", "OstTKcgBS4", "yYCiMb9se7",
     "w77Fihwt2C", "rT16yJH60l", "xxkhC1gZeL", "3FaxZlK7R5", "QecmAKFMoT", "0FF6x4eADP",
     "6Cn22ESA2g", "hdIOOup8Dv", "6GyxhZOyvA", "nAhi4ypsXY", "E8994HgE44", "DlXABMJmg0",
+)
+# Spell identity is stable across balance revisions. Descriptions additionally
+# require matching targeting, effect parameters and original short text.
+MAGIC_EN = ("QV1HE7Wq", "G4L0YIB2", "52KBR9qV", "6X0fxsdw", "Jn6BbR2P", "0HUPxDf1")
+MAGIC_CN = ("RB57e3P3CN", "VDxso0SkA5", "T0nT4AgAnb", "Z9Qj8B0xSx", "q8L0TRDpfS", "w77Fihwt2C")
+MAGIC_EFFECT_EN = (
+    "8cY9hejo", "a4hXTIm0", "oPD4yL58", "oL6zdpD0", "Isb1GDe2", "J35nicFV",
+    "z1q8AIXD", "yjY4GK3X", "aR5i4ewA", "KosY4a18", "Af2Pc0Jz", "2kq0BpnD",
+    "PI18xnkD", "Ha9G5sCS", "H4zD2IQ5", "5A8SmwyC", "a9DvZ70c", "7irj9hAb",
+    "t5Q4wZ7v", "AegvG91P", "DQ87jGPz", "fwChg17k", "iUIxB65H", "58bfqWsR",
+    "Q9uV5zqc", "6ZEyK95f", "n1eAG69i", "juA0Z4m7",
+)
+MAGIC_EFFECT_CN = (
+    "6nMqpE42ll", "BaVoPD5HXA", "SCSKgLmCAF", "Bc6fIkEKdL", "aETLtq2k27", "u1K9LOtEnZ",
+    "Bb1MhCL4Nx", "U4C5uLVnav", "I82WzLcbhA", "HU5LiAF8mE", "199cOY7Unj", "B6KZcFPHF2",
+    "Dg7M6ra9nU", "kf9C5tuXFs", "ynC6ZpOGL5", "TuB64VvNsy", "OstTKcgBS4", "yYCiMb9se7",
+    "rT16yJH60l", "i39l9sDA03", "3FaxZlK7R5", "QecmAKFMoT", "0FF6x4eADP", "6Cn22ESA2g",
+    "6GyxhZOyvA", "nAhi4ypsXY", "DlXABMJmg0", "E8994HgE44",
 )
 # The master describes the burst effect and targeting. Each level adds its own
 # gauge cost and effect parameters, so both tables must agree.
@@ -99,12 +121,41 @@ def build_burst_text(data: ZipFile, base: Path, manifest: dict) -> dict[str, str
     return label_catalog(en, cn, manifest, tuple((token, prefix, shared) for token, prefix in BURST_TEXT))
 
 
+def build_magic_text(data: ZipFile, base: Path, manifest: dict) -> dict[str, str]:
+    tokens = (MAGIC_MASTER, MAGIC_EXPLAIN, MAGIC_NAME, MAGIC_SHORT, MATERIA_MASTER,
+              *(token for token, _ in MATERIA_TEXT))
+    en, cn = tables(data, base, manifest, tokens)
+    en_magic = unique_rows(en[MAGIC_MASTER], MAGIC_EN)
+    cn_magic = unique_rows(cn[MAGIC_MASTER], MAGIC_CN)
+    shared = {key for key, identity in en_magic.items() if cn_magic.get(key) == identity}
+    en_effects = unique_rows(en[MAGIC_MASTER], (MAGIC_EN[0], *MAGIC_EFFECT_EN))
+    cn_effects = unique_rows(cn[MAGIC_MASTER], (MAGIC_CN[0], *MAGIC_EFFECT_CN))
+    en_text = unique_rows(en[MAGIC_EXPLAIN], (MAGIC_EN[0], "T7aEx3Mj"))
+    cn_text = unique_rows(cn[MAGIC_EXPLAIN], (MAGIC_CN[0], "9A5BHnmr9b"))
+    same_effects = {key for key in shared if key in en_effects and cn_effects.get(key) == en_effects[key]
+                    and key in en_text and en_text[key][0].strip() and cn_text.get(key) == en_text[key]}
+    # Magic materia links to F_MAGIC_MST through the magic field, separate
+    # from the ability field used by passive materia.
+    en_materia = unique_rows(en[MATERIA_MASTER], ("H5jBL0Vf", "GiBvPK84", "t42Xb3jV", "6m9jvhMF", "0HUPxDf1"))
+    cn_materia = unique_rows(cn[MATERIA_MASTER], ("BPG9w1CKPE", "DXdSsCCFEr", "yPzVSlwpid", "AJ2OhBSdnU", "w77Fihwt2C"))
+    materia = {key: identity[0] for key, identity in en_materia.items()
+               if identity[0] in shared and not identity[1] and cn_materia.get(key) == identity}
+    materia_descriptions = {key for key, spell in materia.items() if spell in same_effects}
+    return label_catalog(en, cn, manifest, (
+        (MAGIC_NAME, "MST_MAGIC_NAME_", shared),
+        (MAGIC_SHORT, "MST_MAGIC_SHORTDESCRIPTION_", same_effects),
+        (*MATERIA_TEXT[0], materia),
+        *((token, prefix, materia_descriptions) for token, prefix in MATERIA_TEXT[1:]),
+    ))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cn-apk", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--base", type=Path, required=True, help="Installed ability master and English DAT directory")
     parser.add_argument("--limit-burst-base", type=Path, help="Installed limit burst master and English DAT directory")
+    parser.add_argument("--magic-text", action="store_true", help="Also match spells and linked magic materia")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing master-text JSON")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -117,6 +168,11 @@ def main() -> None:
             if not bursts:
                 parser.error("No matching limit burst text was found")
             texts.update(bursts)
+        if args.magic_text:
+            magic = build_magic_text(data, args.base, manifest)
+            if not magic:
+                parser.error("No matching magic text was found")
+            texts.update(magic)
     if not texts:
         parser.error("No matching ability text was found")
     base = json.loads(args.mst_text.read_text(encoding="utf-8"))

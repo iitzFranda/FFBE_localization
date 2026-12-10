@@ -227,6 +227,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 脚本核对两版的共用技能配置和日文主表简述。可装备能力道具还须匹配道具编号、读音、类型、关联技能和图标资源。已有译文优先，缺少对应文案的条目沿用英文。将输出传给 APK 构建器的 `--mst-text`。
 
+追加 `--magic-text` 可补充魔法及其对应能力道具的词条。将 r39 的 `files/mst/Ver170_6J8jwSDW.dat`、`files/mst/Ver106_8qbVQUx5.dat`、`files/localized_texts/en/Ver65_1ZqISaBp.dat` 和 `files/localized_texts/en/Ver69_Hs9KVVnj.dat` 放入同一个 `--base` 目录。名称按魔法编号、日文原名、类型、属性和图标核对，能力道具还须匹配魔法关联。说明另外核对两版效果配置及日文主表简述。
+
 追加 `--limit-burst-base <r39 极限技 DAT 目录>` 可一并加入极限技名称和说明。该目录需要 `files/mst` 下的 `Ver351_c5T4PIyL.dat` 与 `Ver325_0EvyjKh8.dat`，以及 `files/localized_texts/en` 下的 `Ver228_XBS8hLZD.dat` 与 `Ver231_EUsG7rlQ.dat`。两版的极限技编号、主表配置和各等级参数须一致。
 
 用 `build_cn_esper_text.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 召唤兽 DAT 目录> --mst-text <已有主词表> --output <新的本地主词表>` 加入召唤兽名称和召唤技说明。DAT 目录需要 `files/mst` 下的 `Ver32_WF57bvfG.dat`、`Ver36_tWp7f5Ma.dat`、`Ver42_zE1hx53P.dat`，以及 `files/localized_texts/en` 下的 `Ver3_148O76GI.dat`、`Ver5_k51drhZ6.dat`、`Ver5_Yjq14lAB.dat`。召唤技按两服的召唤兽编号、星级、技能关联和效果配置核对。
