@@ -35,7 +35,10 @@ ELEMENTS = (
     ("wind", "WIND"), ("earth", "EARTH"), ("light", "LIGHT"), ("dark", "DARK"),
 )
 ELEMENT_CONDITION = "CHALLENGE_COND_26"
+ELEMENT_COUNT_CONDITION = "CHALLENGE_COND_59"
 ELEMENT_LABEL_PREFIX = "SUMMON_BEAST_BOARD_RESIST_ELEMENT_"
+NAMED_MAGIC_CONDITION = "CHALLENGE_COND_7"
+MAGIC_NAME_PREFIX = "MST_MAGIC_NAME_"
 MAGIC_KINDS = ("white", "black", "green", "blue")
 # Minimum-use predicates store an exclusive lower bound. Maximums and total
 # turn limits store the displayed inclusive bound.
@@ -83,6 +86,15 @@ def read_official_labels(cn_apk: Path, wanted: set[str]) -> dict[str, str]:
     return {key: next(iter(values)) for key, values in original_labels.items()}
 
 
+def element_attack_title(labels: dict[str, str], key: str) -> str:
+    slot = "属性攻击(指定属性)"
+    template = labels[ELEMENT_CONDITION]
+    resistance = labels[ELEMENT_LABEL_PREFIX + key]
+    if template.count(slot) != 1 or not resistance.endswith("属性耐性"):
+        raise ValueError(f"Unexpected mainland elemental challenge label: {key}")
+    return template.replace(slot, resistance.removesuffix("耐性") + "攻击")
+
+
 def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
     codes = {*EXACT_CONDITIONS.values(), *COUNT_RULES, "13"}
     wanted = {f"CHALLENGE_COND_{condition}" for condition in codes}
@@ -91,15 +103,8 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
     labels = read_official_labels(cn_apk, wanted)
     rules = {english: (condition, labels[f"CHALLENGE_COND_{condition}"])
              for english, condition in EXACT_CONDITIONS.items()}
-    element_slot = "属性攻击(指定属性)"
-    template = labels[ELEMENT_CONDITION]
-    if template.count(element_slot) != 1:
-        raise ValueError("Unexpected mainland elemental challenge label")
     for element_id, (english, key) in enumerate(ELEMENTS, start=1):
-        resistance = labels[ELEMENT_LABEL_PREFIX + key]
-        if not resistance.endswith("属性耐性"):
-            raise ValueError(f"Unexpected mainland element label: {key}")
-        title = template.replace(element_slot, resistance.removesuffix("耐性") + "攻击")
+        title = element_attack_title(labels, key)
         rules[f"Deal {english} damage to an enemy"] = (f"26:{element_id}", title)
     magic_slot = "魔法(指定种类)"
     template = labels["CHALLENGE_COND_13"]
@@ -142,6 +147,54 @@ def build_catalog(cn_apk: Path, master: Path, names: Path) -> dict[str, str]:
             if conditions[key.removeprefix(TITLE_PREFIX)] == {condition}:
                 catalog[key] = to_fullwidth_display(title)
     return catalog
+
+
+def build_attack_catalog(cn_apk: Path, master: Path, names: Path, magic_names: Path | None,
+                         existing: dict[str, str]) -> dict[str, str]:
+    wanted = {ELEMENT_CONDITION, ELEMENT_COUNT_CONDITION, *(ELEMENT_LABEL_PREFIX + key for _, key in ELEMENTS)}
+    if magic_names:
+        wanted.add(NAMED_MAGIC_CONDITION)
+    labels = read_official_labels(cn_apk, wanted)
+    if labels[ELEMENT_COUNT_CONDITION] != "属性指定攻击使用次数(以上)":
+        raise ValueError("Unexpected mainland elemental count label")
+    spells = record_names([magic_names.read_text(encoding="utf-8-sig")], 1,
+                          re.compile(rf"{MAGIC_NAME_PREFIX}[0-9]+")) if magic_names else {}
+    magic_slot = "魔法(指定身份编号)"
+    if magic_names and labels[NAMED_MAGIC_CONDITION].count(magic_slot) != 1:
+        raise ValueError("Unexpected mainland named magic label")
+    element_titles = {str(i): (english, element_attack_title(labels, key))
+                      for i, (english, key) in enumerate(ELEMENTS, start=1)}
+    conditions = unique_rows([master.read_text(encoding="utf-8")], (CHALLENGE_ID, CHALLENGE_CONDITION))
+    titles = defaultdict(set)
+    for row in ndjson(names):
+        key, values = row["key"], row["v"]
+        if TITLE_KEY.fullmatch(key) and key not in existing and values and values[0]:
+            titles[key].add(values[0])
+
+    result = {}
+    for key, values in titles.items():
+        rule = conditions.get(key.removeprefix(TITLE_PREFIX))
+        if rule is None or len(values) != 1:
+            continue
+        english = next(iter(values))
+        fields = rule[0].split(":")
+        if len(fields) == 2 and fields[0] == "7":
+            spell_key = MAGIC_NAME_PREFIX + fields[1]
+            originals = spells.get(spell_key, ())
+            translation = existing.get(spell_key)
+            if len(originals) == 1 and translation and english.casefold() == f"Use {next(iter(originals))}".casefold():
+                result[key] = to_fullwidth_display(labels[NAMED_MAGIC_CONDITION].replace(magic_slot, translation))
+        elif len(fields) == 2 and fields[0] == "26" and fields[1] in element_titles:
+            element, title = element_titles[fields[1]]
+            if english in {f"Deal {element} damage", f"Deal {element} damage to enemies"}:
+                result[key] = to_fullwidth_display(title)
+        elif (len(fields) == 3 and fields[0] == "59" and fields[1] in element_titles
+              and re.fullmatch(r"[0-9]+", fields[2])):
+            element, title = element_titles[fields[1]]
+            count = int(fields[2]) + 1
+            if english == f"Deal {element} damage {count} times or more to an enemy":
+                result[key] = to_fullwidth_display(f"{title}({count}次以上)")
+    return result
 
 
 def build_finish_catalog(cn_apk: Path, master: Path, names: Path, monster_names: Path,
@@ -243,6 +296,7 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, help="Local manifest_cache.json")
     parser.add_argument("--quest-base", type=Path, help="Installed quest master and English DAT directory")
     parser.add_argument("--monster-names", type=Path, help="Decoded r39 F_TEXT_MONSTER_NAME DAT for target checks")
+    parser.add_argument("--magic-names", type=Path, help="Decoded r39 F_TEXT_MAGIC_NAME DAT for named spell checks")
     parser.add_argument("--mission-master", type=Path, help="Decoded r39 F_MISSION_MST DAT for wave counts")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing preview master text catalog")
     parser.add_argument("--output", type=Path, required=True)
@@ -273,6 +327,9 @@ def main() -> None:
         waves = build_wave_catalog(args.cn_apk, args.master, args.names, args.mission_master, catalog)
         catalog.update(waves)
         print(f"{len(waves)} verified wave-turn challenges")
+    attacks = build_attack_catalog(args.cn_apk, args.master, args.names, args.magic_names, catalog)
+    catalog.update(attacks)
+    print(f"{len(attacks)} additional elemental and named-magic challenges")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, sort_keys=True) + "\n",
                            encoding="utf-8")
