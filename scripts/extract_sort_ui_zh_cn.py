@@ -199,8 +199,8 @@ def premultiplied_rgba(image: Image.Image) -> bytes:
     return bytes(pixels)
 
 
-def sprite_studio_atlas(pack, name, cell_names):
-    texture = f"{name}.png"
+def sprite_studio_atlas(pack, name, cell_names, *, texture=None):
+    texture = texture or f"{name}.png"
     project_name = f"{name}.ssbp"
     files = extract_files_from_cpk(pack, {project_name, texture})
     if len(files) != 2:
@@ -256,9 +256,10 @@ def write_vortex_title(bundle, metadata, english_pack, chinese_pack):
         bundle.writestr(f"{language}/{key}.rgba", premultiplied_rgba(crop_frame(image, rect)))
 
 
-def write_animation_patch(bundle, metadata, english_pack, chinese_pack, name, cells, atlas_sizes, rect):
-    english = sprite_studio_atlas(english_pack, name, cells)
-    chinese = sprite_studio_atlas(chinese_pack, name, cells)
+def write_animation_patch(bundle, metadata, english_pack, chinese_pack, name, cells, atlas_sizes, rect, *, texture=None):
+    key = texture or f"{name}.png"
+    english = sprite_studio_atlas(english_pack, name, cells, texture=key)
+    chinese = sprite_studio_atlas(chinese_pack, name, cells, texture=key)
     if english is None or chinese is None:
         return
     en_image, en_rects = english
@@ -277,7 +278,6 @@ def write_animation_patch(bundle, metadata, english_pack, chinese_pack, name, ce
         canvas = Image.new("RGBA", (width, height))
         canvas.paste(tile, ((width - tile.width) // 2, (height - tile.height) // 2))
         localized.paste(canvas, (x - rect[0], y - rect[1]))
-    key = f"{name}.png"
     metadata[key] = {"rect": rect, "atlas": en_image.size}
     for language, image in (("en", strip), ("cn", localized)):
         bundle.writestr(f"{language}/{key}.rgba", premultiplied_rgba(image))
@@ -548,8 +548,11 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                       ("STAGECLEAR", "resRESULT", "resRANKUP"), ((1024, 512), (1022, 520)),
                                       (1, 342, 611, 146))
                 write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_animation",
-                                      ("boss_GRATS", "battle_com_auto_btn1"), ((952, 765), (1024, 1024)),
-                                      (1, 1, 600, 202))
+                                      ("boss_GRATS", "battle_com_auto_btn1", "boss_BOSSy", "boss_BATTLEy"),
+                                      ((952, 765), (1024, 1024)), (1, 1, 880, 496))
+                write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_animation",
+                                      ("boss_BOSS", "boss_BATTLE"), ((1024, 1024), (1024, 1024)),
+                                      (623, 1, 354, 377), texture="battle_animation_ext2.png")
                 unit_atlas_files = list_cpk_filenames(en_unit_cpk)
                 if {"mypage_ext2.plist", "mypage_ext2.png"} <= unit_atlas_files & cn_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext2",
