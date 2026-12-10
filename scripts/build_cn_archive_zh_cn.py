@@ -1,4 +1,4 @@
-"""Add official Simplified Chinese text for player records and trophies."""
+"""Add official Simplified Chinese text for player records, trophies and emblems."""
 from __future__ import annotations
 
 import argparse
@@ -30,6 +30,9 @@ AWARD_TEXT = {
     "mGPBqPdv": re.compile(r"MST_AWARD_NAME_([0-9]+)"),
     "TlrlvFx5": re.compile(r"MST_AWARD_DESCRIPTION_([0-9]+)"),
 }
+EMBLEM_MASTER = "SuM2XA05"
+EMBLEM_TEXT = "qnfEz2Ah"
+EMBLEM_KEY = re.compile(r"MST_EMBLEM_ITEM_(?:EXPLAIN_)?([0-9]+)")
 
 
 def record_names(
@@ -117,12 +120,37 @@ def build_trophy_text(data: ZipFile, base: Path, manifest: dict) -> dict[str, st
     return translated
 
 
+def build_emblem_text(data: ZipFile, base: Path, manifest: dict) -> dict[str, str]:
+    latest = get_latest_files(base)
+    entries = (EMBLEM_MASTER, EMBLEM_TEXT)
+    if missing := [token for token in entries if token not in latest or token not in manifest]:
+        raise ValueError(f"Missing emblem source tables: {', '.join(missing)}")
+    en = {token: base_table(latest[token][1], manifest[token]) for token in entries}
+    cn = {token: cn_table(data, token, manifest[token]) for token in entries}
+
+    # Match the original name, reward description, display order and icon.
+    en_emblems = group_awards(en[EMBLEM_MASTER], "0w6XzofV", ("G4L0YIB2", "T7aEx3Mj", "Z0EN6jSh", "0HUPxDf1"))
+    cn_emblems = group_awards(cn[EMBLEM_MASTER], "79Fh61p5hN", ("VDxso0SkA5", "9A5BHnmr9b", "kQq0rB23JT", "w77Fihwt2C"))
+    shared = {key for key, identity in en_emblems.items()
+              if len(identity) == 1 and cn_emblems.get(key) == identity}
+    originals = record_names(en[EMBLEM_TEXT], 1, EMBLEM_KEY)
+    names = match_text(originals, record_names(cn[EMBLEM_TEXT], 2, EMBLEM_KEY))
+    matched = {key: text for key, text in names.items() if EMBLEM_KEY.fullmatch(key)[1] in shared}
+    # Zero is the list option for clearing the selected emblem.
+    empty = "MST_EMBLEM_ITEM_0"
+    if originals.get(empty) == {"No emblem"} and empty in names:
+        matched[empty] = names[empty]
+    print(f"{manifest[EMBLEM_TEXT]['table']}: {len(matched)}/{len(originals)} matched")
+    return matched
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cn-apk", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True, help="Local manifest_cache.json")
     parser.add_argument("--base", type=Path, required=True, help="Installed English archive-name DAT")
     parser.add_argument("--trophies-base", type=Path, help="Directory with installed trophy master and English text DATs")
+    parser.add_argument("--emblems-base", type=Path, help="Directory with installed emblem master and English text DATs")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing master-text JSON")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -142,6 +170,11 @@ def main() -> None:
             if not trophies:
                 parser.error("No matching trophy text was found")
             translated.update(trophies)
+        if args.emblems_base:
+            emblems = build_emblem_text(data, args.emblems_base, manifest)
+            if not emblems:
+                parser.error("No matching emblem text was found")
+            translated.update(emblems)
 
     catalog = json.loads(args.mst_text.read_text(encoding="utf-8"))
     conflicts = [key for key in translated.keys() & catalog.keys() if translated[key] != catalog[key]]

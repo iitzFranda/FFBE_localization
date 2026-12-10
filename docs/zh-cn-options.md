@@ -192,6 +192,8 @@ python FFBE_localization/scripts/extract_sort_ui_zh_cn.py `
 
 追加 `--trophies-base <本地 DAT 目录>` 可同时加入勋章名称和说明。该目录需要 r39 的 `files/mst` 下的勋章和阶级配置（`Ver28_xH4WGNk8.dat`、`Ver28_9ZN4Eo1m.dat`）及 `files/localized_texts/en` 下的勋章名称和说明（`Ver2_mGPBqPdv.dat`、`Ver2_TlrlvFx5.dat`）。只有勋章编号、主表原名和每个阶级的计数键及门槛一致时才使用国服文案。
 
+追加 `--emblems-base <本地 DAT 目录>` 可补充玩家资料的徽章名称和取得说明。该目录需要 r39 的 `files/mst/Ver158_SuM2XA05.dat` 和 `files/localized_texts/en/Ver107_qnfEz2Ah.dat`。徽章按编号、主表原名、取得说明、排序和图标资源核对。例外是清空当前徽章的「无徽章」选项，两版按固定的零号词条匹配。
+
 图鉴首页的分类按钮来自国服 `dictionary` 图集，分类标题来自同版本的国服文本表。幻兵卡图鉴缺少对应资源，继续使用英文。图鉴列表的排序筛选按钮使用从 `common_ext2` 匹配的普通和筛选中图块。
 
 用 `build_cn_monster_text.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 怪物 DAT 目录> --mst-text <已有主词表> --output <新的本地主词表>` 加入怪物名称和图鉴说明。DAT 目录需要 `files/mst` 下的 `Ver255_1r6jb9wB.dat`、`Ver251_Svq1K0rh.dat`，以及 `files/localized_texts/en` 下的 `Ver211_F1VQsGpG.dat`、`Ver227_0xkPiwVI.dat`、`Ver216_zf7USTwU.dat`、`Ver225_xe6RH45K.dat`。图鉴按编号、原名、种族和资源引用核对，说明还需对上主表原文。战斗变体必须在两服分别与所属图鉴条目同名。无法核对的词条沿用英文。
