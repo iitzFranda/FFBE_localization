@@ -56,6 +56,10 @@ UNIT_MENU_LABELS = (
     "middlebutton_label_change.png", "middlebutton_label_powerup.png",
     "middlebutton_label_evo.png", "minibutton_label_leaderchange.png",
 )
+UNIT_PARTY_LABELS = (
+    "unit_chara_label_leader.png", "unit_chara_label_party.png", "unit_chara_label_partysub.png",
+    "unit_chara_label_lvmax.png", "unit_notequipped.png",
+)
 UNIT_LIST_TABS = ("normal", "other", "all")
 COMPACT_SORT_TABS = {
     f"sort_tab_{tab}_s_{state}.png": f"sort_tab_{tab}_{index}.png"
@@ -579,6 +583,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_animation",
                                       BATTLE_CHAIN_CELLS, ((470, 797), (999, 300)),
                                       (2, 2, 466, 736), texture="battle_chain_animation.png")
+                write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_animation",
+                                      ("quest_next", "quest_next_N", "quest_next_E", "quest_next_X", "quest_next_T"),
+                                      ((410, 392), (392, 482)), (261, 249, 140, 142))
                 unit_atlas_files = list_cpk_filenames(en_unit_cpk)
                 if {"mypage_ext2.plist", "mypage_ext2.png"} <= unit_atlas_files & cn_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext2",
@@ -611,6 +618,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("unit_partyload.png", "unit_partysave.png"),
                                    ("minibutton_label_load.png", "minibutton_label_save.png"),
                                    ("unit_chara_label_friend.png", "unit_chara_label_guest.png"),
+                                   *((label,) for label in UNIT_PARTY_LABELS),
                                    ("normal_party_icon1.png", "normal_party_icon2.png"),
                                    ("arena_party_icon1.png", "arena_party_icon2.png")])
                 if {"unit.plist", "unit.png"} <= unit_atlas_files:
