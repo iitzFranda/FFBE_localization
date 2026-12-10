@@ -844,7 +844,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 if {"menu.plist", "menu.png"} <= list_cpk_filenames(en_prompt_cpk) & list_cpk_filenames(cn_prompt_cpk):
                     write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "menu",
                                       [*((f"largebutton_label_{name}.png",) for name in PLAYER_INFO_BUTTONS),
-                                       ("help_new.png",)],
+                                       ("help_new.png",), ("minibutton_label_mail_getall.png",),
+                                       ("mail_receipt.png", "mail_noreceipt.png"),
+                                       ("mail_read.png", "mail_unread.png")],
                                       restore_source=True)
             if not metadata:
                 raise ValueError("No compatible UI sprites")
