@@ -59,6 +59,16 @@ FINISH_METHODS = {
 FINISH_CONDITION = re.compile(r"([0-9]+):[0-9]+:([0-9]+):1")
 PARTY_SIZE_CONDITION = re.compile(r"(34|35):([0-9]+)")
 PARTY_SIZE_RULES = {"34": ("or more", 1, "以上"), "35": ("or less", 0, "以下")}
+PARTY_UNIT_CONDITION = re.compile(r"36:([0-9]+)")
+PARTY_UNIT_COMPANION_TITLES = (
+    "{unit} in party (companion included)",
+    "assemble {unit} (include companion)",
+    "assemble {unit} (including companions)",
+    "include {unit} in the party (including companions)",
+    "include {unit} in your party (including companions)",
+    "form a party with {unit} (including companion)",
+)
+UNIT_NAME_PREFIX = "MST_UNIT_NAME_"
 MONSTER_KEY = re.compile(rf"{BATTLE_PREFIX}[0-9]+")
 WAVE_LIMIT = "CHALLENGE_COND_75"
 WAVE_CONDITION = re.compile(r"75:([1-9][0-9]*):([1-9][0-9]*)")
@@ -231,6 +241,40 @@ def build_party_size_catalog(cn_apk: Path, master: Path, names: Path,
     return result
 
 
+def build_party_unit_catalog(cn_apk: Path, master: Path, names: Path, unit_names: Path,
+                             existing: dict[str, str]) -> dict[str, str]:
+    template = read_official_labels(cn_apk, {"CHALLENGE_COND_36"})["CHALLENGE_COND_36"]
+    slot = "(指定系列)"
+    if template.count(slot) != 1:
+        raise ValueError("Unexpected mainland party unit label")
+    originals = record_names([unit_names.read_text(encoding="utf-8-sig")], 1,
+                             re.compile(rf"{UNIT_NAME_PREFIX}[0-9]+"))
+    conditions = unique_rows([master.read_text(encoding="utf-8")], (CHALLENGE_ID, CHALLENGE_CONDITION))
+    result = {}
+    for key, values in untranslated_titles(names, existing).items():
+        rule = conditions.get(key.removeprefix(TITLE_PREFIX))
+        if rule is None or len(values) != 1:
+            continue
+        condition = PARTY_UNIT_CONDITION.fullmatch(rule[0])
+        if condition is None:
+            continue
+        unit_key = UNIT_NAME_PREFIX + condition[1]
+        english_names = originals.get(unit_key, ())
+        translation = existing.get(unit_key)
+        if len(english_names) != 1 or not translation:
+            continue
+        unit = next(iter(english_names)).casefold()
+        english = next(iter(values)).casefold()
+        if english == f"{unit} in party":
+            companion = ""
+        elif english in {form.format(unit=unit) for form in PARTY_UNIT_COMPANION_TITLES}:
+            companion = "，含同行者"
+        else:
+            continue
+        result[key] = to_fullwidth_display(template.replace(slot, f"({translation}{companion})"))
+    return result
+
+
 def build_finish_catalog(cn_apk: Path, master: Path, names: Path, monster_names: Path,
                          existing: dict[str, str]) -> dict[str, str]:
     labels = read_official_labels(cn_apk, {f"CHALLENGE_COND_{code}" for code in FINISH_METHODS})
@@ -325,6 +369,7 @@ def main() -> None:
     parser.add_argument("--quest-base", type=Path, help="Installed quest master and English DAT directory")
     parser.add_argument("--monster-names", type=Path, help="Decoded r39 F_TEXT_MONSTER_NAME DAT for target checks")
     parser.add_argument("--magic-names", type=Path, help="Decoded r39 F_TEXT_MAGIC_NAME DAT for named spell checks")
+    parser.add_argument("--unit-names", type=Path, help="Decoded r39 F_TEXT_UNITS_NAME DAT for party unit checks")
     parser.add_argument("--mission-master", type=Path, help="Decoded r39 F_MISSION_MST DAT for wave counts")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing preview master text catalog")
     parser.add_argument("--output", type=Path, required=True)
@@ -361,6 +406,10 @@ def main() -> None:
     size_limits = build_party_size_catalog(args.cn_apk, args.master, args.names, catalog)
     catalog.update(size_limits)
     print(f"{len(size_limits)} matched party size challenges")
+    if args.unit_names:
+        party_units = build_party_unit_catalog(args.cn_apk, args.master, args.names, args.unit_names, catalog)
+        catalog.update(party_units)
+        print(f"{len(party_units)} matched named party unit challenges")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, sort_keys=True) + "\n",
                            encoding="utf-8")
