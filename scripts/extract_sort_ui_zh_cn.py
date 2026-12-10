@@ -152,6 +152,12 @@ QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "spec
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 COMPANION_STATS = ("hp", "mp", "attack", "defense", "magic", "mind")
 QUEST_RESULT_LABELS = ("result_txt_exp.png", "result_txt_gil.png", "result_txt_unitexp.png", "result_rankup_info.png")
+MISSION_LABELS = (
+    "middlebutton_red_label_details.png", "middlebutton_red_label_receivingreward.png",
+    "largebutton_label_getreward.png", "middlebutton_label_home.png",
+    "mission_clear_telop.png", "mission_clearwindow_top.png", "mission_plate_list_clear.png",
+    "mission_plate_challenge_perioddisplay.png", "mission_plate_challenge_upper_limit.png",
+)
 VORTEX_TABS = ("event", "training", "special", "enemy")
 CRAFT_TYPES = ("equip", "item", "ability")
 CRAFT_TABS = (
@@ -405,6 +411,12 @@ def fit_quest_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | N
     return fit_frame(tile, size)
 
 
+def fit_mission_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    if (tile.size, size) in {((568, 96), (569, 96)), ((249, 32), (248, 32))}:
+        return tile.resize(size, Image.Resampling.LANCZOS)
+    return fit_frame(tile, size)
+
+
 def fit_companion_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
     if tile.size == (139, 63) and size == (139, 64):
         canvas = Image.new("RGBA", size)
@@ -524,6 +536,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups)
             atlas_files = list_cpk_filenames(en_cpk)
             cn_atlas_files = list_cpk_filenames(cn_cpk)
+            write_animation_patch(bundle, metadata, en_cpk, cn_cpk, "mission_animation",
+                                  ("clear",), ((651, 238), (651, 238)), (1, 171, 509, 66))
             if {"equipgrow.plist", "equipgrow.png"} <= atlas_files & cn_atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow", [("minibutton_label_cancel.png",)])
             if {"sort2.plist", "sort2.png"} <= atlas_files:
@@ -652,8 +666,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "event", EVENT_LABELS)
                 if {"mission.plist", "mission.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "mission",
-                                      [("middlebutton_red_label_details.png",),
-                                       ("middlebutton_red_label_receivingreward.png",)])
+                                      [(key,) for key in MISSION_LABELS], fit=fit_mission_frame)
                 if {"town.plist", "town.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "town",
                                       [*((f"middlebutton_label_{label}_town.png",) for label in TOWN_SHOP_LABELS),
