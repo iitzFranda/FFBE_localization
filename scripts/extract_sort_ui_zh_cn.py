@@ -830,6 +830,10 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                          for name in TOWN_SELL_CATEGORIES)])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "dictionary",
                                   [(f"largebutton_label_dic_{label}.png",) for label in LIBRARY_LABELS])
+                write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "dictionary",
+                                  [("dic_no_big.png", "dic_no_mini.png"),
+                                   ("dic_totalkillnum.png",), ("middlebutton_label_sizereset.png",)],
+                                  restore_source=True)
             if en_prompt_cpk:
                 cn_prompt_cpk = Path(work) / "resources_pretutorial.cpk"
                 cn_prompt_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_pretutorial.cpk"))
