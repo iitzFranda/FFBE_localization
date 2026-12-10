@@ -274,8 +274,9 @@ def premultiplied_rgba(image: Image.Image) -> bytes:
     return bytes(pixels)
 
 
-def sprite_studio_atlas(pack, name, cell_names, *, texture=None):
+def sprite_studio_atlas(pack, name, cell_names, *, texture=None, texture_reference=None):
     texture = texture or f"{name}.png"
+    texture_reference = (texture_reference or texture).encode("ascii") + b"\0"
     project_name = f"{name}.ssbp"
     files = extract_files_from_cpk(pack, {project_name, texture})
     if len(files) != 2:
@@ -297,7 +298,7 @@ def sprite_studio_atlas(pack, name, cell_names, *, texture=None):
         if key in rects or cell_map + 8 > len(project):
             return None
         atlas, = struct.unpack_from("<I", project, cell_map + 4)
-        if not project.startswith(texture.encode("ascii") + b"\0", atlas):
+        if not project.startswith(texture_reference, atlas):
             return None
         rects[key] = (x, y, width, height)
     if set(rects) != set(cell_names):
@@ -331,10 +332,11 @@ def write_vortex_title(bundle, metadata, english_pack, chinese_pack):
         bundle.writestr(f"{language}/{key}.rgba", premultiplied_rgba(crop_frame(image, rect)))
 
 
-def write_animation_patch(bundle, metadata, english_pack, chinese_pack, name, cells, atlas_sizes, rect, *, texture=None):
+def write_animation_patch(bundle, metadata, english_pack, chinese_pack, name, cells, atlas_sizes, rect, *,
+                          texture=None, texture_reference=None):
     key = texture or f"{name}.png"
-    english = sprite_studio_atlas(english_pack, name, cells, texture=key)
-    chinese = sprite_studio_atlas(chinese_pack, name, cells, texture=key)
+    english = sprite_studio_atlas(english_pack, name, cells, texture=key, texture_reference=texture_reference)
+    chinese = sprite_studio_atlas(chinese_pack, name, cells, texture=key, texture_reference=texture_reference)
     if english is None or chinese is None:
         return
     en_image, en_rects = english
@@ -566,6 +568,13 @@ def fit_summon_box_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Image 
     return None
 
 
+def keep_equipment_floor_rules(tile: Image.Image, original: Image.Image) -> Image.Image:
+    # The lower mainland row has a breakthrough rate. Copy only the shared title and difficulty row.
+    result = original.copy()
+    result.paste(tile.crop((0, 0, tile.width, 145)))
+    return result
+
+
 def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
                       cn_atlas=None, aliases=None, fit=fit_frame, restore_source=False, compose=None):
     en_frames, en_image = read_atlas(en_cpk, atlas)
@@ -638,8 +647,14 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
             write_animation_patch(bundle, metadata, en_cpk, cn_cpk, "rankingbattle_animation",
                                   ("rb_anim_attackfirst", "rb_anim_attackpost"),
                                   ((807, 998), (1015, 703)), (493, 515, 200, 301))
+            write_animation_patch(bundle, metadata, en_cpk, cn_cpk, "equipgrow_animation",
+                                  ("newabilityget", "ability_rare2", "new"),
+                                  ((1284, 500), (1284, 500)), (1, 1, 640, 486),
+                                  texture_reference="../project/equipgrow_animation.png")
             if {"equipgrow.plist", "equipgrow.png"} <= atlas_files & cn_atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow", EQUIPMENT_ENHANCEMENT_LABELS)
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow",
+                                  [("eg_nextfloor_frame.png",)], compose=keep_equipment_floor_rules)
             if {"sort2.plist", "sort2.png"} <= atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "sort2",
                                   [tuple(f"sort_tab_{tab}_s_{state}.png" for state in ("off", "on"))
@@ -805,7 +820,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("rank.png",),
                                    ("minibutton_label_sortfilter.png", "minibutton_label_filtering.png"),
                                    ("minibutton_label_selectall.png", "minibutton_label_selectclear.png"),
-                                   ("middlebutton_label_sell.png",),
+                                   ("middlebutton_label_sell.png",), ("middlebutton_label_cancellation.png",),
                                    *(tuple(f"minibutton_label_select{mode}{suffix}.png" for mode in ("multi", "single"))
                                      for suffix in ("", "_s"))])
                 if {"menu.plist", "menu.png"} <= list_cpk_filenames(en_prompt_cpk) & list_cpk_filenames(cn_prompt_cpk):
