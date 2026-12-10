@@ -663,6 +663,11 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow", EQUIPMENT_ENHANCEMENT_LABELS)
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow",
                                   [("eg_nextfloor_frame.png",)], compose=keep_equipment_floor_rules)
+            if {"shop.plist", "shop.png"} <= atlas_files & cn_atlas_files:
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "shop",
+                                  [(f"largebutton_label_inc_{label}capa.png",) for label in
+                                   ("unit", "friend", "item", "material", "equip", "ability")],
+                                  restore_source=True)
             if {"sort2.plist", "sort2.png"} <= atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "sort2",
                                   [tuple(f"sort_tab_{tab}_s_{state}.png" for state in ("off", "on"))
