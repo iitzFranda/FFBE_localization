@@ -363,6 +363,23 @@ def keep_summon_ticket_balance(tile: Image.Image, original: Image.Image) -> Imag
     return tile
 
 
+def fit_compact_resistance_source(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
+    return tile if tile.size == (640, 232) and size == (640, 156) else None
+
+
+def compact_unit_resistance(tile: Image.Image, original: Image.Image) -> Image.Image:
+    # Keep the three dividers and overall height of the compact r39 frame.
+    # Copy the two mainland captions at their original height.
+    result = original.copy()
+    for start, end, source_start in ((15, 78, 11), (79, 141, 115)):
+        tile_height = end - start
+        inset = 14
+        top = tile.crop((0, source_start, 640, source_start + 1)).resize((640, inset), Image.Resampling.NEAREST)
+        result.paste(top, (0, start))
+        result.paste(tile.crop((0, source_start, 640, source_start + tile_height - inset)), (0, start + inset))
+    return result
+
+
 def fit_summon_box_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
     if size == (136, 64) and tile.width in (132, 133) and tile.height in (63, 64):
         return tile.resize(size, Image.Resampling.LANCZOS)
@@ -485,7 +502,13 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("unit_partyload.png", "unit_partysave.png"),
                                    ("normal_party_icon1.png", "normal_party_icon2.png"),
                                    ("arena_party_icon1.png", "arena_party_icon2.png")])
+                if {"unit.plist", "unit.png"} <= unit_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit", [("unit_resistbg.png",)])
                 if {"unit3.plist", "unit3.png"} <= unit_atlas_files:
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit3",
+                                      [("unit_resistbg_s.png",)], cn_atlas="unit",
+                                      aliases={"unit_resistbg_s.png": "unit_resistbg.png"},
+                                      fit=fit_compact_resistance_source, compose=compact_unit_resistance)
                     for atlas, labels in ABILITY_TAB_LABELS.items():
                         groups = [tuple(f"unit_btn9_text_{name}_{state}.png" for state in (1, 2))
                                   for name in labels]
