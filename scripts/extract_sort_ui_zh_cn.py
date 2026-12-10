@@ -141,6 +141,7 @@ RAID_UI_LABELS = (
 ARENA_LABELS = (
     ("rb_colosseum_icon1.png", "rb_colosseum_icon2.png"),
     ("largebutton_label_rb_battlestart.png",),
+    ("largebutton_label_rb_ok.png",),
     ("largebutton_label_rb_start.png",),
     ("rb_button_label_partyedit.png",),
     ("rb_button_label_selectopponent.png",),
@@ -151,7 +152,18 @@ ARENA_LABELS = (
     ("rb_rankingpt.png",),
     ("rb_rankingpt_total.png",),
     ("rb_result_rankingpt.png",),
+    ("rb_result.png",),
+    ("rb_result_bonus.png",),
+    ("rb_result_unitbonus.png",),
     ("rb_button_ranker1.png", "rb_button_ranker2.png"),
+    *(tuple(f"rb_button_{label}{state}.png" for state in (1, 2))
+      for label in ("detail", "friend", "oneself")),
+    *(tuple(f"rb_tabbutton_{label}{state}.png" for state in (1, 2))
+      for label in ("rule", "reward", "weekly_reward", "monthly_reward")),
+    *((f"rb_{label}.png",) for label in (
+        "period", "rate", "bonus", "unitbonus", "winningstreak", "rewards",
+        "attendancerule_frame_top", "reward_frame_top", "specialrule_frame_top", "unitbonusrule_frame_top",
+    )),
 )
 SUMMON_BUTTONS = (
     "a_default", "a_multi", "c_default", "c_multi", "n", "n2", "n_default_l",

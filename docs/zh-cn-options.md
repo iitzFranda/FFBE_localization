@@ -186,6 +186,8 @@ r39 的结算汇总页使用文本标签。「结算」「等级经验」和「�
 
 斗技场开战轮盘的「先攻」「后攻」使用国服 `rankingbattle_animation` 中的同名动画单元。两版胜负标题的分字和动画布局不同，胜负标题沿用英文。
 
+规则与报酬页、自己和好友标签，以及「结算」「连胜奖励」「兵员奖励」使用国服 `rankingbattle` 图集的同名图块。规则和报酬页仅替换标题与按钮图块，保留客户端提供的活动日期、规则内容和奖励数值。
+
 「次元夹缝」取自国服 `resources_special.cpk` 中 `home_animation` 的标题图块。提取器核对两版 SpriteStudio 的图集尺寸、素材名与矩形位置，只打包对应的中英文标题像素。语言切换时更新标题区域，传送门继续播放原动画。
 
 用 `build_cn_special_quests.py --cn-apk <国服 APK> --manifest <本地 manifest_cache.json> --base <r39 任务 DAT 目录> --mst-text <已有主词表> --output <新的本地主词表>` 加入匹配的新手等任务的名称和说明。DAT 目录需要 `files/mst` 下的 `Ver140_4b6NcpLo.dat` 和 `files/localized_texts/en` 下的 `Ver56_hge62ssc.dat`。按任务分组、编号、排序、条件、目标、进度和报酬交叉确认。两服条件或报酬有差异的条目沿用英文。任务的「详细」「领取报酬」图块来自国服 `mission` 图集。
