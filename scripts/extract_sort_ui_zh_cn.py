@@ -153,6 +153,9 @@ SUMMON_BOX_TABS = tuple(
     tuple(f"gacha_boxtab_{color}_{number}_{state}.png" for state in (1, 2))
     for color in ("green", "red") for number in range(1, 6)
 )
+TUTORIAL_PAGE_SIZE = (640, 755)
+EXPLORATION_TUTORIAL_PAGES = tuple(f"tuto9000_{page}.png" for page in range(1, 4))
+TUTORIAL_PAGE_GROUPS = (("tuto6000_1.png",), ("tuto12000_1.png",))
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 COMPANION_STATS = ("hp", "mp", "attack", "defense", "magic", "mind")
@@ -327,6 +330,26 @@ def write_summon_buttons(bundle, metadata, english_pack, chinese_pack):
 def crop_frame(image: Image.Image, rect: tuple[int, int, int, int]) -> Image.Image:
     x, y, width, height = rect
     return image.crop((x, y, x + width, y + height))
+
+
+def write_tutorial_pages(bundle, metadata, english_pack, chinese_pack, lessons):
+    targets = {page for lesson in lessons for page in lesson}
+    images = {locale: extract_files_from_cpk(pack, targets)
+              for locale, pack in (("en", english_pack), ("cn", chinese_pack))}
+    for lesson in lessons:
+        tiles = {}
+        for locale, files in images.items():
+            for page in lesson:
+                if page not in files:
+                    continue
+                with Image.open(io.BytesIO(files[page])) as image:
+                    if image.size == TUTORIAL_PAGE_SIZE:
+                        tiles[locale, page] = premultiplied_rgba(image.convert("RGBA"))
+        if len(tiles) != 2 * len(lesson):
+            continue
+        for (locale, page), pixels in tiles.items():
+            metadata[page] = {"rect": (0, 0, *TUTORIAL_PAGE_SIZE), "atlas": TUTORIAL_PAGE_SIZE}
+            bundle.writestr(f"{locale}/{page}.rgba", pixels)
 
 
 def fit_frame(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
@@ -519,13 +542,22 @@ def write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, atlas, frame_groups, *,
 
 
 def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | None = None,
-                  en_prompt_cpk: Path | None = None, en_summon_cpk: Path | None = None) -> None:
+                  en_prompt_cpk: Path | None = None, en_summon_cpk: Path | None = None, *,
+                  en_early_tutorial_cpk: Path | None = None, en_tutorial_cpk: Path | None = None) -> None:
     with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(cn_apk) as cn:
         cn_cpk = Path(work) / "resources.cpk"
         cn_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources.cpk"))
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             metadata = {}
+            for english, filename, lessons in (
+                (en_early_tutorial_cpk, "tuto_tutorial.cpk", (EXPLORATION_TUTORIAL_PAGES,)),
+                (en_tutorial_cpk, "tuto.cpk", TUTORIAL_PAGE_GROUPS),
+            ):
+                if english:
+                    chinese = Path(work) / filename
+                    chinese.write_bytes(cn.read(f"assets/cpk/zh/sd/tuto/{filename}"))
+                    write_tutorial_pages(bundle, metadata, english, chinese, lessons)
             if en_summon_cpk:
                 cn_summon = Path(work) / "gacha1.cpk"
                 cn_summon.write_bytes(cn.read("assets/cpk/zh/sd/gacha/gacha1.cpk"))
@@ -719,6 +751,9 @@ if __name__ == "__main__":
     parser.add_argument("--en-unit-cpk", type=Path, help="r39 English Ver162_resources_tutorial.cpk for unit and battle UI")
     parser.add_argument("--en-prompt-cpk", type=Path, help="r39 English Ver112_resources_pretutorial.cpk for prompt labels")
     parser.add_argument("--en-summon-cpk", type=Path, help="r39 English Ver58_gacha1.cpk for summon buttons")
+    parser.add_argument("--en-early-tutorial-cpk", type=Path, help="r39 English Ver22_tuto_tutorial.cpk")
+    parser.add_argument("--en-tutorial-cpk", type=Path, help="r39 English Ver92_tuto.cpk")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    extract_tiles(args.cn_apk, args.en_cpk, args.output, args.en_unit_cpk, args.en_prompt_cpk, args.en_summon_cpk)
+    extract_tiles(args.cn_apk, args.en_cpk, args.output, args.en_unit_cpk, args.en_prompt_cpk, args.en_summon_cpk,
+                  en_early_tutorial_cpk=args.en_early_tutorial_cpk, en_tutorial_cpk=args.en_tutorial_cpk)
