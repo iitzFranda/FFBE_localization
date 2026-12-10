@@ -596,6 +596,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
             cn_atlas_files = list_cpk_filenames(cn_cpk)
             write_animation_patch(bundle, metadata, en_cpk, cn_cpk, "mission_animation",
                                   ("clear",), ((651, 238), (651, 238)), (1, 171, 509, 66))
+            write_animation_patch(bundle, metadata, en_cpk, cn_cpk, "rankingbattle_animation",
+                                  ("rb_anim_attackfirst", "rb_anim_attackpost"),
+                                  ((807, 998), (1015, 703)), (493, 515, 200, 301))
             if {"equipgrow.plist", "equipgrow.png"} <= atlas_files & cn_atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow", [("minibutton_label_cancel.png",)])
             if {"sort2.plist", "sort2.png"} <= atlas_files:
