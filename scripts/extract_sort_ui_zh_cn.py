@@ -84,6 +84,12 @@ BATTLE_WAVE_LABELS = (
     "battlenum_battle.png", "battlenum_turn.png",
     "battle_prog_start.png", "battle_prog_boss.png",
 )
+BATTLE_CHAIN_CELLS = (
+    "chain", "ELEchain1", "ELEchain2", "SPchain1", "SPchain2", "bt_spchain_spark",
+    "CRITICAL", "GUARD", "MISS", "WEAKNESS", "resist",
+    "Mresist1", "Mresist2", "Presist1", "Presist2",
+    "OVERKILL", "OVERKILL_eff", "OVERKILL_shadow",
+)
 BATTLE_UNIT_GAUGES = (
     ("battle_unit_limit_gauge.png", "battle_unit_limit_gauge_full.png"),
     ("battle_unit_hp_gauge.png", "battle_unit_mp_gauge.png", "battle_unit_mp_long_gauge.png"),
@@ -556,6 +562,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_animation",
                                       ("boss_BOSS", "boss_BATTLE"), ((1024, 1024), (1024, 1024)),
                                       (623, 1, 354, 377), texture="battle_animation_ext2.png")
+                write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_animation",
+                                      BATTLE_CHAIN_CELLS, ((470, 797), (999, 300)),
+                                      (2, 2, 466, 736), texture="battle_chain_animation.png")
                 unit_atlas_files = list_cpk_filenames(en_unit_cpk)
                 if {"mypage_ext2.plist", "mypage_ext2.png"} <= unit_atlas_files & cn_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext2",
@@ -628,6 +637,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_ext3",
                                   [("escape_icon1.png", "escape_icon2.png"),
                                    ("battle_txt_turn.png",),
+                                   ("battle_anitxt_damage.png",), ("battle_anitxt_chain.png",),
+                                   ("battle_txt_1turndamage.png",),
                                    tuple(f"fellow_status_label_{stat}.png" for stat in COMPANION_STATS),
                                    *((label,) for label in QUEST_RESULT_LABELS),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
