@@ -170,6 +170,20 @@ ARENA_LABELS = (
         "attendancerule_frame_top", "reward_frame_top", "specialrule_frame_top", "unitbonusrule_frame_top",
     )),
 )
+EQUIPMENT_ENHANCEMENT_LABELS = (
+    *(tuple(f"eg_button_{label}{state}.png" for state in (1, 2))
+      for label in ("select_eg", "depart", "to_battle")),
+    ("rareability_icon1.png", "rareability_icon2.png"),
+    ("settingequipment_icon1.png", "settingequipment_icon2.png"),
+    *((f"eg_{label}.png",) for label in (
+        "ability_new", "acquire", "chooseability_bg_top", "difficulty", "difficulty_large", "floor",
+        "frame_big", "frame_small", "growable_frame", "next_arrow", "orbcost", "orbcost_large",
+        "rareability_line",
+    )),
+    ("largebutton_label_challenge.png",),
+    *((f"middlebutton_label_{label}.png",) for label in ("giveup", "goback", "growth", "growthequipmen", "remove")),
+    *((f"minibutton_label_{label}.png",) for label in ("ability_giveup", "ability_replace", "cancel", "choose", "confirm")),
+)
 SUMMON_BUTTONS = (
     "a_default", "a_multi", "c_default", "c_multi", "n", "n2", "n_default_l",
     "n_default_r", "r", "r_default_l", "r_default_r", "r_ticket",
@@ -625,7 +639,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   ("rb_anim_attackfirst", "rb_anim_attackpost"),
                                   ((807, 998), (1015, 703)), (493, 515, 200, 301))
             if {"equipgrow.plist", "equipgrow.png"} <= atlas_files & cn_atlas_files:
-                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow", [("minibutton_label_cancel.png",)])
+                write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "equipgrow", EQUIPMENT_ENHANCEMENT_LABELS)
             if {"sort2.plist", "sort2.png"} <= atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "sort2",
                                   [tuple(f"sort_tab_{tab}_s_{state}.png" for state in ("off", "on"))
