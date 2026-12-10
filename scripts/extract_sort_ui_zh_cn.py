@@ -256,19 +256,16 @@ def write_vortex_title(bundle, metadata, english_pack, chinese_pack):
         bundle.writestr(f"{language}/{key}.rgba", premultiplied_rgba(crop_frame(image, rect)))
 
 
-def write_result_animation_titles(bundle, metadata, english_pack, chinese_pack):
-    name = "quest_result_animation"
-    cells = ("STAGECLEAR", "resRESULT", "resRANKUP")
+def write_animation_patch(bundle, metadata, english_pack, chinese_pack, name, cells, atlas_sizes, rect):
     english = sprite_studio_atlas(english_pack, name, cells)
     chinese = sprite_studio_atlas(chinese_pack, name, cells)
     if english is None or chinese is None:
         return
     en_image, en_rects = english
     cn_image, cn_rects = chinese
-    if en_image.size != (1024, 512) or cn_image.size != (1022, 520):
+    if (en_image.size, cn_image.size) != atlas_sizes:
         return
     # Keep all other animation cells at their original pixels and coordinates.
-    rect = (1, 342, 611, 146)
     strip = crop_frame(en_image, rect)
     localized = strip.copy()
     for cell in cells:
@@ -547,7 +544,12 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
             if en_unit_cpk:
                 cn_unit_cpk = Path(work) / "resources_tutorial.cpk"
                 cn_unit_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_tutorial.cpk"))
-                write_result_animation_titles(bundle, metadata, en_unit_cpk, cn_unit_cpk)
+                write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_result_animation",
+                                      ("STAGECLEAR", "resRESULT", "resRANKUP"), ((1024, 512), (1022, 520)),
+                                      (1, 342, 611, 146))
+                write_animation_patch(bundle, metadata, en_unit_cpk, cn_unit_cpk, "battle_animation",
+                                      ("boss_GRATS", "battle_com_auto_btn1"), ((952, 765), (1024, 1024)),
+                                      (1, 1, 600, 202))
                 unit_atlas_files = list_cpk_filenames(en_unit_cpk)
                 if {"mypage_ext2.plist", "mypage_ext2.png"} <= unit_atlas_files & cn_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "mypage_ext2",
