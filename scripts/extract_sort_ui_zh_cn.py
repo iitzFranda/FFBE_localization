@@ -747,6 +747,12 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("arena_party_icon1.png", "arena_party_icon2.png")])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
                                   [("unit_skill_info.png",)], fit=fit_limit_burst_proficiency)
+                if {"unit_ext2.plist", "unit_ext2.png"} <= unit_atlas_files and (
+                    {"unit_zh.plist", "unit_zh.png"} <= cn_atlas_files
+                ):
+                    write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_cpk, "unit_ext2",
+                                      [("unit_chara_label_type.png",)], cn_atlas="unit_zh",
+                                      restore_source=True)
                 if {"unit.plist", "unit.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit", [("unit_resistbg.png",)])
                 if {"unit3.plist", "unit3.png"} <= unit_atlas_files:
