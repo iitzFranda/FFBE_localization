@@ -1,4 +1,4 @@
-"""Fill missing ability and materia text from matching mainland master data."""
+"""Fill missing ability, materia and limit burst text from mainland master data."""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+from build_cn_archive_zh_cn import group_awards
 from build_cn_quest_names import label_catalog, tables, unique_rows
 from ffbe_utils import load_manifest_cache_from_paths
 
@@ -20,6 +21,12 @@ MATERIA_TEXT = (
     ("2Eg5s20D", "MST_MATERIA_NAME_"),
     ("8g18k8jD", "MST_MATERIA_SHORTDESCRIPTION_"),
     ("QEbXmDTD", "MST_MATERIA_LONGDESCRIPTION_"),
+)
+BURST_MASTER = "c5T4PIyL"
+BURST_LEVELS = "0EvyjKh8"
+BURST_TEXT = (
+    ("XBS8hLZD", "MST_LIMITBURST_NAME_"),
+    ("EUsG7rlQ", "MST_LIMITBURST_DESCRIPTION_"),
 )
 
 # Compare shared ability master fields, omitting the translated display name
@@ -39,6 +46,20 @@ ABILITY_CN = (
     "kf9C5tuXFs", "ynC6ZpOGL5", "6L8FcbEdE0", "TuB64VvNsy", "OstTKcgBS4", "yYCiMb9se7",
     "w77Fihwt2C", "rT16yJH60l", "xxkhC1gZeL", "3FaxZlK7R5", "QecmAKFMoT", "0FF6x4eADP",
     "6Cn22ESA2g", "hdIOOup8Dv", "6GyxhZOyvA", "nAhi4ypsXY", "E8994HgE44", "DlXABMJmg0",
+)
+# The master describes the burst effect and targeting. Each level adds its own
+# gauge cost and effect parameters, so both tables must agree.
+BURST_EN = (
+    "PR2HIc71", "G4L0YIB2", "g5NCK7Gi", "a4hXTIm0", "oPD4yL58", "Jn6BbR2P",
+    "Isb1GDe2", "J35nicFV", "yjY4GK3X", "aR5i4ewA", "KosY4a18", "Af2Pc0Jz",
+    "2kq0BpnD", "PI18xnkD", "Ha9G5sCS", "H4zD2IQ5", "q4f9IdMs", "5A8SmwyC",
+    "a9DvZ70c", "7irj9hAb", "0HUPxDf1", "6uvHX2JG", "58bfqWsR", "6ZEyK95f",
+)
+BURST_CN = (
+    "56tFA7uSYM", "VDxso0SkA5", "cLcSB6VYLF", "BaVoPD5HXA", "SCSKgLmCAF", "q8L0TRDpfS",
+    "aETLtq2k27", "u1K9LOtEnZ", "U4C5uLVnav", "I82WzLcbhA", "HU5LiAF8mE", "199cOY7Unj",
+    "B6KZcFPHF2", "Dg7M6ra9nU", "kf9C5tuXFs", "ynC6ZpOGL5", "A5KEmkk9iV", "TuB64VvNsy",
+    "OstTKcgBS4", "yYCiMb9se7", "w77Fihwt2C", "nmEDjdCkP4", "6Cn22ESA2g", "nAhi4ypsXY",
 )
 
 
@@ -66,11 +87,24 @@ def build_ability_text(data: ZipFile, base: Path, manifest: dict) -> dict[str, s
     ))
 
 
+def build_burst_text(data: ZipFile, base: Path, manifest: dict) -> dict[str, str]:
+    tokens = (BURST_MASTER, BURST_LEVELS, *(token for token, _ in BURST_TEXT))
+    en, cn = tables(data, base, manifest, tokens)
+    en_master = unique_rows(en[BURST_MASTER], BURST_EN)
+    cn_master = unique_rows(cn[BURST_MASTER], BURST_CN)
+    en_levels = group_awards(en[BURST_LEVELS], BURST_EN[0], ("7wV3QZ80", "7LIoPpG9", "Ha9G5sCS", "T3Zcf40Q"))
+    cn_levels = group_awards(cn[BURST_LEVELS], BURST_CN[0], ("I7GHr09ao8", "8rf250qbJG", "kf9C5tuXFs", "LM1oQE5iAL"))
+    shared = {key for key, identity in en_master.items()
+              if cn_master.get(key) == identity and key in en_levels and en_levels[key] == cn_levels.get(key)}
+    return label_catalog(en, cn, manifest, tuple((token, prefix, shared) for token, prefix in BURST_TEXT))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cn-apk", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--base", type=Path, required=True, help="Installed ability master and English DAT directory")
+    parser.add_argument("--limit-burst-base", type=Path, help="Installed limit burst master and English DAT directory")
     parser.add_argument("--mst-text", type=Path, required=True, help="Existing master-text JSON")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -78,13 +112,18 @@ def main() -> None:
     manifest = load_manifest_cache_from_paths(args.manifest)
     with ZipFile(args.cn_apk) as apk, ZipFile(BytesIO(apk.read("assets/adx/mstdata.zip"))) as data:
         texts = build_ability_text(data, args.base, manifest)
+        if args.limit_burst_base:
+            bursts = build_burst_text(data, args.limit_burst_base, manifest)
+            if not bursts:
+                parser.error("No matching limit burst text was found")
+            texts.update(bursts)
     if not texts:
         parser.error("No matching ability text was found")
     base = json.loads(args.mst_text.read_text(encoding="utf-8"))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(texts | base, ensure_ascii=False, sort_keys=True) + "\n",
                            encoding="utf-8")
-    print(f"{len(texts.keys() - base.keys())} new ability and materia text entries")
+    print(f"{len(texts.keys() - base.keys())} new text entries")
 
 
 if __name__ == "__main__":
