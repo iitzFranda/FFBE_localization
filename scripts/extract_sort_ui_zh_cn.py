@@ -665,6 +665,14 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
             if en_prompt_cpk:
                 cn_prompt_cpk = Path(work) / "resources_pretutorial.cpk"
                 cn_prompt_cpk.write_bytes(cn.read("assets/cpk/zh/sd/resources/resources_pretutorial.cpk"))
+                write_animation_patch(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "title_animation",
+                                      ("TOUCHSTART", "TS_white"), ((861, 1050), (861, 1050)),
+                                      (51, 1, 523, 87))
+                write_animation_patch(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "common_animation",
+                                      ("loading", "cursor_tap", "cursor_tapb"), ((230, 262), (230, 262)),
+                                      (49, 1, 162, 98))
+                write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "loading",
+                                  [("loading_txt.png",)])
                 write_atlas_tiles(bundle, metadata, en_prompt_cpk, cn_prompt_cpk, "common_ext2",
                                   [*((label,) for label in PROMPT_LABELS),
                                    ("rank.png",),
