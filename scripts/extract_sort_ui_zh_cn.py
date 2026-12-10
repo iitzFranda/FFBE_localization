@@ -564,6 +564,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                          for tab in CRAFT_TABS)], restore_source=True)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_ext3",
                                   [("escape_icon1.png", "escape_icon2.png"),
+                                   ("battle_txt_turn.png",),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
                                    ("quest_mission_cleared.png", "quest_mission_achieving.png"),
                                    *(tuple(f"{name}_icon{state}.png" for state in (1, 2))
