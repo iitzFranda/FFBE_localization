@@ -57,6 +57,8 @@ FINISH_METHODS = {
     "4": "item", "15": "magic", "18": "a limit burst", "23": "ability", "32": "an esper",
 }
 FINISH_CONDITION = re.compile(r"([0-9]+):[0-9]+:([0-9]+):1")
+PARTY_SIZE_CONDITION = re.compile(r"(34|35):([0-9]+)")
+PARTY_SIZE_RULES = {"34": ("or more", 1, "以上"), "35": ("or less", 0, "以下")}
 MONSTER_KEY = re.compile(rf"{BATTLE_PREFIX}[0-9]+")
 WAVE_LIMIT = "CHALLENGE_COND_75"
 WAVE_CONDITION = re.compile(r"75:([1-9][0-9]*):([1-9][0-9]*)")
@@ -71,6 +73,15 @@ TITLE_KEY = re.compile(rf"{TITLE_PREFIX}[0-9]+")
 def ndjson(path: Path):
     with path.open(encoding="utf-8") as source:
         yield from map(json.loads, source)
+
+
+def untranslated_titles(names: Path, existing: dict[str, str]) -> dict[str, set[str]]:
+    titles = defaultdict(set)
+    for row in ndjson(names):
+        key, values = row["key"], row["v"]
+        if TITLE_KEY.fullmatch(key) and key not in existing and values and values[0]:
+            titles[key].add(values[0])
+    return titles
 
 
 def read_official_labels(cn_apk: Path, wanted: set[str]) -> dict[str, str]:
@@ -165,14 +176,8 @@ def build_attack_catalog(cn_apk: Path, master: Path, names: Path, magic_names: P
     element_titles = {str(i): (english, element_attack_title(labels, key))
                       for i, (english, key) in enumerate(ELEMENTS, start=1)}
     conditions = unique_rows([master.read_text(encoding="utf-8")], (CHALLENGE_ID, CHALLENGE_CONDITION))
-    titles = defaultdict(set)
-    for row in ndjson(names):
-        key, values = row["key"], row["v"]
-        if TITLE_KEY.fullmatch(key) and key not in existing and values and values[0]:
-            titles[key].add(values[0])
-
     result = {}
-    for key, values in titles.items():
+    for key, values in untranslated_titles(names, existing).items():
         rule = conditions.get(key.removeprefix(TITLE_PREFIX))
         if rule is None or len(values) != 1:
             continue
@@ -194,6 +199,35 @@ def build_attack_catalog(cn_apk: Path, master: Path, names: Path, magic_names: P
             count = int(fields[2]) + 1
             if english == f"Deal {element} damage {count} times or more to an enemy":
                 result[key] = to_fullwidth_display(f"{title}({count}次以上)")
+    return result
+
+
+def build_party_size_catalog(cn_apk: Path, master: Path, names: Path,
+                             existing: dict[str, str]) -> dict[str, str]:
+    labels = read_official_labels(cn_apk, {f"CHALLENGE_COND_{code}" for code in PARTY_SIZE_RULES})
+    conditions = unique_rows([master.read_text(encoding="utf-8")], (CHALLENGE_ID, CHALLENGE_CONDITION))
+    result = {}
+    for key, values in untranslated_titles(names, existing).items():
+        rule = conditions.get(key.removeprefix(TITLE_PREFIX))
+        if rule is None or len(values) != 1:
+            continue
+        condition = PARTY_SIZE_CONDITION.fullmatch(rule[0])
+        if condition is None:
+            continue
+        code, argument = condition.groups()
+        comparison, offset, bound = PARTY_SIZE_RULES[code]
+        count = int(argument) + offset
+        caption = f"Party of {count} {comparison}"
+        if values == {caption}:
+            companion = ""
+        elif values == {f"{caption} (Companion included)"}:
+            companion = "，含同行者"
+        else:
+            continue
+        template = labels[f"CHALLENGE_COND_{code}"]
+        if template.count(f"({bound})") != 1:
+            raise ValueError(f"Unexpected mainland party size label: {code}")
+        result[key] = to_fullwidth_display(template.replace(f"({bound})", f"({count}人{bound}{companion})"))
     return result
 
 
@@ -238,14 +272,8 @@ def build_wave_catalog(cn_apk: Path, master: Path, names: Path, mission_master: 
         raise ValueError("Unexpected mainland wave-turn challenge label")
     stages = unique_rows([mission_master.read_text(encoding="utf-8-sig")], ("qo3PECw6", "8xi6Xvyk"))
     rows = unique_rows([master.read_text(encoding="utf-8")], (CHALLENGE_ID, "qo3PECw6", CHALLENGE_CONDITION))
-    titles = defaultdict(set)
-    for row in ndjson(names):
-        key, values = row["key"], row["v"]
-        if TITLE_KEY.fullmatch(key) and key not in existing and values and values[0]:
-            titles[key].add(values[0])
-
     result = {}
-    for key, english in titles.items():
+    for key, english in untranslated_titles(names, existing).items():
         row = rows.get(key.removeprefix(TITLE_PREFIX))
         if row is None or len(english) != 1:
             continue
@@ -330,6 +358,9 @@ def main() -> None:
     attacks = build_attack_catalog(args.cn_apk, args.master, args.names, args.magic_names, catalog)
     catalog.update(attacks)
     print(f"{len(attacks)} additional elemental and named-magic challenges")
+    size_limits = build_party_size_catalog(args.cn_apk, args.master, args.names, catalog)
+    catalog.update(size_limits)
+    print(f"{len(size_limits)} matched party size challenges")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, sort_keys=True) + "\n",
                            encoding="utf-8")
