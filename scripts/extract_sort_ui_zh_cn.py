@@ -141,6 +141,7 @@ SUMMON_BOX_TABS = tuple(
 QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "special", "summon")
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 COMPANION_STATS = ("hp", "mp", "attack", "defense", "magic", "mind")
+QUEST_RESULT_LABELS = ("result_txt_exp.png", "result_txt_gil.png", "result_txt_unitexp.png", "result_rankup_info.png")
 VORTEX_TABS = ("event", "training", "special", "enemy")
 CRAFT_TYPES = ("equip", "item", "ability")
 CRAFT_TABS = (
@@ -571,6 +572,7 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                   [("escape_icon1.png", "escape_icon2.png"),
                                    ("battle_txt_turn.png",),
                                    tuple(f"fellow_status_label_{stat}.png" for stat in COMPANION_STATS),
+                                   *((label,) for label in QUEST_RESULT_LABELS),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
                                    ("quest_mission_cleared.png", "quest_mission_achieving.png"),
                                    *(tuple(f"{name}_icon{state}.png" for state in (1, 2))
