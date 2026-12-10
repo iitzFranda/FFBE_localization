@@ -60,6 +60,11 @@ UNIT_PARTY_LABELS = (
     "unit_chara_label_leader.png", "unit_chara_label_party.png", "unit_chara_label_partysub.png",
     "unit_chara_label_lvmax.png", "unit_notequipped.png",
 )
+UNIT_SKILL_SOURCE_LABELS = (
+    *(f"unit_magic_category_{label}.png" for label in
+      ("chara", "materia", "potential", "summons", "trust", "weapon")),
+    "unit_special_category_auto.png", "unit_special_category_command.png",
+)
 UNIT_LIST_TABS = ("normal", "other", "all")
 COMPACT_SORT_TABS = {
     f"sort_tab_{tab}_s_{state}.png": f"sort_tab_{tab}_{index}.png"
@@ -700,7 +705,8 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("minibutton_label_load.png", "minibutton_label_save.png"),
                                    ("unit_chara_label_friend.png", "unit_chara_label_guest.png"),
                                    *((label,) for label in UNIT_PARTY_LABELS),
-                                   ("unit_chara_label_lv.png",), ("unit_magic_category_trust.png",),
+                                   ("unit_chara_label_lv.png",),
+                                   *((label,) for label in UNIT_SKILL_SOURCE_LABELS),
                                    ("normal_party_icon1.png", "normal_party_icon2.png"),
                                    ("arena_party_icon1.png", "arena_party_icon2.png")])
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "unit_ext3",
