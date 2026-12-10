@@ -245,6 +245,7 @@ PROMPT_LABELS = (
     "middlebutton_label_option.png", "middlebutton_label_yes.png", "middlebutton_label_no.png",
     "middlebutton_label_return.png", "middlebutton_label_next.png", "middlebutton_label_ok.png",
     "middlebutton_label_close.png", "minibutton_label_close.png", "middlebutton_label_decide.png",
+    "middlebutton_label_receive.png",
 )
 
 
@@ -685,7 +686,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                                    ("minibutton_label_medals.png",),
                                    ("minibutton_label_set.png",),
                                    ("minibutton_label_rewards.png",),
-                                   ("middlebutton_label_getreward.png",)], restore_source=True)
+                                   ("middlebutton_label_getreward.png",),
+                                   ("mogmeter_info.png", "mogmeter_num.png", "mogmeter_tap.png")],
+                                  restore_source=True)
             if {"subquest.plist", "subquest.png"} <= atlas_files & cn_atlas_files:
                 write_atlas_tiles(bundle, metadata, en_cpk, cn_cpk, "subquest",
                                   [*(tuple(f"sq_label_{name}{state}.png" for state in (1, 2))
