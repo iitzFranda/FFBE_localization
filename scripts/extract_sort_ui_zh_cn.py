@@ -145,7 +145,8 @@ LIBRARY_LABELS = (
 )
 PROMPT_LABELS = (
     "middlebutton_label_option.png", "middlebutton_label_yes.png", "middlebutton_label_no.png",
-    "middlebutton_label_return.png", "middlebutton_label_next.png", "minibutton_label_close.png",
+    "middlebutton_label_return.png", "middlebutton_label_next.png", "middlebutton_label_ok.png",
+    "middlebutton_label_close.png", "minibutton_label_close.png",
 )
 
 
