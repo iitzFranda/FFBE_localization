@@ -139,7 +139,11 @@ QUEST_UNAVAILABLE_LABELS = ("ability", "attack", "item", "limit", "magic", "spec
 COMPANION_TABS = ("favorite", "event1st", "event2nd", "enemy1st", "enemy2nd")
 VORTEX_TABS = ("event", "training", "special", "enemy")
 CRAFT_TYPES = ("equip", "item", "ability")
-CRAFT_EQUIPMENT_TABS = ("weapon", "armor", "accessory")
+CRAFT_TABS = (
+    "weapon", "armor", "accessory",
+    "recovery", "strecovery", "support", "attack", "other",
+    "magic_white", "magic_black", "magic_green", "magic_blue", "special",
+)
 AWARD_TABS = ("achieve", "quest", "colosseum", "arena", "enemy", "total")
 TOWN_MAP_ICONS = ("townmenu", "minimap", "menu", "worldmap", "hint")
 TOWN_SHOP_LABELS = ("buy", "detail", "trade")
@@ -286,6 +290,8 @@ def fit_home_mode(tile: Image.Image, size: tuple[int, int]) -> Image.Image | Non
 def restore_source_frame(image: Image.Image, frame: dict, size: tuple[int, int]) -> Image.Image | None:
     # Use the recorded source origin for atlases with cropped or rotated frames.
     width, height = size
+    if frame["sourceSize"] == f"{{{width},{height + 1}}}":
+        height += 1  # Some crafting tabs have one extra transparent row in the mainland source.
     left, top, trimmed_width, trimmed_height = parse_plist_frame_rect({"frame": frame["sourceColorRect"]})
     x, y, frame_width, frame_height = parse_plist_frame_rect(frame)
     if (frame["sourceSize"] != f"{{{width},{height}}}"
@@ -298,9 +304,9 @@ def restore_source_frame(image: Image.Image, frame: dict, size: tuple[int, int])
     tile = crop_frame(image, (x, y, stored_width, stored_height))
     if frame["rotated"]:
         tile = tile.transpose(Image.Transpose.ROTATE_90)
-    canvas = Image.new("RGBA", size)
+    canvas = Image.new("RGBA", (width, height))
     canvas.paste(tile, (left, top))
-    return canvas
+    return fit_frame(canvas, size)
 
 
 def fit_compact_sort_tab(tile: Image.Image, size: tuple[int, int]) -> Image.Image | None:
@@ -550,8 +556,9 @@ def extract_tiles(cn_apk: Path, en_cpk: Path, output: Path, en_unit_cpk: Path | 
                 if {"create_ext2.plist", "create_ext2.png"} <= unit_atlas_files:
                     write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "create_ext2",
                                       [*((f"largebutton_label_create{kind}.png",) for kind in CRAFT_TYPES),
+                                       ("middlebutton_label_create.png",),
                                        *(tuple(f"cre_label_{tab}_{state}.png" for state in (1, 2))
-                                         for tab in CRAFT_EQUIPMENT_TABS)], restore_source=True)
+                                         for tab in CRAFT_TABS)], restore_source=True)
                 write_atlas_tiles(bundle, metadata, en_unit_cpk, cn_unit_cpk, "quest_ext3",
                                   [("escape_icon1.png", "escape_icon2.png"),
                                    ("quest_tab_mission_1.png", "quest_tab_mission_2.png"),
