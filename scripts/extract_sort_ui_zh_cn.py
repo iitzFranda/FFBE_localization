@@ -115,6 +115,9 @@ ESPER_CONTROLS = (
 UNIT_STAT_LABELS = (
     ("unit_status_label_lv.png",),
     ("unit_lvup_info.png",),
+    ("unit_status_label_pot.png",),
+    ("unit_status_label_flvbonus.png",),
+    *((f"unit_resist_label_{label}.png",) for label in ("invalid", "resist", "weak")),
     *(tuple(f"unit_status_label_{stat}{state}.png" for state in ("", "_off"))
       for stat in ("hp", "mp", "attack", "defense", "magic", "mind")),
 )
