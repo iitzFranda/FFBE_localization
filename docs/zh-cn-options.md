@@ -104,7 +104,63 @@ python FFBE_localization/scripts/patch_story_zh_cn.py `
 
 ### 兵员详情和道具
 
-APK 构建器通过 `--unit-ui locales/zh-CN/unit-ui.json` 读取兵员页签、装备栏和详情按钮的简中标签。
+#### r54 本地构建
+
+本轮以简中独立包使用的 r54 为准。构建需要本机的完整导入包、国际服资料档案和上一轮保留的简中目录。游戏原始文件、存档、生成后的完整词表、图片包和 APK 均留在 Git 仓库外。脚本从压缩包中提取用到的表和图集，无需启动模拟器或重新联网下载游戏资料。
+
+在三个仓库的共同父目录运行以下 PowerShell 命令。使用 Python 3.10 以上版本、UnRAR 和带简体中文字形的字体。Windows 实测使用 Python 3.12、Pillow 13.0.0 和 Noto Sans SC。换用其他字体时需要检查字形、字号和换行。macOS 上同样可以直接运行这三个 Python 脚本，将路径改成本机的档案、UnRAR 和字体路径。
+
+```powershell
+python -m pip install Pillow cryptography opencc-python-reimplemented==0.1.7
+$locale = 'FFBE_localization'
+$unit = 'local-assets/zh-cn-options/test/units-items'
+$work = 'local-assets/offline/r54/development/zh-units'
+$inputs = "$work/verified-inputs"
+$out = "$work/out"
+
+# 提取到新目录。已有相同版本且校验通过的输入时，直接从第二步开始。
+python "$locale/scripts/prepare_unit_inputs.py" `
+  --bundle 'local-assets/offline/r54/phone/Exvius-r54-full.zip' `
+  --archive 'local-assets/global-archive/ffbe_gl_contentserver_archive.rar' `
+  --unrar 'C:/Program Files/WinRAR/UnRAR.exe' `
+  --manifest "$unit/reference/manifest_cache.json" --output $inputs
+
+python "$locale/scripts/extend_unit_catalog.py" `
+  --index "$inputs/mst_text.bin" --masters $inputs `
+  --ui-en "$inputs/Ver265_0ThfQQWd.dat" --reference "$inputs/zh" `
+  --manifest "$unit/reference/manifest_cache.json" `
+  --previous-abilities "$unit/base/F_TEXT_ABILITY_EXPLAIN_SHORT.ndjson" `
+  --mst-text "$unit/mst-with-tutorial-names-zh-cn.json" `
+  --navigation-text "$unit/navigation-with-esper-reset.json" `
+  --unit-ui "$locale/locales/zh-CN/unit-ui.json" --output $out
+
+python "$locale/scripts/build_unit_captions.py" `
+  --base "$unit/library-labels-ui.zip" --packs $inputs `
+  --font 'C:/Windows/Fonts/NotoSansSC-VF.ttf' --output "$out/unit-captions.zip"
+
+python -m unittest discover -s "$locale/scripts" -p 'test_*unit*.py'
+```
+
+将生成的 `unit-ui.json`、`mst-text.json`、`unit-captions.zip` 分别传给离线版构建器的 `--unit-ui`、`--mst-text`、`--ui-sprites`。继续沿用同一套设置、导航、剧情、说话人、战斗和任务资料。正式发布仍需按离线仓库的签名与版本规则处理。
+
+#### 增量翻译与校验
+
+- 核对 r54 资源压缩包内所选文件的 SHA-256。国际服中文参考表优先匹配相同文本键和相同英文内容。对照上一轮英文短说明，先剔除已经改变的旧技能译文。无法确定对应关系时保留原文。
+- `unit-ui.json` 存放按钮和界面提示。`unit-terms.json` 按字段记录术语及短说明，长原文使用 UTF-8 原文的 SHA-256 前 16 位加 `sha256:` 前缀匹配。`unit-details.json` 按字段记录详情和台词，用未经修改的 UTF-8 原文的 SHA-256 前 24 位匹配，完整原文留在本机。名称与说明可能来自国服、国际服中文档案或本项目补译。
+- `unit-reviewed-items.json` 按编号绑定英文名、道具或装备主表名称及长短说明。`unit-reviewed-effects.json` 和 `unit-reviewed-abilities.json` 按实际授予的能力、效果和目标核对特殊说明。遇到冲突先核对同一编号，避免把上游的占位文案扩散到其他技能。只校正文案，保留装备条件、伤害数值、掉落与战斗逻辑。
+- `unit-template-phrases.json` 只处理已识别的技能效果文字。保留变量、颜色、分支、计算和换行标签。简中显示文本中的半角字母、数字和标点转为全角。引擎运行时填入的数值、玩家名、队伍名和英文回退内容维持原样。
+- `unit-captions.json` 按图集名和帧名绑定英文原图像素摘要。`unit-guides.json` 按原页面摘要绑定标题、说明、图例和注释位置。原始按钮、按下态和教学图内嵌的游戏截图需要分开核对。更换上游资源后先复核尺寸和内容，再更新摘要。
+- 生成的 `coverage.json` 按数据表列出 `before`、`after`、`total`、`visible` 和 `visible_missing`。统计排除空值和已知哑值。`visible` 还排除仅含空白或标签的记录，`visible_missing` 是其余记录中缺少翻译键的数量。词表命中不能保证所有画面均调用了该文本，也不能代替实机抽查。
+- 装备条件中的 `equip_cond`、`unit_name` 和 `item_name` 是客户端替换的变量，即使没有尖括号也保持半角。多值列表使用原始 `@` 分隔符。
+- 部分联动条目只有占位符，这时显示对应兵员名。r54 的两条凯文简介误用了拉比兔的介绍，补写依据是同一兵员的其他台词。只有编号、名称和错配原文都吻合时才采用这项修正。遇到「羁绊技能」等道具的原名与实际授予技能不符时，保留道具身份，使用实际能力说明，不修改授予关系。
+
+本轮 r54 核对范围共有 203,360 条含显示文字的记录。兵员名、普通道具名、装备名与普通技能名分别命中 3,937、5,222、4,449 和 51,847 条。图片包共 1,050 帧，包含原有 663 帧和新增的 339 个按钮或标签、48 页教学图。以上均按资源键或帧统计，同名兵员的多个形态、星级和按钮状态会单独计数。
+
+建议在已有 r54 数据的隔离测试机里覆盖安装，检查兵员详情、右手和左手、魔法等级、最大属性预览、勇气转换、极限技长按详情、装备排序及物品详情。切到英文核对原图和原文，再切回简中复查。不要为验证汉化清除数据或覆盖个人存档。
+
+#### 早期 r39 资料来源
+
+早期 APK 构建器通过 `--unit-ui locales/zh-CN/unit-ui.json` 读取兵员页签、装备栏和详情按钮的简中标签。以下记录说明最初的资源匹配范围。r54 使用上面三个生成文件。
 
 道具、素材、装备和能力列表的标题、空列表提示和排序标题取自国服 APK 的 `assets/cpk/Localized_Texts/text_Text_En.csv`。列表按钮文案以国服 `resources_pretutorial.cpk` 中的 `common_ext2` 图集为准。简中以外的语言及未匹配项继续读取客户端原文。
 
