@@ -1,0 +1,1749 @@
+{
+  "Ver15_gacha3.cpk": {
+    "gacha_btn_r_global_rewardsummon_1.png": [
+      "转动",
+      "full",
+      "ec3699c0720dbbc3"
+    ],
+    "gacha_btn_r_global_rewardsummon_2.png": [
+      "转动",
+      "full",
+      "07f103413311453f"
+    ],
+    "gacha_btn_r_global_videoadssummon_1.png": [
+      "观看广告召唤",
+      "full",
+      "026b92c1fd1039f7"
+    ],
+    "gacha_btn_r_global_videoadssummon_2.png": [
+      "观看广告召唤",
+      "full",
+      "30d2c0fe9c791205"
+    ],
+    "global_gacha_btn_exp_lapis_1.png": [
+      "扩充",
+      "top",
+      "6d9497941dae6883"
+    ],
+    "global_gacha_btn_exp_lapis_2.png": [
+      "扩充",
+      "top",
+      "c7954aa8d5b10823"
+    ],
+    "global_gacha_btn_exp_ticket_1.png": [
+      "扩充券扩充",
+      "top",
+      "27b862f623e2a7c1"
+    ],
+    "global_gacha_btn_exp_ticket_2.png": [
+      "扩充券扩充",
+      "top",
+      "c224e58b40cccd4f"
+    ]
+  },
+  "Ver18_gacha2.cpk": {
+    "gacha_btn_2nd3_multi_1.png": [
+      "多券召唤",
+      "top",
+      "af56b291e111c607"
+    ],
+    "gacha_btn_2nd3_multi_2.png": [
+      "多券召唤",
+      "top",
+      "18922a1f6640f185"
+    ],
+    "gacha_btn_2nd4_multi_1.png": [
+      "多券召唤",
+      "top",
+      "e677b7a54666932f"
+    ],
+    "gacha_btn_2nd4_multi_2.png": [
+      "多券召唤",
+      "top",
+      "87a497f0640439d8"
+    ],
+    "gacha_btn_2nd_ticket_1.png": [
+      "使用召唤券",
+      "full",
+      "35639b6911c95d12"
+    ],
+    "gacha_btn_2nd_ticket_2.png": [
+      "使用召唤券",
+      "full",
+      "706f7e3cf02e5951"
+    ],
+    "gacha_btn_r_ticket280_1.png": [
+      "使用召唤券",
+      "top",
+      "37b006ec93fafc1b"
+    ],
+    "gacha_btn_r_ticket280_2.png": [
+      "使用召唤券",
+      "top",
+      "2cf422557eaebf7f"
+    ],
+    "gacha_btn_r_ticket290_1.png": [
+      "使用召唤券",
+      "top",
+      "0e91a5ebbb56cc0b"
+    ],
+    "gacha_btn_r_ticket290_2.png": [
+      "使用召唤券",
+      "top",
+      "35c26585c92fbe44"
+    ]
+  },
+  "Ver58_gacha1.cpk": {
+    "gacha_btn_ex_ticket_1.png": [
+      "ＥＸ召唤",
+      "full",
+      "830792e1297e6ad9"
+    ],
+    "gacha_btn_ex_ticket_2.png": [
+      "ＥＸ召唤",
+      "full",
+      "d788ad6828a8f112"
+    ],
+    "gacha_btn_exchangeshop_ticket_1.png": [
+      "兑换商店",
+      "full",
+      "e921cb913e7f3a09"
+    ],
+    "gacha_btn_exchangeshop_ticket_2.png": [
+      "兑换商店",
+      "full",
+      "fd5815243a6c6b58"
+    ],
+    "gacha_btn_nvex_ticket_1.png": [
+      "ＮＶ ＥＸ召唤",
+      "full",
+      "bfa1f5caa145b2bf"
+    ],
+    "gacha_btn_nvex_ticket_2.png": [
+      "ＮＶ ＥＸ召唤",
+      "full",
+      "ad90a2e1e9ab832e"
+    ],
+    "gacha_btn_r_multi_ticket110160_1.png": [
+      "连续召唤",
+      "top",
+      "c244fc4c0f4845ba"
+    ],
+    "gacha_btn_r_multi_ticket110160_2.png": [
+      "连续召唤",
+      "top",
+      "0587b5202b8a8b89"
+    ],
+    "gacha_btn_r_multi_ticket110170_1.png": [
+      "连续召唤",
+      "top",
+      "e0546cd54090030f"
+    ],
+    "gacha_btn_r_multi_ticket110170_2.png": [
+      "连续召唤",
+      "top",
+      "ee0721a0e4763785"
+    ],
+    "gacha_btn_r_multi_ticket110180_1.png": [
+      "连续召唤",
+      "top",
+      "5d52f05881d27e4a"
+    ],
+    "gacha_btn_r_multi_ticket110180_2.png": [
+      "连续召唤",
+      "top",
+      "35503624c40681e0"
+    ],
+    "gacha_btn_r_multi_ticket110260_1.png": [
+      "连续召唤",
+      "top",
+      "b0eebdfa654aacbe"
+    ],
+    "gacha_btn_r_multi_ticket110260_2.png": [
+      "连续召唤",
+      "top",
+      "e08c017563680530"
+    ],
+    "gacha_btn_r_multi_ticket160_1.png": [
+      "连续召唤",
+      "top",
+      "1bea2e93e90b0c38"
+    ],
+    "gacha_btn_r_multi_ticket160_2.png": [
+      "连续召唤",
+      "top",
+      "8c7687fdb0f6555a"
+    ],
+    "gacha_btn_r_multi_ticket170_1.png": [
+      "连续召唤",
+      "top",
+      "889b1df6761fcbf6"
+    ],
+    "gacha_btn_r_multi_ticket170_2.png": [
+      "连续召唤",
+      "top",
+      "e93d91e2fff220cf"
+    ],
+    "gacha_btn_r_multi_ticket180_1.png": [
+      "连续召唤",
+      "top",
+      "8d0dc24629559d82"
+    ],
+    "gacha_btn_r_multi_ticket180_2.png": [
+      "连续召唤",
+      "top",
+      "3b546adba7d06442"
+    ],
+    "gacha_btn_r_ticket10001_1.png": [
+      "使用召唤券",
+      "top",
+      "996b8153789eaf5e"
+    ],
+    "gacha_btn_r_ticket10001_2.png": [
+      "使用召唤券",
+      "top",
+      "f62d70b9e06adc6b"
+    ],
+    "gacha_btn_r_ticket10006_1.png": [
+      "使用召唤券",
+      "top",
+      "996b8153789eaf5e"
+    ],
+    "gacha_btn_r_ticket10006_2.png": [
+      "使用召唤券",
+      "top",
+      "f62d70b9e06adc6b"
+    ],
+    "gacha_btn_r_ticket10007_1.png": [
+      "使用召唤券",
+      "top",
+      "996b8153789eaf5e"
+    ],
+    "gacha_btn_r_ticket10007_2.png": [
+      "使用召唤券",
+      "top",
+      "f62d70b9e06adc6b"
+    ],
+    "gacha_btn_r_ticket10008_1.png": [
+      "使用召唤券",
+      "top",
+      "71f91b9745700bc7"
+    ],
+    "gacha_btn_r_ticket10008_2.png": [
+      "使用召唤券",
+      "top",
+      "a9c63f6666ed93d9"
+    ],
+    "gacha_btn_r_ticket10009_1.png": [
+      "使用召唤券",
+      "top",
+      "f18098c79bbe9d75"
+    ],
+    "gacha_btn_r_ticket10009_2.png": [
+      "使用召唤券",
+      "top",
+      "f2b1a698380808b6"
+    ],
+    "gacha_btn_r_ticket10010_1.png": [
+      "使用召唤券",
+      "top",
+      "ed4f722bd0a52be6"
+    ],
+    "gacha_btn_r_ticket10010_2.png": [
+      "使用召唤券",
+      "top",
+      "134ffd7617de6e29"
+    ],
+    "gacha_btn_r_ticket10011_1.png": [
+      "使用召唤券",
+      "top",
+      "0b72a35707e214a9"
+    ],
+    "gacha_btn_r_ticket10011_2.png": [
+      "使用召唤券",
+      "top",
+      "031526732fc68b39"
+    ],
+    "gacha_btn_r_ticket10012_1.png": [
+      "使用召唤券",
+      "top",
+      "ed4f722bd0a52be6"
+    ],
+    "gacha_btn_r_ticket10012_2.png": [
+      "使用召唤券",
+      "top",
+      "134ffd7617de6e29"
+    ],
+    "gacha_btn_r_ticket10013_1.png": [
+      "使用召唤券",
+      "top",
+      "068cfa27155de7b7"
+    ],
+    "gacha_btn_r_ticket10013_2.png": [
+      "使用召唤券",
+      "top",
+      "b86d4abaf18a3e78"
+    ],
+    "gacha_btn_r_ticket10014_1.png": [
+      "使用召唤券",
+      "top",
+      "ed4f722bd0a52be6"
+    ],
+    "gacha_btn_r_ticket10014_2.png": [
+      "使用召唤券",
+      "top",
+      "134ffd7617de6e29"
+    ],
+    "gacha_btn_r_ticket10015_1.png": [
+      "使用召唤券",
+      "top",
+      "068cfa27155de7b7"
+    ],
+    "gacha_btn_r_ticket10015_2.png": [
+      "使用召唤券",
+      "top",
+      "b86d4abaf18a3e78"
+    ],
+    "gacha_btn_r_ticket10016_1.png": [
+      "使用召唤券",
+      "top",
+      "ed4f722bd0a52be6"
+    ],
+    "gacha_btn_r_ticket10016_2.png": [
+      "使用召唤券",
+      "top",
+      "134ffd7617de6e29"
+    ],
+    "gacha_btn_r_ticket10017_1.png": [
+      "使用召唤券",
+      "top",
+      "068cfa27155de7b7"
+    ],
+    "gacha_btn_r_ticket10017_2.png": [
+      "使用召唤券",
+      "top",
+      "b86d4abaf18a3e78"
+    ],
+    "gacha_btn_r_ticket10018_1.png": [
+      "使用召唤券",
+      "top",
+      "ed4f722bd0a52be6"
+    ],
+    "gacha_btn_r_ticket10018_2.png": [
+      "使用召唤券",
+      "top",
+      "134ffd7617de6e29"
+    ],
+    "gacha_btn_r_ticket110160_1.png": [
+      "ＮＶ ＥＸ召唤",
+      "top",
+      "f7f8060da7472278"
+    ],
+    "gacha_btn_r_ticket110160_2.png": [
+      "ＮＶ ＥＸ召唤",
+      "top",
+      "bf209cb56e71680e"
+    ],
+    "gacha_btn_r_ticket110170_1.png": [
+      "ＮＶ ＥＸ召唤",
+      "top",
+      "9a270a93a5b45da9"
+    ],
+    "gacha_btn_r_ticket110170_2.png": [
+      "ＮＶ ＥＸ召唤",
+      "top",
+      "24f4f9ea108c4866"
+    ],
+    "gacha_btn_r_ticket110180_1.png": [
+      "ＮＶ ＥＸ召唤",
+      "top",
+      "ca3fc6cc8c90019c"
+    ],
+    "gacha_btn_r_ticket110180_2.png": [
+      "ＮＶ ＥＸ召唤",
+      "top",
+      "19eb28836139c45d"
+    ],
+    "gacha_btn_r_ticket110260_1.png": [
+      "ＮＶ ＥＸ召唤",
+      "top",
+      "973f9b3ac8a7a4ec"
+    ],
+    "gacha_btn_r_ticket110260_2.png": [
+      "ＮＶ ＥＸ召唤",
+      "top",
+      "6a227d67a2d5b117"
+    ],
+    "gacha_btn_r_ticket160_1.png": [
+      "ＥＸ召唤",
+      "top",
+      "b23a611818103494"
+    ],
+    "gacha_btn_r_ticket160_2.png": [
+      "ＥＸ召唤",
+      "top",
+      "cfef6b57daeef372"
+    ],
+    "gacha_btn_r_ticket170_1.png": [
+      "ＥＸ召唤",
+      "top",
+      "d8fdfab8462b11c2"
+    ],
+    "gacha_btn_r_ticket170_2.png": [
+      "ＥＸ召唤",
+      "top",
+      "cb45dd52baa64fda"
+    ],
+    "gacha_btn_r_ticket180_1.png": [
+      "ＥＸ召唤",
+      "top",
+      "b7d505dec75318ea"
+    ],
+    "gacha_btn_r_ticket180_2.png": [
+      "ＥＸ召唤",
+      "top",
+      "40f73e88297bb91e"
+    ],
+    "gacha_btn_r_ticket210_1.png": [
+      "使用召唤券",
+      "top",
+      "9aac536db2c768d2"
+    ],
+    "gacha_btn_r_ticket210_2.png": [
+      "使用召唤券",
+      "top",
+      "7ee34ffbd078c2f6"
+    ],
+    "gacha_btn_r_ticket220_1.png": [
+      "使用召唤券",
+      "top",
+      "70f6d3cda5e2dd6f"
+    ],
+    "gacha_btn_r_ticket220_2.png": [
+      "使用召唤券",
+      "top",
+      "50ebcafa0d1bed43"
+    ],
+    "gacha_btn_r_ticket230_1.png": [
+      "使用召唤券",
+      "top",
+      "28edc1dc4717bf58"
+    ],
+    "gacha_btn_r_ticket230_2.png": [
+      "使用召唤券",
+      "top",
+      "cb9dfbaf67cda39f"
+    ],
+    "gacha_btn_r_ticket240_1.png": [
+      "使用召唤券",
+      "top",
+      "5634e4436366f88a"
+    ],
+    "gacha_btn_r_ticket240_2.png": [
+      "使用召唤券",
+      "top",
+      "01cce44e457505c1"
+    ],
+    "gacha_btn_r_ticket250_1.png": [
+      "使用召唤券",
+      "top",
+      "906d69b3d0f43d90"
+    ],
+    "gacha_btn_r_ticket250_2.png": [
+      "使用召唤券",
+      "top",
+      "faa0d13afb9319b3"
+    ],
+    "gacha_btn_r_ticket50_1.png": [
+      "使用召唤券",
+      "top",
+      "e46d4099903c1dd1"
+    ],
+    "gacha_btn_r_ticket50_2.png": [
+      "使用召唤券",
+      "top",
+      "91e3e4e180a96900"
+    ],
+    "gacha_btn_r_ticket70_1.png": [
+      "使用召唤券",
+      "top",
+      "20d3afb546daf137"
+    ],
+    "gacha_btn_r_ticket70_2.png": [
+      "使用召唤券",
+      "top",
+      "92551768ede62e14"
+    ],
+    "gacha_btn_r_ticket80_1.png": [
+      "使用召唤券",
+      "top",
+      "1ca74bb127e0dd90"
+    ],
+    "gacha_btn_r_ticket80_2.png": [
+      "使用召唤券",
+      "top",
+      "a7741c0500effec4"
+    ],
+    "gacha_btn_r_ticket_l_1.png": [
+      "使用召唤券",
+      "top",
+      "9028ec0f1ed0859b"
+    ],
+    "gacha_btn_r_ticket_l_2.png": [
+      "使用召唤券",
+      "top",
+      "3d7fe6c0c3d3ea49"
+    ],
+    "gacha_btn_select_1.png": [
+      "查看列表",
+      "full",
+      "5ef0b27c8287da2d"
+    ],
+    "gacha_btn_select_2.png": [
+      "查看列表",
+      "full",
+      "c38e85eb42b1397b"
+    ],
+    "gacha_btn_y2_multi_1.png": [
+      "连续召唤",
+      "top",
+      "91f10300bdc1545f"
+    ],
+    "gacha_btn_y2_multi_2.png": [
+      "连续召唤",
+      "top",
+      "2761b7d8f2e7ce7b"
+    ],
+    "gacha_btn_y_multi_1.png": [
+      "连续召唤",
+      "top",
+      "584175e5a040d055"
+    ],
+    "gacha_btn_y_multi_2.png": [
+      "连续召唤",
+      "top",
+      "c889d02b9b187a26"
+    ],
+    "gacha_btns_gold_10_1.png": [
+      "１０连召唤",
+      "top",
+      "415f5d26da2f2c5b"
+    ],
+    "gacha_btns_gold_10_2.png": [
+      "１０连召唤",
+      "top",
+      "8164c0890fe66b85"
+    ],
+    "gacha_btns_gold_11_1.png": [
+      "１１连召唤",
+      "top",
+      "1ae547b4383971be"
+    ],
+    "gacha_btns_gold_11_2.png": [
+      "１１连召唤",
+      "top",
+      "1943292ea3db88fe"
+    ],
+    "gacha_btns_gold_1_1.png": [
+      "召唤",
+      "top",
+      "0c0e4d189f1e8498"
+    ],
+    "gacha_btns_gold_1_2.png": [
+      "召唤",
+      "top",
+      "fd276683b8bcdd30"
+    ],
+    "gacha_btns_gold_1_ticket_1.png": [
+      "使用召唤券",
+      "full",
+      "f0aaeaa829b53cc7"
+    ],
+    "gacha_btns_gold_1_ticket_2.png": [
+      "使用召唤券",
+      "full",
+      "4fedfe3e5254d94d"
+    ],
+    "gacha_btns_gold_2_1.png": [
+      "２连召唤",
+      "top",
+      "e2162c6f899e4383"
+    ],
+    "gacha_btns_gold_2_2.png": [
+      "２连召唤",
+      "top",
+      "7154a783be50ee7a"
+    ],
+    "gacha_btns_gold_3_1.png": [
+      "３连召唤",
+      "top",
+      "22319c6c3a541a33"
+    ],
+    "gacha_btns_gold_3_2.png": [
+      "３连召唤",
+      "top",
+      "fe33c1951a26195a"
+    ],
+    "gacha_btns_gold_4_1.png": [
+      "４连召唤",
+      "top",
+      "9019a3c9d467bceb"
+    ],
+    "gacha_btns_gold_4_2.png": [
+      "４连召唤",
+      "top",
+      "d3bbb16d9481c105"
+    ],
+    "gacha_btns_gold_5_1.png": [
+      "５连召唤",
+      "top",
+      "19aef34731d6bf63"
+    ],
+    "gacha_btns_gold_5_2.png": [
+      "５连召唤",
+      "top",
+      "76ed8d2a94d24fe8"
+    ],
+    "gacha_btns_gold_6_1.png": [
+      "６连召唤",
+      "top",
+      "1327cebeb4296821"
+    ],
+    "gacha_btns_gold_6_2.png": [
+      "６连召唤",
+      "top",
+      "98b484877636775a"
+    ],
+    "gacha_btns_gold_7_1.png": [
+      "７连召唤",
+      "top",
+      "830a272a2e666a05"
+    ],
+    "gacha_btns_gold_7_2.png": [
+      "７连召唤",
+      "top",
+      "5f3fc4ab000ce8fc"
+    ],
+    "gacha_btns_gold_8_1.png": [
+      "８连召唤",
+      "top",
+      "0f390725b3ee1722"
+    ],
+    "gacha_btns_gold_8_2.png": [
+      "８连召唤",
+      "top",
+      "b29c26bfe7ab7e0e"
+    ],
+    "gacha_btns_gold_9_1.png": [
+      "９连召唤",
+      "top",
+      "049e22edfeb8ed21"
+    ],
+    "gacha_btns_gold_9_2.png": [
+      "９连召唤",
+      "top",
+      "3bd090f82298b388"
+    ],
+    "gacha_btns_gold_free_1_1.png": [
+      "召唤",
+      "free",
+      "db1ca83d7ab558a2"
+    ],
+    "gacha_btns_gold_free_1_2.png": [
+      "召唤",
+      "free",
+      "0fe5e69877923f16"
+    ],
+    "gacha_btns_red_1_1.png": [
+      "持有",
+      "held",
+      "f252117e9f012ffb"
+    ],
+    "gacha_btns_red_1_2.png": [
+      "持有",
+      "held",
+      "38b9bbf9d965289f"
+    ],
+    "gacha_button_multi_1.png": [
+      "连续召唤",
+      "top",
+      "be74f41068aefade"
+    ],
+    "gacha_button_multi_2.png": [
+      "连续召唤",
+      "top",
+      "1862ffa98e5fa6ab"
+    ],
+    "gacha_button_single_1.png": [
+      "召唤",
+      "top",
+      "104e8c60f75967a2"
+    ],
+    "gacha_button_single_2.png": [
+      "召唤",
+      "top",
+      "87621b2f08e16a59"
+    ]
+  },
+  "bundle": {
+    "banner_30days_login_bundle.png": [
+      "３０天登录礼包",
+      "bundle",
+      "a2479baeedcdfcba"
+    ],
+    "banner_rankup_bundle.png": [
+      "升级礼包",
+      "bundle",
+      "b0bde875f1d4ebed"
+    ],
+    "label_claimed.png": [
+      "已领取",
+      "claimed",
+      "4917131267517b88"
+    ]
+  },
+  "bundle_ext2": {
+    "EarlyBird_Title.png": [
+      "新手礼包",
+      "early",
+      "d20686273b9a9df6"
+    ],
+    "earlybird_Shop_btn_text.png": [
+      "前往商店查看更多礼包！",
+      "visit",
+      "33bb739132403a91"
+    ]
+  },
+  "common": {
+    "middleButton_label_delete.png": [
+      "删除",
+      "plain",
+      "50323512818b3745"
+    ],
+    "middleButton_label_rematch.png": [
+      "重试",
+      "plain",
+      "f3c3ea65f52a456a"
+    ]
+  },
+  "common2": {
+    "middlebutton_label_getpoint.png": [
+      "位置",
+      "plain",
+      "f6cdc1ba79539b90"
+    ],
+    "middlebutton_verylong_label_writelater.png": [
+      "稍后评价",
+      "plain",
+      "ab4cd72f4aefcd2a"
+    ],
+    "middlebutton_verylong_label_writereview.png": [
+      "撰写评价",
+      "plain",
+      "6746ce6b0ea39c61"
+    ]
+  },
+  "common3": {
+    "commonR_btnDiamondL_back-off.png": [
+      "返回",
+      "commonIcon",
+      "7a50a3051b2cc611"
+    ],
+    "commonR_btnDiamondM_favo-off.png": [
+      "收藏",
+      "commonIcon",
+      "efff2ffba30f9dd0"
+    ],
+    "commonR_btnDiamondM_favo-on.png": [
+      "收藏",
+      "commonIcon",
+      "318f7d75e295d91f"
+    ],
+    "commonR_btnDiamondM_home-off.png": [
+      "首页",
+      "commonIcon",
+      "6c4f8f517d0e8b00"
+    ],
+    "commonR_btnDiamondM_howtoplay-off.png": [
+      "游戏玩法",
+      "commonIcon",
+      "a50ee3b959bb38a6"
+    ],
+    "common_btn_skip.png": [
+      "跳过",
+      "skip",
+      "41bcf0dc4af7ec7f"
+    ],
+    "common_label_clear.png": [
+      "已通关",
+      "gold",
+      "2e3ad75a8487ba5d"
+    ],
+    "common_label_complete.png": [
+      "已完成",
+      "gold",
+      "6542aa9f73b587aa"
+    ],
+    "common_label_new.png": [
+      "新获得",
+      "cyan",
+      "5b73bf5bc5860f85"
+    ],
+    "common_label_shiftoff.png": [
+      "通常形态",
+      "cyan",
+      "feb6f2551964850a"
+    ],
+    "common_label_shifton.png": [
+      "勇气转换形态",
+      "cyan",
+      "18608ceda2e22e32"
+    ],
+    "minibutton_label_reload.png": [
+      "更新",
+      "plain",
+      "0c7df5a60012ad88"
+    ]
+  },
+  "common_ext2": {
+    "gacha_btnlabel_confirm.png": [
+      "确定",
+      "plain",
+      "0c3ec00b84371a2e"
+    ],
+    "gacha_btnlabel_reroll.png": [
+      "重新召唤",
+      "plain",
+      "fdc625df3a65d092"
+    ],
+    "middlebutton_label_go.png": [
+      "前往",
+      "plain",
+      "8fed8703a0edce54"
+    ],
+    "middlebutton_label_watchvideo.png": [
+      "观看视频",
+      "plain",
+      "7ac6e2af30174b20"
+    ],
+    "middlebutton_verylong_label_privacy.png": [
+      "隐私政策",
+      "plain",
+      "a28f7d60637cf8d8"
+    ],
+    "middlebutton_verylong_label_tos.png": [
+      "使用条款",
+      "plain",
+      "868b3a81a80acb15"
+    ],
+    "minibutton_label_disclaimer.png": [
+      "免责声明",
+      "plain",
+      "ca6feebffc7ce736"
+    ],
+    "minibutton_label_review.png": [
+      "撰写评价",
+      "plain",
+      "3248b5a40eb770bb"
+    ],
+    "minibutton_label_skip.png": [
+      "跳过",
+      "plain",
+      "798dff5928238af2"
+    ]
+  },
+  "gacha": {
+    "gacha_2ndannivticketinfo_1.png": [
+      "纪念召唤券",
+      "info",
+      "20a8163bb8e10fc8"
+    ],
+    "gacha_2ndannivticketinfo_2.png": [
+      "纪念召唤券",
+      "info",
+      "4ea7f92b219db419"
+    ],
+    "gacha_box_last.png": [
+      "剩余",
+      "plate",
+      "3eed66e9d5f472ff"
+    ],
+    "gacha_confirm_reward.png": [
+      "查看内容",
+      "red",
+      "8da046dff7d06922"
+    ],
+    "gacha_ex_ticketinfo_1.png": [
+      "持有召唤券",
+      "info",
+      "7aabf5871dbae30e"
+    ],
+    "gacha_ex_ticketinfo_2.png": [
+      "持有召唤券",
+      "info",
+      "6fec37fc2dfb64d2"
+    ],
+    "gacha_executed.png": [
+      "已召唤",
+      "red",
+      "dde9b0c8f76930db"
+    ],
+    "gacha_executed_exchange.png": [
+      "已兑换",
+      "red",
+      "f48b997f444f7cf3"
+    ],
+    "gacha_select_ticketbg.png": [
+      "所需召唤券",
+      "ticketbg",
+      "fd7698b957a538a1"
+    ],
+    "gacha_select_title.png": [
+      "５★自选兵员",
+      "choose",
+      "946c003259634c07"
+    ],
+    "gacha_selectticketinfo.png": [
+      "持有５★自选召唤券",
+      "info",
+      "e596404b02f2c82a"
+    ],
+    "gacha_stepup_plate.png": [
+      "次后免费",
+      "plate",
+      "61ef37b792789f66"
+    ],
+    "gacha_unitprism_title.png": [
+      "５★兵员辉源",
+      "choose",
+      "1315f6c33642b72a"
+    ],
+    "minibutton_label_gacha_info.png": [
+      "详情",
+      "plain",
+      "409281961047f285"
+    ],
+    "minibutton_label_gacha_reset.png": [
+      "下一阶段",
+      "plain",
+      "19e17593e73232ac"
+    ],
+    "unit_tab_UOC_unitprism_1.png": [
+      "兵员辉源",
+      "tab",
+      "f9b5ab313179948d"
+    ],
+    "unit_tab_UOC_unitprism_2.png": [
+      "兵员辉源",
+      "tab",
+      "1f60a6b0de1d7b55"
+    ],
+    "unit_tab_UOC_units_1.png": [
+      "兵员",
+      "tab",
+      "a3d7ee5503c85c9f"
+    ],
+    "unit_tab_UOC_units_2.png": [
+      "兵员",
+      "tab",
+      "9de199a2173b8946"
+    ]
+  },
+  "gacha2": {
+    "gacha_btn_howtouse_normal.png": [
+      "兵员资料",
+      "diamond",
+      "642a3115c90a1e92"
+    ],
+    "gacha_btn_howtouse_on.png": [
+      "兵员资料",
+      "diamond",
+      "0642b9de5cb8211b"
+    ],
+    "gacha_btn_lbmovie_normal.png": [
+      "动画",
+      "diamond",
+      "55b38b4ddbc53db4"
+    ],
+    "gacha_btn_lbmovie_on.png": [
+      "动画",
+      "diamond",
+      "363f2013e431a41f"
+    ],
+    "gacha_btn_notice_normal.png": [
+      "公告",
+      "diamond",
+      "b423a3d75ecac3d6"
+    ],
+    "gacha_btn_notice_on.png": [
+      "公告",
+      "diamond",
+      "1f41969121d1403b"
+    ],
+    "gacha_btn_ratio_normal.png": [
+      "掉落比率",
+      "diamond",
+      "d47be95b6fd80f39"
+    ],
+    "gacha_btn_ratio_on.png": [
+      "掉落比率",
+      "diamond",
+      "84cea222929b4cb8"
+    ],
+    "gacha_btn_sptrust_normal.png": [
+      "超信赖",
+      "diamond",
+      "0bc55cdfa363704e"
+    ],
+    "gacha_btn_sptrust_on.png": [
+      "超信赖",
+      "diamond",
+      "81a375ae763ffe62"
+    ],
+    "gacha_btn_trust_normal.png": [
+      "信赖",
+      "diamond",
+      "d7f8624fceb29167"
+    ],
+    "gacha_btn_trust_on.png": [
+      "信赖",
+      "diamond",
+      "c5dba846f8b4d945"
+    ],
+    "gacha_btn_visioncard_normal.png": [
+      "幻兵卡",
+      "tab",
+      "fb19e0d5d6286069"
+    ],
+    "gacha_btn_visioncard_on.png": [
+      "幻兵卡",
+      "tab",
+      "d3e14b5293e2d697"
+    ],
+    "gacha_detial_log_btn1.png": [
+      "查看全部奖池",
+      "tab",
+      "9317e67387bf9b6d"
+    ],
+    "gacha_detial_log_btn2.png": [
+      "查看全部奖池",
+      "tab",
+      "abf5783c7a0ee06a"
+    ],
+    "gacha_info_1.png": [
+      "详情",
+      "tab",
+      "ed1eca3edb89417b"
+    ],
+    "gacha_info_2.png": [
+      "详情",
+      "tab",
+      "a44238189bbf0532"
+    ],
+    "gacha_label_globalupgrade.png": [
+      "国际版强化",
+      "red",
+      "429034b835348e56"
+    ],
+    "gacha_label_lbcv.png": [
+      "配音：",
+      "gold",
+      "1d90255d1ada68b8"
+    ],
+    "gacha_label_newally.png": [
+      "新伙伴",
+      "red",
+      "49d7ecd445fed486"
+    ],
+    "gacha_reward_detial_btn1.png": [
+      "本期奖池内容",
+      "box",
+      "cd24d56178b94748"
+    ],
+    "gacha_reward_detial_btn2.png": [
+      "本期奖池内容",
+      "box",
+      "658f4df3302bb9de"
+    ]
+  },
+  "gacha3": {
+    "gacha_label_odcv.png": [
+      "配音：",
+      "gold",
+      "942c5d6c68d3fec6"
+    ],
+    "gacha_label_step.png": [
+      "阶段",
+      "gold",
+      "5fe87d0003adf975"
+    ],
+    "gacha_panel_stamp.png": [
+      "已获得",
+      "stamp",
+      "16e5447e538f6ac4"
+    ],
+    "middlebutton_label_gacha_panelreset.png": [
+      "下一阶段",
+      "plain",
+      "e7e97fb859f5ac4e"
+    ],
+    "minibutton_slim_long_label_paneldetail.png": [
+      "奖励盘详情",
+      "plain",
+      "66e056650ed3f6e6"
+    ]
+  },
+  "home": {
+    "homeBanner_01_blank.png": [
+      "竞技场",
+      "homeSmall",
+      "ccbc83ddb8381329"
+    ],
+    "homeBanner_03_blank.png": [
+      "夹缝",
+      "homeSmall",
+      "5d128e82cf650990"
+    ],
+    "homeBanner_04_blank.png": [
+      "武具强化",
+      "homeSmall",
+      "e6cedc146879e0c0"
+    ],
+    "home_VC_default.png": [
+      "点击",
+      "tap",
+      "c1070d0304692a14"
+    ],
+    "home_icon_darkvisions.png": [
+      "黑暗幻境",
+      "homeIcon",
+      "154b008ec7d5d003"
+    ],
+    "home_icon_darkvisions_2.png": [
+      "黑暗幻境",
+      "homeIcon",
+      "c6ba88ee0f63de6b"
+    ],
+    "home_icon_darkvisionsabyss.png": [
+      "深渊",
+      "homeIcon",
+      "bbac75fca6c34123"
+    ],
+    "home_icon_limitedshop.png": [
+      "限时商店",
+      "homeIcon",
+      "71bf14dceef8c837"
+    ],
+    "home_icon_news.png": [
+      "公告",
+      "homeIcon",
+      "4795e43afb3c9c8b"
+    ],
+    "home_submenu_mail_gold_1.png": [
+      "信箱",
+      "homeIcon",
+      "cf1011867749cb13"
+    ],
+    "home_submenu_mail_gold_2.png": [
+      "信箱",
+      "homeIcon",
+      "678c0cd8d6cf4e7f"
+    ],
+    "home_submenu_mail_off.png": [
+      "信箱",
+      "homeIcon",
+      "3e45ef9ffb37f4dc"
+    ],
+    "home_submenu_mission_off.png": [
+      "任务",
+      "homeIcon",
+      "f4aa1f2fde9e36e7"
+    ]
+  },
+  "mypage_ext3": {
+    "home_raid_full.png": [
+      "已满",
+      "plain",
+      "983b176868fc05f7"
+    ],
+    "home_raid_info.png": [
+      "恢复倒计时",
+      "plain",
+      "efb1d10dfd009539"
+    ],
+    "home_spdungeon3.png": [
+      "活动｜夹缝",
+      "homeLabel",
+      "764657068ab61454"
+    ],
+    "home_spdungeon4.png": [
+      "活动｜夹缝",
+      "homeLabel",
+      "89d5b50c4c3b3e2b"
+    ],
+    "home_spdungeon5.png": [
+      "活动｜夹缝",
+      "homeLabel",
+      "37054a5866a1c855"
+    ],
+    "middlebutton_label_gacha.png": [
+      "召唤",
+      "plain",
+      "8d7afbdda45a4f64"
+    ],
+    "middlebutton_verylong_label_digest.png": [
+      "前往剧情回顾",
+      "plain",
+      "6118d037df8f9e17"
+    ],
+    "middlebutton_verylong_label_watchbroadcast.png": [
+      "观看直播",
+      "plain",
+      "24cf8a89c9391b3b"
+    ],
+    "mypage_colosseum4.png": [
+      "对战｜斗技场",
+      "homeLabel",
+      "ae676c528005197d"
+    ],
+    "mypage_colosseum5.png": [
+      "对战｜斗技场",
+      "homeLabel",
+      "8df1ea6ff1d805e0"
+    ],
+    "mypage_colosseum6.png": [
+      "对战｜斗技场",
+      "homeLabel",
+      "4c2a21e1bc2adb71"
+    ],
+    "mypage_craft4.png": [
+      "制作",
+      "homeIcon",
+      "992afdab381296c9"
+    ],
+    "mypage_craft5.png": [
+      "制作",
+      "homeIcon",
+      "521f7e692574ab69"
+    ],
+    "mypage_darkvisions1.png": [
+      "排名战｜黑暗幻境",
+      "homeLabel",
+      "9d5e365b8f1014a2"
+    ],
+    "mypage_darkvisions2.png": [
+      "排名战｜黑暗幻境",
+      "homeLabel",
+      "7eb4ec968cf63b3b"
+    ],
+    "mypage_darkvisions3.png": [
+      "排名战｜黑暗幻境",
+      "homeLabel",
+      "0d6d5b85fff41d79"
+    ],
+    "mypage_icon_eg3.png": [
+      "武器｜武具强化",
+      "homeLabel",
+      "22a8b584451a25d7"
+    ],
+    "mypage_icon_eg4.png": [
+      "武器｜武具强化",
+      "homeLabel",
+      "a5dead436893ae4f"
+    ],
+    "mypage_icon_eg5.png": [
+      "武器｜武具强化",
+      "homeLabel",
+      "e324073e3dafbe73"
+    ],
+    "mypage_icon_emblempass1.png": [
+      "冒险奖励",
+      "homeIcon",
+      "72b5e7e2481e286b"
+    ],
+    "mypage_icon_emblempass2.png": [
+      "冒险奖励",
+      "homeIcon",
+      "7d75add78b4589a0"
+    ],
+    "mypage_icon_expedition1.png": [
+      "远征",
+      "homeIcon",
+      "532e5f5ae5aba558"
+    ],
+    "mypage_icon_expedition2.png": [
+      "远征",
+      "homeIcon",
+      "9397cbecda95b50e"
+    ],
+    "mypage_icon_explore1.png": [
+      "陆行鸟探索",
+      "homeIcon",
+      "2e242c434da26bed"
+    ],
+    "mypage_icon_explore2.png": [
+      "陆行鸟探索",
+      "homeIcon",
+      "89de99c18222f80a"
+    ],
+    "mypage_icon_limitedshop1.png": [
+      "限时商店",
+      "homeIcon",
+      "f86520cd3afaf08f"
+    ],
+    "mypage_icon_limitedshop2.png": [
+      "限时商店",
+      "homeIcon",
+      "46dad2c5136bf35a"
+    ],
+    "mypage_icon_limitedshop5.png": [
+      "限时商店",
+      "homeIcon",
+      "83f88f14bcc00419"
+    ],
+    "mypage_icon_limitedshop6.png": [
+      "限时商店",
+      "homeIcon",
+      "05ee59fa89c5d7ad"
+    ],
+    "mypage_icon_menu1.png": [
+      "菜单",
+      "homeIcon",
+      "04bf654ce0837a6e"
+    ],
+    "mypage_icon_menu2.png": [
+      "菜单",
+      "homeIcon",
+      "5dd435aa3ed7d6d9"
+    ],
+    "mypage_icon_mission1.png": [
+      "任务",
+      "homeIcon",
+      "ba649f3a25762d2c"
+    ],
+    "mypage_icon_mission2.png": [
+      "任务",
+      "homeIcon",
+      "1dd21f17da9b5203"
+    ],
+    "mypage_icon_mission3.png": [
+      "任务",
+      "homeIcon",
+      "888f16e79542d470"
+    ],
+    "mypage_icon_mission4.png": [
+      "任务",
+      "homeIcon",
+      "58387c1f27a779c7"
+    ],
+    "mypage_icon_news3.png": [
+      "公告",
+      "homeIcon",
+      "7ca3d20370bfccbe"
+    ],
+    "mypage_icon_news4.png": [
+      "公告",
+      "homeIcon",
+      "214a8287d72f55c3"
+    ],
+    "mypage_icon_pq1.png": [
+      "九宫格任务",
+      "homeIcon",
+      "593cf021d1c7ee8b"
+    ],
+    "mypage_icon_pq2.png": [
+      "九宫格任务",
+      "homeIcon",
+      "8b17e45adc9f4588"
+    ],
+    "mypage_icon_raidorb1.png": [
+      "共斗活动",
+      "homeIcon",
+      "2a51f4fee5ab87a6"
+    ],
+    "mypage_icon_raidorb2.png": [
+      "共斗活动",
+      "homeIcon",
+      "8f8fe617335fed5c"
+    ],
+    "mypage_icon_sino_eg1.png": [
+      "武具强化",
+      "homeIcon",
+      "088fafbe71aead47"
+    ],
+    "mypage_icon_sino_eg2.png": [
+      "武具强化",
+      "homeIcon",
+      "38fddb99a7df89f7"
+    ],
+    "mypage_icon_tfa1.png": [
+      "斗志之战",
+      "homeIcon",
+      "d6f4e104f9e8e49e"
+    ],
+    "mypage_icon_tfa2.png": [
+      "斗志之战",
+      "homeIcon",
+      "b965f0b87f01694b"
+    ],
+    "mypage_world1.png": [
+      "世界",
+      "world",
+      "28dd7f75ac38ce4f"
+    ],
+    "mypage_world2.png": [
+      "世界",
+      "world",
+      "d04c6d6894301c43"
+    ],
+    "mypage_world3.png": [
+      "主线剧情｜世界",
+      "homeLabel",
+      "14cc3daf58b4c427"
+    ],
+    "mypage_world4.png": [
+      "主线剧情｜世界",
+      "homeLabel",
+      "8dd1a76cbb2a078d"
+    ]
+  },
+  "shop": {
+    "expt_accumulated.png": [
+      "可用点数",
+      "cyan",
+      "92e0ded9325046fc"
+    ],
+    "expt_achieved.png": [
+      "已获得",
+      "red",
+      "16dffc2ac6feeebc"
+    ],
+    "expt_bg2_top.png": [
+      "ＥＸ点数",
+      "exheading",
+      "d13e0e14c31329ba"
+    ],
+    "expt_earn.png": [
+      "已获点数",
+      "cyan",
+      "3403e0af7d74e5df"
+    ],
+    "gacha_scinfo.png": [
+      "所需数量",
+      "info",
+      "8d1492f72bd18388"
+    ],
+    "largebutton_label_bundle.png": [
+      "礼包",
+      "wide",
+      "83e3ddc956bcb9e1"
+    ],
+    "largebutton_label_buy_key.png": [
+      "魔法钥匙",
+      "wide",
+      "48aa717db8de91b9"
+    ],
+    "largebutton_label_buy_lapis.png": [
+      "宝石",
+      "wide",
+      "47aff5d5fd25e983"
+    ],
+    "largebutton_label_inc_top.png": [
+      "扩充栏位",
+      "wide",
+      "3b44942a866985ec"
+    ],
+    "largebutton_label_inc_warehouse.png": [
+      "预备队",
+      "wide",
+      "503c3ba59733b930"
+    ],
+    "largebutton_label_item_exchange.png": [
+      "道具兑换",
+      "wide",
+      "4499fb4209cd75fe"
+    ],
+    "largebutton_label_item_summoncoin.png": [
+      "兑换商店",
+      "wide",
+      "521a4d18f40a9759"
+    ],
+    "largebutton_label_nvshop.png": [
+      "特别商店",
+      "wide",
+      "6c953b7cecb0c9d5"
+    ],
+    "largebutton_label_possession_lapis.png": [
+      "持有宝石",
+      "wide",
+      "ee49fc836bc9ce6d"
+    ],
+    "largebutton_label_recov_stamina.png": [
+      "恢复体力",
+      "wide",
+      "14ab0cbdf1159748"
+    ],
+    "largebutton_label_unit_conversion.png": [
+      "兵员兑换",
+      "wide",
+      "a8866d5a69893ab3"
+    ],
+    "largebutton_round_label_buy_key.png": [
+      "魔法钥匙",
+      "round",
+      "6cd290d1fd20aab4"
+    ],
+    "largebutton_round_label_dailyshop.png": [
+      "每日商店",
+      "round",
+      "997e6213d0783c44"
+    ],
+    "largebutton_round_label_fragmentshop.png": [
+      "碎片商店",
+      "round",
+      "6b8dab926d263b37"
+    ],
+    "largebutton_round_label_gilshop.png": [
+      "金币商店",
+      "round",
+      "f1366d313a2c3252"
+    ],
+    "largebutton_round_label_item_exchange.png": [
+      "道具兑换",
+      "round",
+      "bcf876f7a58a8e5b"
+    ],
+    "largebutton_round_label_recov_stamina.png": [
+      "恢复体力",
+      "round",
+      "093b2182e84342fc"
+    ],
+    "largebutton_round_label_unit_conversion.png": [
+      "兵员兑换",
+      "round",
+      "000c0cbeb837f02f"
+    ],
+    "middlebutton_label_inc_yes.png": [
+      "增加",
+      "plain",
+      "2c2fe2275d648237"
+    ],
+    "middlebutton_label_not.png": [
+      "取消",
+      "plain",
+      "88434a4a9dd0e512"
+    ],
+    "minibutton_label_buy_sqmkpt.png": [
+      "购买ＳＱＭＫ点数",
+      "plain",
+      "6fa1a0f649cd53ca"
+    ],
+    "minibutton_label_possession.png": [
+      "持有宝石",
+      "plain",
+      "176a8d63f3f2d051"
+    ],
+    "minibutton_label_possession_lapis.png": [
+      "宝石明细",
+      "plain",
+      "d7689eab4ac6d779"
+    ],
+    "minibutton_label_terms.png": [
+      "使用条款",
+      "plain",
+      "73e8273b1f77c163"
+    ],
+    "shop_bonus_soldout.png": [
+      "已售罄",
+      "sold",
+      "bfa36255d2e048b8"
+    ],
+    "shop_campaign_bonusup.png": [
+      "额外赠送宝石！",
+      "gold",
+      "08e879023b741e21"
+    ],
+    "shop_campaign_expt.png": [
+      "额外ＥＸ点数！",
+      "gold",
+      "42c5035f3d384509"
+    ],
+    "shop_exptinfo_1.png": [
+      "ＥＸ点数",
+      "info",
+      "69f3292277f8cca9"
+    ],
+    "shop_exptinfo_2.png": [
+      "ＥＸ点数",
+      "info",
+      "bb80a2bde909cc54"
+    ],
+    "shop_tab_buylapis_off.png": [
+      "购买宝石",
+      "tab",
+      "12aaaeb2cc551e07"
+    ],
+    "shop_tab_buylapis_on.png": [
+      "购买宝石",
+      "tab",
+      "3e8d77890841e995"
+    ],
+    "shop_tab_specialshop_off.png": [
+      "特别商店",
+      "tab",
+      "05295ab1f8bdc06a"
+    ],
+    "shop_tab_specialshop_on.png": [
+      "特别商店",
+      "tab",
+      "ebcab3858fbda3da"
+    ]
+  },
+  "standalone": {
+    "arena-base.png": [
+      "斗技场",
+      "classic",
+      "e992e7180246dc00"
+    ],
+    "craft-forge.png": [
+      "制作",
+      "classic",
+      "5fb56bd91d9f369d"
+    ],
+    "december-arena.png": [
+      "斗技场",
+      "winter",
+      "bf5cb832ae3f0bf9"
+    ],
+    "december-craft.png": [
+      "制作",
+      "winter",
+      "6d0ec26f0ef83780"
+    ],
+    "december-equipment.png": [
+      "装备强化",
+      "winter",
+      "cd4d50d1a6f3b806"
+    ],
+    "december-espers.png": [
+      "幻兽",
+      "winter",
+      "2aca276da6778b2d"
+    ],
+    "december-expedition.png": [
+      "远征",
+      "winter",
+      "1a9732e8812e569b"
+    ],
+    "december-vortex.png": [
+      "次元夹缝",
+      "winter",
+      "3dc165a8219f73e8"
+    ],
+    "december-world.png": [
+      "世界",
+      "winter",
+      "748876dae2f3ef15"
+    ],
+    "details_banner_earlybird.png": [
+      "新手礼包",
+      "earlybanner",
+      "21a04eb68d2b342d"
+    ],
+    "espers-base.png": [
+      "幻兽",
+      "classic",
+      "0c110dc24023a01b"
+    ],
+    "excoinexchange.png": [
+      "ＥＸ硬币兑换所",
+      "coinshop",
+      "f2efaa6ab9bf476a"
+    ],
+    "expedition-base.png": [
+      "远征",
+      "classic",
+      "6aaf79c6cb8117e9"
+    ],
+    "gil_shop.png": [
+      "金币商店",
+      "materials",
+      "6e2716ee20b1679d"
+    ],
+    "material_shop_boosts.png": [
+      "强化素材",
+      "materials",
+      "2aa57af34cc5c34d"
+    ],
+    "material_shop_fragments.png": [
+      "兵员碎片",
+      "materials",
+      "5b146b2dc27522c7"
+    ],
+    "material_shop_nv.png": [
+      "ＮＶ素材",
+      "materials",
+      "e14d959751820ba3"
+    ],
+    "material_shop_tickets.png": [
+      "召唤券",
+      "materials",
+      "bd7b0fb0fa879dd3"
+    ],
+    "summoncoin_top_DailyCoinShop.png": [
+      "每日硬币商店｜点击此处使用每日硬币兑换奖励！",
+      "coinshop",
+      "27dacfcb48291afa"
+    ],
+    "summoncoin_top_ffbeVCexchange.png": [
+      "幻兵卡兑换｜使用幻兵卡兑换币，兑换精选池中的幻兵卡！",
+      "cardcoin",
+      "4ab1116d805616be"
+    ],
+    "ticketexchange_top_ffbeNVselect.png": [
+      "ＮＶ自选兑换｜使用ＮＶ自选券，兑换精选池中的满级ＮＶ兵员！",
+      "selectnv",
+      "347b53b7a370477e"
+    ],
+    "ticketexchange_top_ffbeVCSelect.png": [
+      "幻兵卡自选兑换｜使用幻兵卡自选券，兑换精选池中的满级幻兵卡！",
+      "selectnv",
+      "8bdb02835c926852"
+    ],
+    "ticketexchange_top_ffbeVCselect07.png": [
+      "幻兵卡自选兑换｜使用２０２１年７月幻兵卡自选券，兑换精选幻兵卡！",
+      "cardpick",
+      "c3ab2b0048df1b11"
+    ],
+    "ticketexchange_top_ffbeVCselect2.png": [
+      "幻兵卡自选兑换｜使用２０２１年３月幻兵卡自选券，兑换精选幻兵卡！",
+      "cardpick",
+      "b096890798aca27d"
+    ],
+    "tixexchange_top_ffbeNVfragselectrookiepanel.png": [
+      "新手九宫格·ＮＶ碎片自选｜使用新手九宫格任务ＮＶ碎片自选券兑换奖励！",
+      "rookie",
+      "090f9ea97f481eb4"
+    ],
+    "tixexchange_top_ffbeNVunitelectrookiepanel.png": [
+      "新手九宫格·ＮＶ兵员自选｜使用新手九宫格任务ＮＶ兵员自选券兑换奖励！",
+      "rookie",
+      "f31072079ae07bf0"
+    ],
+    "tixexchange_top_silver.png": [
+      "白银兑换商店｜使用白银兑换券兑换各种奖励！",
+      "silver",
+      "8a75d5e0bc883056"
+    ],
+    "vip_top.png": [
+      "ＶＩＰ商店｜收集ＶＩＰ硬币，兑换丰厚奖励！",
+      "coinshop",
+      "c62040b84235f6bb"
+    ],
+    "world-base.png": [
+      "世界",
+      "classic",
+      "4f16b9e40c04b204"
+    ]
+  }
+}

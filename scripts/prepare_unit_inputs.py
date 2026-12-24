@@ -85,9 +85,9 @@ def read_bundle(bundle, output):
                         raise ValueError(f"Unexpected r54 contents in {name}: {member}")
 
 
-def reference_members(lines, manifest):
+def reference_members(lines, manifest, scope=REFERENCE_SCOPE):
     wanted = {token for token, entry in manifest.items()
-              if entry["table"] == UI_TABLE or REFERENCE_SCOPE.fullmatch(entry["table"])}
+              if entry["table"] == UI_TABLE or scope.fullmatch(entry["table"])}
     if not wanted or not any(entry["table"] == UI_TABLE for entry in manifest.values()):
         raise ValueError("Missing UI table in reference manifest")
     files = {}
@@ -107,9 +107,9 @@ def reference_members(lines, manifest):
     return [files[k][1] for k in sorted(files)]
 
 
-def read_reference(archive, manifest, unrar, output):
+def read_reference(archive, manifest, unrar, output, scope=REFERENCE_SCOPE):
     raw = subprocess.check_output([unrar, "lb", "-p-", "-c-", archive.resolve(), "*.dat"])
-    members = reference_members(raw.decode("ascii", errors="replace").splitlines(), manifest)
+    members = reference_members(raw.decode("ascii", errors="replace").splitlines(), manifest, scope)
     output.mkdir()
     subprocess.run([unrar, "e", "-o-", "-idq", "-p-", archive.resolve(), *members], cwd=output, check=True)
     expected = {path.replace("\\", "/").split("/")[-1] for path in members}

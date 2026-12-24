@@ -1,0 +1,370 @@
+{
+  "BUY_COIN_START_MSG": [
+    "6db9e0ba4cc18c4e",
+    "<center>正在处理购买请求。<br>请稍候。</center>"
+  ],
+  "COMMON_BUTTON_LABEL_OK": [
+    "565339bc4d33d728",
+    "确定"
+  ],
+  "ERROR_SHORTAGE_EQUIP_GROW_ORB_MESSAGE": [
+    "fe9f6609443c29f9",
+    "<center>将<color=255:0:0>武具强化宝珠</color>完全恢复需消耗<param=num>个宝石。<br>确定恢复吗？</center>"
+  ],
+  "ERROR_SHORTAGE_EVENT_ORB_MESSAGE": [
+    "e6d8819eb0607215",
+    "<center>将<color=255:0:0>共斗宝珠</color>完全恢复需消耗<param=num>个宝石。<br>确定恢复吗？</center>"
+  ],
+  "ERROR_SHORTAGE_TFA_ORB_MESSAGE": [
+    "4cff76587dd88836",
+    "将<color=255:0:0>斗志之战宝珠</color>完全恢复需消耗<param=num>个宝石。<br>确定恢复吗？"
+  ],
+  "EXVIUS_POINT": [
+    "9f7616b53f1a7a47",
+    "ＥＸ点数"
+  ],
+  "GACHA_BOX_INT": [
+    "a616a2a7b50ff3c9",
+    "第<param=tier>阶段：<param=content>"
+  ],
+  "GACHA_CONF_LIMIT": [
+    "d91a876636a7a161",
+    "剩余<param=num>／<param=max>次"
+  ],
+  "GACHA_CONF_PRICE": [
+    "6b18cb9fa0cc0984",
+    "召唤<param=count>次：<param=price><case=lower><param=unit></case>"
+  ],
+  "GACHA_DETAIL_FRIEND_POINT": [
+    "088f557cd34c7331",
+    "持有羁绊点数：<param=num>点"
+  ],
+  "GACHA_DETAIL_LIMIT_SPAN": [
+    "47205b1bf3c0af15",
+    "<param=startday>至<param=endday>"
+  ],
+  "GACHA_DETAIL_NUMBER": [
+    "5bf60774d919ddc0",
+    "<param=count>连召唤：<param=price>"
+  ],
+  "GACHA_DISCOUNT_HALF_PRICE_ONECE_A_DAY": [
+    "22acfac7e6365682",
+    "每日首次半价！"
+  ],
+  "GACHA_LIMIT_OVER_BANNER_TEXT": [
+    "9a66c3cc48ce53a8",
+    "已达召唤上限"
+  ],
+  "GACHA_MULTI": [
+    "b0e39b910f572026",
+    "<color=255:255:0><param=num></color>连召唤"
+  ],
+  "GACHA_PANEL_CONFIRM_OBTAIN_ALL_PANEL": [
+    "19ba2bd7b594dd94",
+    "本盘奖励已全部领取。继续召唤吗？"
+  ],
+  "GACHA_PANEL_DETAIL_CONFIRM_RESET": [
+    "329c0104b52c12bf",
+    "确定重置奖励盘吗？"
+  ],
+  "GACHA_PANEL_DETAIL_SHEET": [
+    "4e3adfecb9e04551",
+    "奖励盘："
+  ],
+  "GACHA_PANEL_LOTTERY_CURRENT_SHEET": [
+    "37d17deb22a4339b",
+    "当前奖励盘："
+  ],
+  "GACHA_PANEL_LOTTERY_TITLE": [
+    "dde203457008ed40",
+    "奖励盘抽奖"
+  ],
+  "GACHA_PAY_DISCOOUNT_TEXT": [
+    "5ec5cd8786643629",
+    "<color=255:255:0>免费召唤</color>还需召唤<color=255:255:0><param=num></color>次"
+  ],
+  "GACHA_PAY_LB_CV": [
+    "b0b835a87373aa11",
+    "配音："
+  ],
+  "GACHA_PAY_UNIT_NOTICE": [
+    "76be73115e1df82b",
+    "※兵员以可觉醒的最高稀有度展示"
+  ],
+  "GACHA_SCREEN_TIME_COMING_SOON": [
+    "d72bbe61f5d636df",
+    "即将开放！"
+  ],
+  "GACHA_SCREEN_TIME_LIMITED": [
+    "c12ca9d5aca1717f",
+    "限时"
+  ],
+  "GACHA_SELECT_EXCHANGE_NO_REMAINING_NUM": [
+    "b344d66220e119c5",
+    "已达兑换上限，无法继续兑换。"
+  ],
+  "GACHA_SELECT_EXCHANGE_REMAINING_NUM": [
+    "ee046447eb8d1639",
+    "剩余<param=num><color=2555:255:0>／</color><param=max><color=255:165:0>次</color><color=2555:255:0>兑换</color>"
+  ],
+  "GACHA_SELECT_EXCHANGE_REMAINING_NUM_TOP": [
+    "7511a5f55c914f0c",
+    "剩余<param=num>／<param=max>次"
+  ],
+  "GACHA_SELECT_UNIT_CONFIRM": [
+    "150fe558ceb12b64",
+    "消耗<param=cost>张<param=ticket_name>兑换<br><color=255:255:0><param=unit_name></color>吗？"
+  ],
+  "GACHA_SELECT_UNIT_CONFIRM_FINAL": [
+    "06899ded01a98327",
+    "将消耗<param=cost>张<param=ticket_name>兑换<br><color=255:255:0><param=unit_name></color>。<br>确定兑换吗？<br>（最终确认）"
+  ],
+  "GACHA_SELECT_UNIT_NOTICE": [
+    "559a0254d56c15e5",
+    "需用<param=cost>张５★自选召唤券兑换<color=255:255:0><param=unit_name></color>。"
+  ],
+  "GACHA_STEP_COUNT": [
+    "8e6a6cca7aae1d1e",
+    "阶段"
+  ],
+  "GACHA_STEP_UP_LIMIT_OVER": [
+    "c5a1df37ec84f4ab",
+    "已达阶梯召唤次数上限。"
+  ],
+  "GACHA_TICKET_NV_ANNOTATION": [
+    "88b664428215ca4c",
+    "※不包含ＮＶ兵员的召唤池不会出现ＮＶ兵员。详情请查看掉落比率。"
+  ],
+  "GACHA_TITLE_MULTI": [
+    "4915adb9cb84d901",
+    "连续召唤"
+  ],
+  "GACHA_TITLE_TICKET": [
+    "e1820f2c1baa093f",
+    "召唤券召唤"
+  ],
+  "GACHA_UNIT_TRANS_MSG": [
+    "5dfd69431158bd7a",
+    "强化和出售用兵员已自动转换。"
+  ],
+  "MSG_BUNDLE_PENDING_PURCHASE": [
+    "692423dca692df0a",
+    "正在处理本次购买。"
+  ],
+  "MSG_BUNDLE_PURCHASE_CONFIRM": [
+    "9892591412a79808",
+    "确定购买这个礼包吗？"
+  ],
+  "PURCHASE_ERROR_FIRST_TITLE": [
+    "4f1336cc22e854ca",
+    "无法加载本次购买信息。"
+  ],
+  "SG_BUNDLE_DATE": [
+    "f7e3d10619d0bcfd",
+    "%d天"
+  ],
+  "SG_BUNDLE_END": [
+    "2fcb982a8ba6a3ce",
+    "剩余时间："
+  ],
+  "SG_BUNDLE_LIMIT": [
+    "674b0ed54bf76673",
+    "限购"
+  ],
+  "SG_BUNDLE_NEXTRANKREWARD": [
+    "246e18399e4232ca",
+    "下次奖励："
+  ],
+  "SG_BUNDLE_OBTAINED": [
+    "9ef1a08bbfc937b2",
+    "已获得%s"
+  ],
+  "SG_BUNDLE_SPECIALPROMO_HEADER": [
+    "fdf9ed9c6c380db2",
+    "特惠活动"
+  ],
+  "SG_BUNDLE_SUBSCRIPTION": [
+    "ea320b358837afdf",
+    "订阅："
+  ],
+  "SG_BUNDLE_TAP_DETAILS": [
+    "357d6ab8c47ca77e",
+    "※长按道具可查看详情。"
+  ],
+  "SG_BUNDLE_TIME": [
+    "94c53082a74e2b5b",
+    "%.2d：%.2d 小时"
+  ],
+  "SG_BUNDLE_VISIT_SHOP": [
+    "892ebdb19d92e7d4",
+    "前往商店查看更多礼包！"
+  ],
+  "SG_BUNDLE_WELCOME_TEXT": [
+    "f4799a639c6c8863",
+    "连续登录%s天即可领取下一阶段奖励！"
+  ],
+  "SG_EARLYBIRD_CHECKBOX_TEXT": [
+    "46f21ebf6037d70b",
+    "今天不再显示"
+  ],
+  "SG_ENDSIN": [
+    "87d0485a90e5ebb0",
+    "剩余时间"
+  ],
+  "SG_EXP": [
+    "06a1ad637e7f4fba",
+    "经验"
+  ],
+  "SG_GENERIC_BACK_BTN": [
+    "76900f1bfd16c8d4",
+    "返回"
+  ],
+  "SG_GENERIC_BUY_BTN": [
+    "64e3cb0e4960ba69",
+    "购买"
+  ],
+  "SG_GENERIC_CLOSE_BTN": [
+    "7d9eb7acb13e2462",
+    "关闭"
+  ],
+  "SG_GENERIC_INBOX_BTN": [
+    "1edd7ef2d67f7bc4",
+    "前往收信箱"
+  ],
+  "SG_GENERIC_OK_BTN": [
+    "565339bc4d33d728",
+    "确定"
+  ],
+  "SG_LIMIT": [
+    "674b0ed54bf76673",
+    "上限"
+  ],
+  "SHOP_AGE_AMOUNT_LIMIT2": [
+    "a951b354a022029c",
+    "超过<param=age>岁的玩家，每月购买上限为<param=amount2><param=currency_code>。"
+  ],
+  "SHOP_AGE_CONFIRM": [
+    "96f3e2160ae830f4",
+    "确定输入的出生月／年为<param=month>／<param=year>吗？"
+  ],
+  "SHOP_AMOUNT_LIMIT": [
+    "674b0ed54bf76673",
+    "限额"
+  ],
+  "SHOP_BUY_GIL": [
+    "fb7ba43cdb2604b1",
+    "可购买<param=add><param=gil>。"
+  ],
+  "SHOP_BUY_MAGIC_KEY": [
+    "c1b02f964d487c8c",
+    "可购买<param=add>把<case=lower><param=magickey></case>。"
+  ],
+  "SHOP_CONFIRM1-1": [
+    "879e4e0555956094",
+    "消耗<param=num>个<case=lower><param=lapis></case>，可将<color=255:0:0><case=lower><param=target></case>栏位</color>增加<param=add>格。"
+  ],
+  "SHOP_CONFIRM2": [
+    "5f88e7fb10de2586",
+    "<color=0:255:0><param=nowmax></color>是当前<case=lower><param=target></case>栏位上限。"
+  ],
+  "SHOP_EXCHANGE_CONFIRM": [
+    "4827b2ded7675e45",
+    "<center>消耗<param=num>个<case=lower><param=lapis></case>可兑换<br><case=lower><param=target></case>。确定兑换吗？</center>"
+  ],
+  "SHOP_EXCHANGE_CONFIRM_TITLE": [
+    "d60a318dd8a0cdc8",
+    "兑换"
+  ],
+  "SHOP_EXTENSION_CONFIRM": [
+    "042b2c13d0ab9f65",
+    "<center>将<color=255:0:0><case=lower><param=unit></case>栏位上限</color>增加<br><color=255:255:0><param=add>格</color>，需消耗<color=255:0:0><param=num></color>个宝石。确定吗？</center>"
+  ],
+  "SHOP_EXTENSION_CONFIRM_FRAME": [
+    "884d7f8fcccb767d",
+    "<param=now>格 → <color=255:255:0><param=next>格</color>"
+  ],
+  "SHOP_EXTENSION_SELECT": [
+    "f3e7dcf79f01d03e",
+    "可用宝石或扩充券将<br><color=255:0:0><case=lower><param=target></case>上限</color>增加<color=255:255:0><param=unit>格</color>。"
+  ],
+  "SHOP_EXTENSION_SELECT_NOW_VALUE": [
+    "3b8c00472d829d1b",
+    "当前<case=lower><param=target></case>栏位上限"
+  ],
+  "SHOP_EX_POINT_DETAIL": [
+    "c915d701f370d6ec",
+    "点数详情"
+  ],
+  "SHOP_EX_POINT_NEXT_PRIZE": [
+    "9327a91e40f369bc",
+    "再获得<param=point>点即可领取下一个奖励"
+  ],
+  "SHOP_EX_POINT_SEND_MAIL": [
+    "a17b96f16734e76f",
+    "达成奖励将发至收信箱"
+  ],
+  "SHOP_SPECIAL_POINT_LABEL": [
+    "7f200a827ae475ef",
+    "获得点数：<color=255:255:0>＋<param=point>"
+  ],
+  "SHOP_STAMINA_RECOVERY_ITEM": [
+    "eda5d6b1984de1d3",
+    "恢复<color=255:255:0><param=recover>点体力需要使用<color=255:255:0><param=num>个体力恢复道具。确定恢复吗？"
+  ],
+  "Summon_Coin_Available": [
+    "2b668d6d11833d40",
+    "持有召唤币"
+  ],
+  "Summon_Coin_Exchange_Text": [
+    "9e631b8d7e839259",
+    "使用召唤币兑换道具！"
+  ],
+  "Summon_Coin_Exchanges_Available": [
+    "5349d3ccc9e45f16",
+    "可兑换"
+  ],
+  "Summon_Coin_Exchanges_Not_Available": [
+    "e69e1a418391f6f5",
+    "暂无可用的召唤币。<br><br>请等待下次召唤币兑换活动！"
+  ],
+  "Summon_Coin_Moogle_Text": [
+    "0261e2cb3e33c1c5",
+    "可通过活动奖励和指定召唤等方式获取兑换用的代币，库啵！"
+  ],
+  "TOWN_EVENT_STORE_WARN_POSSESSION_LIMIT": [
+    "10cd236badaaf1ca",
+    "兑换后<case=lower><color=255:255:0><param=item_name></color></case>将超出持有上限，无法兑换。"
+  ],
+  "TOWN_EVENT_STORE_WARN_TRADE_LIMIT": [
+    "59fc9a881d266dd2",
+    "已达<case=lower><color=255:255:0><param=item_name></color></case>的兑换上限。"
+  ],
+  "TOWN_STORE_BOUGHT_CONFIRM": [
+    "f959f51a46d0e1ac",
+    "购买<color=255:255:0><param=item_name></color>需要<color=255:255:0><param=count>金币</color>。<br>确定购买吗？"
+  ],
+  "TOWN_STRONGBOX_CLOSE": [
+    "dd638dc572b15d55",
+    "可用<case=lower><param=item_name></case>打开宝箱"
+  ],
+  "TOWN_STRONGBOX_CONFIRM_OPEN": [
+    "7d5e35a2cfc2edff",
+    "确定使用<case=lower><param=item_name></case>打开宝箱吗？"
+  ],
+  "TOWN_STRONGBOX_OPENED": [
+    "962a9a7c8f8982cc",
+    "已用<case=lower><param=item_name></case>打开宝箱"
+  ],
+  "UNTIL": [
+    "2f3085fcf5503fda",
+    "截止时间：<param=month>／<param=day>／<param=year> <param=hour>：<param=minute>"
+  ],
+  "sgSHOP_ORB_RECOVERY_ITEM_PROMPT": [
+    "fe65d5ab60c9cdfc",
+    "将<color=255:255:0><param=shopItem>完全恢复需使用１个<param=shopCurrency>。<br>确定恢复吗？"
+  ],
+  "sgSHOP_ORB_RECOVERY_LAPIS_EXPLAIN": [
+    "824ed5025042c5be",
+    "完全恢复%s。"
+  ]
+}

@@ -143,6 +143,8 @@ python -m unittest discover -s "$locale/scripts" -p 'test_*unit*.py'
 
 将生成的 `unit-ui.json`、`mst-text.json`、`unit-captions.zip` 分别传给离线版构建器的 `--unit-ui`、`--mst-text`、`--ui-sprites`。继续沿用同一套设置、导航、剧情、说话人、战斗和任务资料。正式发布仍需按离线仓库的签名与版本规则处理。
 
+构建 9149 时，在此基础上继续执行[商店与召唤简中增量步骤](zh-cn-shop.md)，使用合并后的词库和图集。
+
 #### 增量翻译与校验
 
 - 核对 r54 资源压缩包内所选文件的 SHA-256。国际服中文参考表优先匹配相同文本键和相同英文内容。对照上一轮英文短说明，先剔除已经改变的旧技能译文。无法确定对应关系时保留原文。

@@ -127,7 +127,7 @@ CRAFT_ALIASES = {
 }
 
 
-def english_index(data: bytes) -> dict[str, str]:
+def english_index(data: bytes, *, include=None) -> dict[str, str]:
     """Read EXVTXT01 rather than stale text_decoded exports from earlier packs."""
     if len(data) < HEADER.size:
         raise ValueError("Truncated master text header")
@@ -151,7 +151,10 @@ def english_index(data: bytes) -> dict[str, str]:
         name = string_at(key, n)
         if table >= files or name in result:
             raise ValueError(f"Invalid source table or duplicate key: {name}")
-        if MASTER_SCOPE.fullmatch(name) or TEMPLATE.fullmatch(name) or FIELD.fullmatch(name):
+        if include is not None:
+            if include(name):
+                result[name] = string_at(value, m)
+        elif MASTER_SCOPE.fullmatch(name) or TEMPLATE.fullmatch(name) or FIELD.fullmatch(name):
             result[name] = string_at(value, m)
     return result
 
