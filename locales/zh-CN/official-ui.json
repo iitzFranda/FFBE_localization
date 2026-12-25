@@ -1,0 +1,466 @@
+{
+  "Account_login_None": [
+    "dc937b59892604f5",
+    "未绑定"
+  ],
+  "BATTLE_BUFF_LIST_STATE_NONE": [
+    "dc937b59892604f5",
+    "无"
+  ],
+  "BATTLE_REPEAT_INFO_ACTION_NONE": [
+    "dc937b59892604f5",
+    "无"
+  ],
+  "BKGD_DL_NOTICE_BODY": [
+    "b0304f091503eacc",
+    "正在读取保存在本机的游戏数据。"
+  ],
+  "BKGD_DL_NOTICE_HEADER": [
+    "a7182b8831cf1e4a",
+    "加载本机数据"
+  ],
+  "CONNECT": [
+    "47d2a515ef2f05b8",
+    "正在加载……"
+  ],
+  "CONNECTING": [
+    "dc380888c4e2c776",
+    "正在加载"
+  ],
+  "CONNECT_ERROR": [
+    "51640c396e7f3db5",
+    "无法读取本机游戏数据。<br><br>请重试。"
+  ],
+  "CONNECT_ERROR2": [
+    "51640c396e7f3db5",
+    "无法读取本机游戏数据。<br><br>请重试。"
+  ],
+  "DATA_REDOWNLOAD_COMPLETE": [
+    "da3761538f1d62c9",
+    "开始游戏时将加载本机游戏数据。"
+  ],
+  "DF_EVO_COST": [
+    "761cc50a42ebe16a",
+    "<color=255:153:0>召唤槽消耗</color>：%d"
+  ],
+  "DF_LB_COST": [
+    "747da0d85b81206e",
+    "<color=255:153:0>极限技槽消耗</color>：%d"
+  ],
+  "DLC_BACKGROUND_DOWNLOAD_CONTENT": [
+    "7b8e4f5b041b2365",
+    "正在准备本机游戏数据。"
+  ],
+  "DLC_BACKGROUND_DOWNLOAD_TITLE": [
+    "a7182b8831cf1e4a",
+    "加载本机数据"
+  ],
+  "DLC_SCREENSIZE_WIFI": [
+    "7b3dfc0534850503",
+    "正在准备本机游戏数据：<param=size>。"
+  ],
+  "DOWNLOAD": [
+    "47d2a515ef2f05b8",
+    "正在加载……"
+  ],
+  "DOWNLOAD_CONFIRM_MESSAGE_EXPLAIN": [
+    "4a92aefeae13dd5d",
+    "所需数据将从本机加载。"
+  ],
+  "DOWNLOAD_CONFIRM_MESSAGE_EXPLAIN_WIFI": [
+    "0974f75d2b6ed2d6",
+    "正在从本机加载。"
+  ],
+  "DOWNLOAD_NOTICE": [
+    "2a4ee85be3971ecd",
+    "正在加载本机游戏数据。<br>请稍候。"
+  ],
+  "EMBLEM_MILESTONE_EP": [
+    "b2b5554961b05da4",
+    "获得<param=num>点积分（<param=eventname>）"
+  ],
+  "EMBLEM_MILESTONE_LEVEL_ABOVE": [
+    "f2686ac8be27dcc3",
+    "通关等级<param=num>以上的关卡（<param=eventname>）"
+  ],
+  "EMBLEM_MILESTONE_MISSION": [
+    "08ed687256e67458",
+    "完成<param=num>项任务（<param=dungeonname>）"
+  ],
+  "EMBLEM_MILESTONE_MISSION_1": [
+    "f7b070783c4cee6d",
+    "完成<param=num>项任务（<param=areaname> ＞ <param=dungeonname> ＞ <param=missionname>）！"
+  ],
+  "EMBLEM_MILESTONE_MISSION_2": [
+    "76b6f5c2426a01dc",
+    "完成<param=num>项任务（<param=areaname> ＞ <param=missionname>）！"
+  ],
+  "EMBLEM_MILESTONE_SPCHALLENGE": [
+    "c5913a3b779ede6f",
+    "完成<param=num>项任务（<param=schedulename>）"
+  ],
+  "ERROR_MAP_BIN_NOT_FOUND": [
+    "60052aae78138459",
+    "无法读取本机地图数据。正在返回标题画面。"
+  ],
+  "ERROR_NORMAL_UNIT_OVER_MSG": [
+    "99d264d9d548d613",
+    "<color=255:255:0>兵员栏</color>已满。<br>请扩充兵员栏，或合成、出售不需要的兵员。"
+  ],
+  "EXPD_NEW_QUEST_NO_REQUIREMENT": [
+    "dc937b59892604f5",
+    "无"
+  ],
+  "EXPD_NO_REWARDS": [
+    "dc937b59892604f5",
+    "无"
+  ],
+  "EXPD_QUEST_PANEL_MAGIC_TYPE_LEVEL": [
+    "7bfebd7c26697131",
+    "等级 %d"
+  ],
+  "EXPD_QUEST_PANEL_NO_REQUIREMENT": [
+    "dc937b59892604f5",
+    "无"
+  ],
+  "EXPD_TAB_NEW": [
+    "18fdd549b2ed367a",
+    "新远征"
+  ],
+  "FRAGMENT_CONVERSION_EX_UNIT_CONFIRM_TEXT": [
+    "37b94d7dc2fc990e",
+    "<size=20>已选中<color=255:255:0>突破等级上限的兵员</color>。转换后，<color=255:255:0>该兵员将会消失</color>。※与合适的兵员合成，可回收突破等级上限所用的素材。</size>"
+  ],
+  "FRAGMENT_CONVERSION_MASTERCARD_CONFIRM_TEXT": [
+    "c246a3049678a08b",
+    "选中的兵员装备了<color=255:255:0>大师卡</color>。转换后<color=255:255:0>大师卡</color>将会丢失。※可在装备界面的幻兵卡页签中卸下大师卡。"
+  ],
+  "FRAGMENT_CONVERSION_SHINY_CONFIRM_TXT": [
+    "0798546a38254077",
+    "<size=20>兵员将被转换为素材。<br><color=255:255:0>此操作无法撤销。</color></size><br><size=14>（如果尚未获得该兵员的信赖度奖励，可获得包含其信赖度的<color=255:255:0>辉源莫古利</color>。）"
+  ],
+  "FRAGMENT_CONVERSION_TRUST_CONFIRM_TXT": [
+    "54af5c33dac5c366",
+    "<size=20>兵员将被转换为素材。<br><color=255:255:0>此操作无法撤销。</color></size><br><size=14>（转换后不会保留信赖度和超级信赖度。）</size>"
+  ],
+  "GATE_NOT_HAVE_KEY": [
+    "0456f343110ee7bc",
+    "没有继续前进所需的<case=lower><param=name></case>。"
+  ],
+  "GATE_USE_KEY": [
+    "ce660592aa3a6f8f",
+    "使用<param=name>解锁此迷宫吗？当前持有<color=255:165:0><param=num></color>。"
+  ],
+  "GIFT_CONFIRM_OVER_LIMIT": [
+    "97c6942ba2182fb1",
+    "领取后，<case=lower><color=255:255:0><param=gift></color></case>的持有数量将达到上限。超出的部分将会<color=255: 0: 0>丢失</color>。仍要领取吗？"
+  ],
+  "GIFT_CONFIRM_OVER_LIMIT_ALL": [
+    "2f480bf54959d2a5",
+    "现在领取将使下列道具达到持有上限。超出的部分将会<color=255: 0: 0>丢失</color>。仍要领取吗？"
+  ],
+  "HIGH": [
+    "c4ebc6d4a5832cd9",
+    "高"
+  ],
+  "INITIAL_DOWNLOAD_NOTICE1": [
+    "b0304f091503eacc",
+    "正在读取保存在本机的游戏数据。"
+  ],
+  "INITIAL_DOWNLOAD_NOTICE2": [
+    "af663dae019a7784",
+    "正在加载本机文件，请稍候。"
+  ],
+  "INSTALL_ERROR_TITLE_BACK": [
+    "9e1907fb4bf835d6",
+    "无法读取本机游戏文件。正在返回标题画面。"
+  ],
+  "LIBRARY_UNIT_ANIME_LB": [
+    "cc0d5c1ee98375f2",
+    "极限技"
+  ],
+  "LIBRARY_UNIT_ANIME_OVER_DRIVE": [
+    "d7fcf32ee8e1cd3e",
+    "超限驱动"
+  ],
+  "LIMITED_MISSION_ACCESS_WARNING": [
+    "5ed70fd811a5362f",
+    "※每日协调世界时８点重置挑战次数，最多恢复至<param=max_challenge>次。<br>若次数显示异常，请返回标题画面或重新启动游戏。"
+  ],
+  "LOGIN_BONUS_TOTAL_NEXT_GET_DAYS": [
+    "e4b209e30c562636",
+    "第<number>天可领取"
+  ],
+  "LOGIN_BONUS_TOTAL_NEXT_LABEL": [
+    "c891cc816efe3ee4",
+    "距下一次奖励还有"
+  ],
+  "LOW": [
+    "f793de205ead5ac3",
+    "低"
+  ],
+  "MAPMENU_CONFIRM_SUSPEND_OK": [
+    "565339bc4d33d728",
+    "确定"
+  ],
+  "MAP_TEXT_120064": [
+    "071d51235c142f8a",
+    "米特拉镇"
+  ],
+  "MASTER_CARD_REMOVE_RESULT": [
+    "831a1be3d5234bcd",
+    "已卸下<param=item_name>，将通过邮件返还至礼物箱。"
+  ],
+  "MENU": [
+    "11364a4c8f174651",
+    "菜单"
+  ],
+  "MISSION_EQUIP_GROW_GIVEUP_CONFIRM": [
+    "0b4383cfbf17e9ae",
+    "所选装备将恢复到强化前的状态。放弃后，本次强化获得的<br><color=255:0:0>全部能力</color>都会丢失。仍要放弃吗？"
+  ],
+  "MISSION_REPEAT_SETTING_BTN_LABEL_OFF": [
+    "38cca6bea010af8a",
+    "关闭"
+  ],
+  "MISSION_REPEAT_SETTING_BTN_LABEL_ON": [
+    "e8a01133b1351e5f",
+    "开启"
+  ],
+  "MISSION_RESULT_FRIEND_UP": [
+    "9921786ab4c8e997",
+    "好友上限＋<color=53:217:102><case=lower><param=friend></case></color>"
+  ],
+  "MORALE_PASSIVE_EFFECT_MONSTER": [
+    "43c6684a19993a99",
+    "敌方：<blank>"
+  ],
+  "MORALE_PASSIVE_EFFECT_PLAYER": [
+    "73afc88c0c264fe9",
+    "我方：<blank>"
+  ],
+  "MST_LOAD_ERROR": [
+    "55a1e3e4ee59a6e7",
+    "数据加载失败。<br>正在返回标题画面。"
+  ],
+  "MST_LOAD_FAILED": [
+    "dc070380d2904749",
+    "无法读取本机游戏数据。正在返回标题画面。"
+  ],
+  "NETWORK_FAIL": [
+    "41bab0d4e6b68445",
+    "无法读取本机游戏数据。"
+  ],
+  "OD_EXPLAIN_LONG_COND": [
+    "d701df2f9a116b92",
+    "发动后仍可行动。<br> <br>［发动条件］<br>完成<color=255:255:0><param=od_count></color>次行动，<br>须使用［<param=od_cetegory>］类别兵员<br>每项任务可使用<color=255:255:0><param=od_limit></color>次"
+  ],
+  "OD_EXPLAIN_SHORT_SUFFIX": [
+    "ce60081ea5a499b6",
+    "［超限驱动］"
+  ],
+  "PARADE_RADAR_CHART_ATK": [
+    "5d6b5c297a9d9a08",
+    "伤害"
+  ],
+  "PARADE_RADAR_CHART_CH": [
+    "bbfd32d8e72a9062",
+    "连锁"
+  ],
+  "PARADE_RADAR_CHART_DMG": [
+    "d14bd4e8c1459239",
+    "承伤"
+  ],
+  "PARADE_RADAR_CHART_DWN": [
+    "849af174c5b12dfa",
+    "倒下"
+  ],
+  "PARADE_RADAR_CHART_ELM_DEF": [
+    "967c5a5b7e2fbbe3",
+    "防御"
+  ],
+  "PARADE_RADAR_CHART_TRN": [
+    "a701426b3b2841ae",
+    "回合"
+  ],
+  "PARADE_RADAR_CHART_WAC": [
+    "98ee7950a60bc5d8",
+    "效果"
+  ],
+  "PARADE_REWARD_POINT_COMPLETE": [
+    "88caa98809349a5b",
+    "达成！"
+  ],
+  "PARADE_WINNING_SCORE": [
+    "a60ffbb10dc4cf25",
+    "得分"
+  ],
+  "PARTY_REGISTER_SLOT_CONFIRM_UNIT_ARENA_BAN_INCLUDED": [
+    "8ffe456de9b520c7",
+    "本次斗技场限制部分兵员出战。<br>所选栏位中含有禁用兵员，无法载入队伍。<br>正在返回队伍载入画面。"
+  ],
+  "PARTY_REGISTER_SLOT_NUMBER_BASE": [
+    "b08b5f1d6a16bf68",
+    "栏位＃"
+  ],
+  "POINT_UNIT": [
+    "bcd552e0f2055d4c",
+    "积分"
+  ],
+  "Pop_Up_General_Button_Back": [
+    "76900f1bfd16c8d4",
+    "返回"
+  ],
+  "Pop_Up_General_Button_Off": [
+    "38cca6bea010af8a",
+    "关闭"
+  ],
+  "Pop_Up_General_Button_Ok": [
+    "565339bc4d33d728",
+    "确定"
+  ],
+  "Pop_Up_General_Button_On": [
+    "e8a01133b1351e5f",
+    "开启"
+  ],
+  "RAID_LOG": [
+    "9bf5b4338e340f9d",
+    "<param=ruser_name>造成了<color=255:0:0><param=rdamage></color>点伤害，目标为<param=rmonster_name>！"
+  ],
+  "RAID_LOG_ORIGINAL": [
+    "9bf5b4338e340f9d",
+    "<param=ruser_name>造成了<color=255:0:0><param=rdamage></color>点伤害，目标为<param=rmonster_name>！"
+  ],
+  "RAID_POINT_VALUE": [
+    "bcd552e0f2055d4c",
+    "积分"
+  ],
+  "RAID_RANKING_TITLE": [
+    "2ef9d509bd5a5dff",
+    "排名"
+  ],
+  "RB_POINT_EXCHANGE": [
+    "eb22c50e72458ea0",
+    "消耗<param=ap>枚斗技场奖牌<br>兑换<case=lower><param=reward></case>吗？<br>※奖励将发至收件箱。"
+  ],
+  "RB_SELECTRIVAL_BAN_UNIT_INCLUDED": [
+    "8c831e3fd615076e",
+    "队伍中有<color=255:0:0>无法编入队伍的兵员</color>。<br>请重新编组。"
+  ],
+  "RESULT_GUEST": [
+    "5ed8944a85a9763f",
+    "访客"
+  ],
+  "SERVER_MSG_164": [
+    "41bab0d4e6b68445",
+    "无法读取本机游戏数据。"
+  ],
+  "SERVER_MSG_166": [
+    "c6d4b8bce917fce0",
+    "此次购买将超出每月宝石购买限额，无法购买。本月上限为<color=255: 247: 153>%s</color>。"
+  ],
+  "SERVER_MSG_22": [
+    "41bab0d4e6b68445",
+    "无法读取本机游戏数据。"
+  ],
+  "SERVER_MSG_227": [
+    "1861d4163cf0c90b",
+    "你获得了以下奖励，好友等级达到%2\\$s，日期为%1\\$s。"
+  ],
+  "SERVER_MSG_273": [
+    "994cd5446d3a74c8",
+    "已持有所选兵员的辉源，<color=255:247:153>无法进行变换。</color><br> <br>请先<color=255:247:153>使用已有的辉源</color>，再试一次。<br> <br>※将兵员觉醒至<color=255:247:153>７★需要一个辉源。</color><br> <br>※※<color=255:247:153>如需获得超级信赖度奖励，</color>请使用一名同名７★兵员或两名同名５★至６★兵员作为素材，强化７★兵员。<color=255:247:153>无需变换兵员。</color>"
+  ],
+  "SERVER_MSG_34": [
+    "41bab0d4e6b68445",
+    "无法读取本机游戏数据。"
+  ],
+  "SERVER_MSG_35": [
+    "41bab0d4e6b68445",
+    "无法读取本机游戏数据。"
+  ],
+  "SERVER_MSG_922": [
+    "41bab0d4e6b68445",
+    "无法读取本机游戏数据。"
+  ],
+  "SG_INCREASE_ESPER_DMG": [
+    "fbd02eaa09f2776a",
+    "提高%s的伤害"
+  ],
+  "SG_MAGIC_MULTI_CAST": [
+    "79aef6ad94bbc26e",
+    "每回合可施放%s"
+  ],
+  "SG_MAGIC_TYPE_ALL": [
+    "ef78be166f5c0912",
+    "全部魔法"
+  ],
+  "SG_MAGIC_TYPE_BLACK": [
+    "7809ede8ad953deb",
+    "黑魔法"
+  ],
+  "SG_MAGIC_TYPE_GREEN": [
+    "d71d18368fdf40d0",
+    "绿魔法"
+  ],
+  "SG_MAGIC_TYPE_WHITE": [
+    "aef5a0c9a8395480",
+    "白魔法"
+  ],
+  "SG_NEWPLAYERLOGIN_DETAILS": [
+    "237dd55cdc6d25de",
+    "连续登录<color=252:179:22>７</color>天，即可获得一张能召唤<color=3:175:255>４★</color>以上兵员的召唤券。"
+  ],
+  "SG_SOCIALSHAREPAGE_BTN5": [
+    "b583907ae9880000",
+    "微信"
+  ],
+  "SP_CHALLENGE_REWARD_GET_TEXT": [
+    "c7d920ba55053ede",
+    "获得了<color=255:0:0><param=num>个<param=itemname></color>。<br>※奖励将直接放入物品栏。"
+  ],
+  "SP_CHALLENGE_REWARD_WINDOW_BODY": [
+    "53532f781f5c7e82",
+    "完成<param=schedule_name>任务「<param=challenge_name>」可获得下列奖励！<br>※奖励将<color=255:255:0>直接放入物品栏</color>。"
+  ],
+  "SP_CLASSUP_TRANS_RESULT_MOGU_LIST": [
+    "668d1767ddf7d5ab",
+    "获得了<param=mogu_list>，其中包含<color=255:255:0><param=unit></color>的信赖度。"
+  ],
+  "STEAL_SUCCESS_MULTI": [
+    "6d1854491fdda2da",
+    "成功偷取：<br><param=steal_item_name> ×<param=steal_item_num>"
+  ],
+  "SUMMON_BEAST_EXP": [
+    "06a1ad637e7f4fba",
+    "经验"
+  ],
+  "SUMMON_BEAST_LV": [
+    "64ea4d848cad7deb",
+    "等级"
+  ],
+  "SUMMON_BEAST_SP": [
+    "f5aeb0b6798a7470",
+    "技能点"
+  ],
+  "TFA_MAX_LEVEL": [
+    "438f2d4ef4d8d687",
+    "最高等级：<param=num>"
+  ],
+  "TITLE_DELETE_DATA": [
+    "1534ecdfa219849b",
+    "重新加载本机游戏数据吗？<br>将保留存档和已安装的游戏文件。"
+  ],
+  "TITLE_REDOWNLOAD": [
+    "52aa88faff21f5dc",
+    "重新加载本机数据"
+  ],
+  "TRUST_WILDCARD_ITEM_NAME": [
+    "b5c7aed7cd2a3085",
+    "通用"
+  ],
+  "TUTORIAL_DOWNLOAD_SIZE": [
+    "78ddfb9cef66a8a8",
+    "本机数据大小：<param=size>"
+  ]
+}

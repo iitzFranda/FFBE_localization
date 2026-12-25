@@ -1,0 +1,2284 @@
+{
+  "SLB_bg_off.png": [
+    "battle",
+    "b2ce55fb8f34c47e",
+    "1ba5ab28281ce0f4",
+    "slb",
+    "超级极限技"
+  ],
+  "SLB_bg_on.png": [
+    "battle",
+    "3ef61058221c78b2",
+    "f576f230797bca67",
+    "slb",
+    "超级极限技"
+  ],
+  "ability_bonus.png": [
+    "friendlv",
+    "ca289d6b524ff812",
+    "ae14766110e6114b",
+    "yellow",
+    "能力加成"
+  ],
+  "attackonly.png": [
+    "battle_ext2",
+    "3cb236fd007bb996",
+    "3b9b691156faf572",
+    "warn",
+    "以队友为目标时｜只能普通攻击"
+  ],
+  "batchselection_party_icon1.png": [
+    "unit_ext3",
+    "2d13024f74b9187d",
+    "5b11604cb43cbec7",
+    "icon",
+    "批量选择"
+  ],
+  "batchselection_party_icon2.png": [
+    "unit_ext3",
+    "a7eafb70e12d6f5b",
+    "ab6b796d23680e2a",
+    "icon",
+    "批量选择"
+  ],
+  "battle_areaeffect_list_headline_0.png": [
+    "battle_buff",
+    "267e85f64119c367",
+    "a7f8ab9a81887330",
+    "area",
+    "我方领域效果"
+  ],
+  "battle_areaeffect_list_headline_1.png": [
+    "battle_buff",
+    "d21e820cc560e0bf",
+    "54159c1ab388b276",
+    "area",
+    "敌方领域效果"
+  ],
+  "battle_areaeffect_list_headline_2.png": [
+    "battle_buff",
+    "d77354ecd6db3baa",
+    "04260bfa699bff9c",
+    "area",
+    "任务领域效果"
+  ],
+  "battle_baloon_count.png": [
+    "battle_ext2",
+    "03b276619cf86bbc",
+    "a44bb56a8b44db4a",
+    "charge",
+    "蓄力中"
+  ],
+  "battle_buff_list_headline_9.png": [
+    "battle_buff",
+    "12b0e5eeb37c03f5",
+    "47db01a0cd14e0ad",
+    "area",
+    "破防效果"
+  ],
+  "battle_chain_damage_mag_bg.png": [
+    "battle",
+    "6ebd043ac41eadac",
+    "67817dcac496ce70",
+    "chain",
+    "连锁伤害＋"
+  ],
+  "battle_com_card_btn1.png": [
+    "battle_ext2",
+    "52de301f9c4704d8",
+    "fdf736b521d97ff4",
+    "keep",
+    ""
+  ],
+  "battle_com_card_btn2.png": [
+    "battle_ext2",
+    "04442230e03ebf06",
+    "0eefff6f67f78717",
+    "keep",
+    ""
+  ],
+  "battle_icon_buff_attack.png": [
+    "battle",
+    "e7ebc2537851a853",
+    "9bcd3619807e0975",
+    "keep",
+    ""
+  ],
+  "battle_icon_buff_defense.png": [
+    "battle",
+    "0e728bc6ad996084",
+    "2af66a44820963de",
+    "keep",
+    ""
+  ],
+  "battle_icon_buff_magic.png": [
+    "battle",
+    "6794c812ef61c799",
+    "62d3816ad3b271c5",
+    "keep",
+    ""
+  ],
+  "battle_icon_buff_mind.png": [
+    "battle",
+    "e84451ef5085f5c8",
+    "b9f42164bf4bf03f",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_attack_1.png": [
+    "battle",
+    "b3ceafef3d307145",
+    "dbbd770b83534dec",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_attack_2.png": [
+    "battle",
+    "fb129c1d7d0d25d6",
+    "a0b7750cf564b96d",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_attack_3.png": [
+    "battle",
+    "67c77513f3858291",
+    "8526928e7a4be08a",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_attack_4.png": [
+    "battle",
+    "648e1b6080c50ed4",
+    "e0d5f2c2ec0b92e0",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_defense_1.png": [
+    "battle",
+    "1d154b219c3e8062",
+    "84ed7b1bb864dcc5",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_defense_2.png": [
+    "battle",
+    "ff5b7ebc6d05bdd3",
+    "a30eab9c00ff9fc1",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_defense_3.png": [
+    "battle",
+    "c68e8845d78d3d59",
+    "88c9300c927e5eae",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_defense_4.png": [
+    "battle",
+    "3c3c6356b282c7ba",
+    "60823da577c96efa",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_magic_1.png": [
+    "battle",
+    "3e1e94e4db6918bd",
+    "3308d62857c253af",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_magic_2.png": [
+    "battle",
+    "3ac098145545160d",
+    "c416088217bc87ab",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_magic_3.png": [
+    "battle",
+    "f8f120e0ed38e775",
+    "8a52aaf790e62b7a",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_magic_4.png": [
+    "battle",
+    "b242defee585bba3",
+    "08da11359a42d693",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_mind_1.png": [
+    "battle",
+    "3f7be69ecf016eeb",
+    "91e8a80ac7484d0d",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_mind_2.png": [
+    "battle",
+    "d1bfe99173416575",
+    "6dc6f90fb7025997",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_mind_3.png": [
+    "battle",
+    "e1270b279db79282",
+    "0cee6edb4ed6a139",
+    "keep",
+    ""
+  ],
+  "battle_icon_debuff_mind_4.png": [
+    "battle",
+    "66e8f504cc9d518d",
+    "f1e51eb56268d343",
+    "keep",
+    ""
+  ],
+  "battle_icon_invincible.png": [
+    "battle",
+    "70e0b541a1774702",
+    "b5b9060836ae74ea",
+    "inv",
+    "无敌"
+  ],
+  "battle_icon_magicdamage_disable.png": [
+    "battle",
+    "5147bea53a8f746f",
+    "765dc270b1f6bbfc",
+    "keep",
+    ""
+  ],
+  "battle_icon_physicaldamage_disable.png": [
+    "battle",
+    "543d305932f1c486",
+    "5fe9594e469b0250",
+    "keep",
+    ""
+  ],
+  "battle_result_all.png": [
+    "battle",
+    "073275a823262ffa",
+    "a4a08c9a0b5a4bd8",
+    "white",
+    "总伤害"
+  ],
+  "battle_result_complex.png": [
+    "battle",
+    "264ccf2ca6a30b02",
+    "0327fae6731ac31e",
+    "lilac",
+    "混合伤害"
+  ],
+  "battle_result_etc.png": [
+    "battle",
+    "145ba04033c8495d",
+    "d8d58d2f454f0229",
+    "white",
+    "其他伤害"
+  ],
+  "battle_result_magic.png": [
+    "battle",
+    "5b41a4c8900065da",
+    "8884dda58edf7f86",
+    "red",
+    "魔法伤害"
+  ],
+  "battle_result_physics.png": [
+    "battle",
+    "bfe8524ea333e0ba",
+    "1635928907efb62f",
+    "cyan",
+    "物理伤害"
+  ],
+  "battle_txt_damageup.png": [
+    "quest_ext3",
+    "2031f9915c7a8e4d",
+    "db0010556c99f8b5",
+    "light",
+    "伤害提升"
+  ],
+  "battle_txt_lbc.png": [
+    "quest2",
+    "cf6bfba0aee51b58",
+    "0266d476e1e2578c",
+    "light",
+    "极限技使用次数"
+  ],
+  "battle_txt_wac.png": [
+    "quest2",
+    "d6aaaa513deec36d",
+    "f7362348b733cbef",
+    "light",
+    "弱点属性攻击次数"
+  ],
+  "campaignAnnounce_1-off.png": [
+    "home",
+    "eb6360a1207f08a2",
+    "f8111c47253c4378",
+    "cyan",
+    "体力减半"
+  ],
+  "campaignAnnounce_1-on.png": [
+    "home",
+    "b328640f973729ba",
+    "2ead8417f66c666d",
+    "yellow",
+    "体力减半"
+  ],
+  "conditions_small_icon1.png": [
+    "quest2",
+    "0ef1a4624dd2f9c3",
+    "9b41b8dec83e5c9c",
+    "withicon",
+    "出发条件"
+  ],
+  "conditions_small_icon2.png": [
+    "quest2",
+    "f444291c868ed4ff",
+    "27e4937c4dc672b0",
+    "withicon",
+    "出发条件"
+  ],
+  "copy_party_icon1.png": [
+    "unit_ext3",
+    "a7e47d8518378c7b",
+    "f096d4a1edc85dab",
+    "icon",
+    "复制队伍"
+  ],
+  "copy_party_icon2.png": [
+    "unit_ext3",
+    "027d0c33dfe50f32",
+    "a3043af76178e2d7",
+    "icon",
+    "复制队伍"
+  ],
+  "eg_base_number_of_materials.png": [
+    "equipgrow",
+    "3925adc0a311ebb8",
+    "8046707c1d4b6e92",
+    "keep",
+    ""
+  ],
+  "eg_getcoin.png": [
+    "equipgrow",
+    "ae4a9adb45e25c61",
+    "ba7479fe7764e98d",
+    "coin",
+    "获得硬币"
+  ],
+  "eg_iconlabel_event.png": [
+    "equipgrow",
+    "fc287e07614a8f55",
+    "723ac64975c0e138",
+    "red",
+    "活动"
+  ],
+  "eg_search_long_g_bg3.png": [
+    "equipgrow",
+    "36280e4563b7ec08",
+    "a99460aaddbbb457",
+    "band",
+    "可选素材"
+  ],
+  "eg_uniqueability_line.png": [
+    "equipgrow",
+    "4a604768fe40be08",
+    "4a3d1e4c16da7ed0",
+    "focus",
+    "特殊能力"
+  ],
+  "emblem_progress_gauge_top.png": [
+    "mission",
+    "14bd3a94146a845c",
+    "7e4a6c61b59c1e4e",
+    "tier",
+    "阶级"
+  ],
+  "emblemr_tab_mth_1.png": [
+    "mission",
+    "b43bef44d533aed5",
+    "c69ee03782217663",
+    "green",
+    "冒险家等级"
+  ],
+  "emblemr_tab_mth_2.png": [
+    "mission",
+    "1950a8affa76c116",
+    "9c350b13f7427d84",
+    "green",
+    "冒险家等级"
+  ],
+  "emblemr_tab_wk_1.png": [
+    "mission",
+    "5b4bc8be55235b4f",
+    "e7412c7c7ed3c7ed",
+    "green",
+    "冒险家纹章"
+  ],
+  "emblemr_tab_wk_2.png": [
+    "mission",
+    "7da76564630a74ca",
+    "6fe986c342a5a329",
+    "green",
+    "冒险家纹章"
+  ],
+  "explore_bn_lock_openlabel.png": [
+    "explore",
+    "39235361b9bbd31b",
+    "095e16c00af70f3d",
+    "unlock",
+    "解锁需３００"
+  ],
+  "footer_btn_ranking1.png": [
+    "footer",
+    "95b6c2bfa143a04f",
+    "8092da56498ce3fb",
+    "keep",
+    ""
+  ],
+  "footer_btn_ranking2.png": [
+    "footer",
+    "0c49defa0a9a33a5",
+    "3f8dcd88a0776999",
+    "keep",
+    ""
+  ],
+  "footer_btn_shop_off.png": [
+    "footer",
+    "5191e792466b58f5",
+    "70784bd2c75f2322",
+    "keep",
+    ""
+  ],
+  "footer_btn_shop_on.png": [
+    "footer",
+    "8386ebe1a7462459",
+    "d062c6f737fbf327",
+    "keep",
+    ""
+  ],
+  "footer_btn_trade1.png": [
+    "footer",
+    "432104a900dc205a",
+    "5ee5b01c876dd568",
+    "icon",
+    "兑换"
+  ],
+  "footer_btn_trade2.png": [
+    "footer",
+    "acad9bd59f1cb542",
+    "9b40cf131e7d924c",
+    "icon",
+    "兑换"
+  ],
+  "friendlv_exevo_bonus.png": [
+    "friendlv",
+    "4294d25c4a087303",
+    "6474044aa2ebfcd2",
+    "yellow",
+    "ＥＸ觉醒加成"
+  ],
+  "home_icon_voting.png": [
+    "mypage_ext3",
+    "c494265d790b8ed7",
+    "6430b6ad7c19a170",
+    "icon",
+    "兵员投票"
+  ],
+  "home_label_cp.png": [
+    "home",
+    "9c23091c51b8d11e",
+    "30e9fceef4923ba5",
+    "cyan",
+    "活动中！"
+  ],
+  "inform_category1.png": [
+    "information",
+    "39b223a09a8a7eab",
+    "b8971126e038e602",
+    "keep",
+    ""
+  ],
+  "inform_category2.png": [
+    "information",
+    "a97a1bc68d0b9eca",
+    "61c8de3326725383",
+    "tab",
+    "游戏活动"
+  ],
+  "inform_category3.png": [
+    "information",
+    "9aa7b71f658dabd7",
+    "aff6d3aa2cf38c9e",
+    "tab",
+    "召唤"
+  ],
+  "inform_category4.png": [
+    "information",
+    "b1524dfb2a97b8dc",
+    "6b0cbb0aff381afb",
+    "tab",
+    "庆典"
+  ],
+  "inform_category5.png": [
+    "information",
+    "f9c5be5d31f931ee",
+    "200fe66485768a63",
+    "tab",
+    "已知问题"
+  ],
+  "inform_category6.png": [
+    "information",
+    "127234da2e177690",
+    "94e04235b1fd3957",
+    "keep",
+    ""
+  ],
+  "inform_tab_campaign1.png": [
+    "information",
+    "444ceed83dbb4372",
+    "a859a6cce86cd706",
+    "small",
+    "庆典"
+  ],
+  "inform_tab_campaign2.png": [
+    "information",
+    "a63c5dab0ab6ebc1",
+    "ceddbeee6980fc44",
+    "small",
+    "庆典"
+  ],
+  "inform_tab_event1.png": [
+    "information",
+    "45ef72c596406e48",
+    "8f703feb63ded84a",
+    "small",
+    "游戏活动"
+  ],
+  "inform_tab_event2.png": [
+    "information",
+    "4aaa489a10e672ec",
+    "5ec876b4a4874719",
+    "small",
+    "游戏活动"
+  ],
+  "inform_tab_gacha1.png": [
+    "information",
+    "82459bdd9305184b",
+    "72f0068b394f21dc",
+    "small",
+    "召唤"
+  ],
+  "inform_tab_gacha2.png": [
+    "information",
+    "0ca07b31f8183dba",
+    "82fe83c5c7dfc5e2",
+    "small",
+    "召唤"
+  ],
+  "inform_tab_important1.png": [
+    "information",
+    "bbb390445e95e873",
+    "90c885b042b96ac1",
+    "small",
+    "重要事项"
+  ],
+  "inform_tab_important2.png": [
+    "information",
+    "9311e1f7561ffdfd",
+    "5acfadae277116dd",
+    "small",
+    "重要事项"
+  ],
+  "inform_tab_new1.png": [
+    "information",
+    "bb8a0c69b8078d91",
+    "2f09999c1e728267",
+    "small",
+    "最新资讯"
+  ],
+  "inform_tab_new2.png": [
+    "information",
+    "67ca39970bdb6877",
+    "13f01c1cf0db4292",
+    "small",
+    "最新资讯"
+  ],
+  "item_category_deck.png": [
+    "item",
+    "6c8755d51ef83149",
+    "aca60c21a71df79f",
+    "deck",
+    "背包"
+  ],
+  "lackofmaterial.png": [
+    "common2",
+    "d4c25169128720b4",
+    "10773b8debc0dbee",
+    "keep",
+    ""
+  ],
+  "largebutton_label_ability_evo.png": [
+    "unit_ext3",
+    "57dc4474e2ef5ee8",
+    "185a90722cb450cf",
+    "wide",
+    "觉醒／潜在能力"
+  ],
+  "largebutton_label_ability_powerup.png": [
+    "unit_ext3",
+    "fa34dda1fb7a5a64",
+    "0bb13f4fd1303d2e",
+    "wide",
+    "强化能力"
+  ],
+  "largebutton_label_addfavo.png": [
+    "friend",
+    "a3c55b5ecddf16f9",
+    "8286e972d3923bab",
+    "white",
+    "收藏"
+  ],
+  "largebutton_label_craft.png": [
+    "item",
+    "65877abb44079117",
+    "a159dc020c3d546e",
+    "wide",
+    "制作"
+  ],
+  "largebutton_label_deletefavo.png": [
+    "friend",
+    "b0d5ebec36606f02",
+    "ddf6e74e4fb03fe5",
+    "white",
+    "取消收藏"
+  ],
+  "largebutton_label_evo_all.png": [
+    "unit_ext3",
+    "a98dc674652fdb93",
+    "f3b002d4bb1cc681",
+    "wide",
+    "觉醒"
+  ],
+  "largebutton_label_playerperformance.png": [
+    "friend",
+    "80aa6a6fd9b4a7a9",
+    "8d11ba7df644a3b6",
+    "wide",
+    "玩家等级"
+  ],
+  "largebutton_label_rb_start-1.png": [
+    "rankingbattle",
+    "804dc678d88831cc",
+    "9206f3e70581efe1",
+    "white",
+    "消耗１个"
+  ],
+  "largebutton_label_rb_start-all.png": [
+    "rankingbattle",
+    "d97792ce64b2e815",
+    "b29bbeadd34ea058",
+    "white",
+    "全部消耗"
+  ],
+  "largebutton_label_sale.png": [
+    "unit2",
+    "c2439aff1cf6610c",
+    "4d6ef795257d1329",
+    "icon",
+    "出售"
+  ],
+  "largebutton_label_try.png": [
+    "mission",
+    "27459da8904e09a5",
+    "37848288be013c59",
+    "white",
+    "挑战"
+  ],
+  "largebutton_label_warehouse.png": [
+    "unit2",
+    "44b7fbd25ff4c18f",
+    "3d6b398200d5a49a",
+    "icon",
+    "保管库"
+  ],
+  "largebutton_round_label_ability_evo.png": [
+    "unit2",
+    "e37ac412563a5e19",
+    "ab39512b7f7a5751",
+    "icon",
+    "强化能力"
+  ],
+  "largebutton_round_label_beast.png": [
+    "unit2",
+    "8c3a804411d8b75f",
+    "5ce44661a122922c",
+    "icon",
+    "幻兽强化"
+  ],
+  "largebutton_round_label_bundlesynthetic.png": [
+    "unit2",
+    "0b37559b9c2f10b3",
+    "d24fc46d43d11699",
+    "icon",
+    "批量合成"
+  ],
+  "largebutton_round_label_evo.png": [
+    "unit2",
+    "aeae6b74417d7107",
+    "7e41f21f34d0f87f",
+    "icon",
+    "兵员觉醒"
+  ],
+  "largebutton_round_label_list.png": [
+    "unit2",
+    "ca4b6dc0bde75f8e",
+    "40886b5504f6bfee",
+    "icon",
+    "一览"
+  ],
+  "largebutton_round_label_powerup.png": [
+    "unit2",
+    "99f389926cc90b31",
+    "1a0896a6b38d3d72",
+    "icon",
+    "兵员强化"
+  ],
+  "largebutton_round_label_sale.png": [
+    "unit2",
+    "7a994d51b34d5627",
+    "41e0b99cca7f66a1",
+    "icon",
+    "出售"
+  ],
+  "largebutton_round_label_warehouse.png": [
+    "unit2",
+    "3e7e119a5b2d7dca",
+    "5d2cf6c9b3182629",
+    "icon",
+    "保管库"
+  ],
+  "libra_label_weakweapon.png": [
+    "libra",
+    "3eaf8077f305848c",
+    "e22c2b474963b8d2",
+    "white",
+    "有效武器"
+  ],
+  "manage_party_text.png": [
+    "tfa",
+    "50ad211b2728b123",
+    "a9c9f0435a55b778",
+    "white",
+    "编组队伍"
+  ],
+  "mb_lacking.png": [
+    "tfa",
+    "78bd12fdc7f3c701",
+    "a2d3a89bb98bc440",
+    "warn",
+    "士气不足"
+  ],
+  "mb_surplus.png": [
+    "tfa",
+    "d48dc209e51ad5a0",
+    "688d8d2c01fbc074",
+    "warn",
+    "士气超出"
+  ],
+  "mb_unavailable.png": [
+    "tfa",
+    "41bbef3ae7af31dd",
+    "0dfad1c41968ebf5",
+    "warn",
+    "无法使用"
+  ],
+  "mba_tab_abilities_off.png": [
+    "tfa",
+    "506576df7e342947",
+    "7a63c4c2b301f491",
+    "green",
+    "士气行动"
+  ],
+  "mba_tab_abilities_on.png": [
+    "tfa",
+    "837a1f0c8dadbcc0",
+    "ab843e5d4c30b165",
+    "green",
+    "士气行动"
+  ],
+  "mba_tab_triggers_off.png": [
+    "tfa",
+    "c05adfc019fd41e6",
+    "cf537f312fead33e",
+    "green",
+    "士气变化条件"
+  ],
+  "mba_tab_triggers_on.png": [
+    "tfa",
+    "dc58af6819b062eb",
+    "485709a4594c4a13",
+    "green",
+    "士气变化条件"
+  ],
+  "middlebtn_label_release.png": [
+    "summon_ext3",
+    "df8db7dba33bc556",
+    "23c37f9ccaa874c5",
+    "keep",
+    ""
+  ],
+  "middlebutton_labe_remove_all.png": [
+    "unit_ext3",
+    "fae6b5705c9ad966",
+    "054872cdaf91f4a8",
+    "keep",
+    ""
+  ],
+  "middlebutton_label_battlestorysetting.png": [
+    "quest3",
+    "aa6364233a248a9a",
+    "1220c808e19656d4",
+    "white",
+    "战斗对话"
+  ],
+  "middlebutton_label_common.png": [
+    "menu",
+    "6be26cfb92cead52",
+    "f3d6a2edf20bdaa2",
+    "keep",
+    ""
+  ],
+  "middlebutton_label_display_switch.png": [
+    "unit_ext3",
+    "b3deef9ee3a8d850",
+    "86c6e0d0ad70898f",
+    "white",
+    "切换显示"
+  ],
+  "middlebutton_label_equipfav.png": [
+    "unit_ext3",
+    "fa7e19c56ec5762a",
+    "d638b563480669a9",
+    "white",
+    "收藏装备"
+  ],
+  "middlebutton_label_excess_possession.png": [
+    "menu",
+    "d683d4aed85a44b4",
+    "7f61688c146be66f",
+    "white",
+    "兵员超出上限"
+  ],
+  "middlebutton_label_favorite_save.png": [
+    "unit_ext3",
+    "8dc7caccc8917565",
+    "8fcaa055160103b3",
+    "white",
+    "设为收藏"
+  ],
+  "middlebutton_label_get_other.png": [
+    "menu",
+    "01f4b91de46f71e4",
+    "ad1c4ee0935e073d",
+    "white",
+    "其他途径获得"
+  ],
+  "middlebutton_label_get_summon.png": [
+    "menu",
+    "14ddf9cc1f386d3e",
+    "aaa663c41a4c68de",
+    "white",
+    "召唤获得"
+  ],
+  "middlebutton_label_playevent.png": [
+    "generalpu",
+    "88579187e5e0a0a2",
+    "02f9390781e53da4",
+    "white",
+    "参加活动"
+  ],
+  "middlebutton_label_rarity3orless.png": [
+    "menu",
+    "b9723ffd90427e76",
+    "6ac91cd013f5fe84",
+    "keep",
+    ""
+  ],
+  "middlebutton_label_raritynv_small.png": [
+    "menu",
+    "d33affc3a71415fd",
+    "033792867d2a0a50",
+    "white",
+    "ＮＶ以上"
+  ],
+  "middlebutton_label_rewardswheel.png": [
+    "generalpu",
+    "0181dab3573d50aa",
+    "b664ad5f7414fe7d",
+    "white",
+    "奖励转盘"
+  ],
+  "middlebutton_label_slider.png": [
+    "common_ext2",
+    "cca08aab9d7b92db",
+    "77e5f43c2708f5a4",
+    "white",
+    "滑动"
+  ],
+  "middlebutton_label_takeout.png": [
+    "unit2",
+    "1dc02e4c34a4825e",
+    "948dbff8a1c30aaf",
+    "white",
+    "从保管库取出"
+  ],
+  "middlebutton_label_tap.png": [
+    "common_ext2",
+    "d127d22b88359144",
+    "fe13bc65d7ffd17d",
+    "white",
+    "点击"
+  ],
+  "middlebutton_label_tosummon.png": [
+    "generalpu",
+    "9b0b3b3aa253dfeb",
+    "ae1245e72f1b90e7",
+    "white",
+    "立即召唤"
+  ],
+  "middlebutton_label_unit_2.png": [
+    "menu",
+    "37c2a7501ff71269",
+    "74ff2b04fa5242de",
+    "white",
+    "逐个设置"
+  ],
+  "minibutton_label_battle_result.png": [
+    "battle",
+    "a008e8cedb51cffc",
+    "dc8b30908b593457",
+    "white",
+    "伤害详情"
+  ],
+  "minibutton_label_display_switch.png": [
+    "common",
+    "9e47fe06e9bbc09d",
+    "cbcc0cec97c12c9b",
+    "white",
+    "切换显示"
+  ],
+  "minibutton_label_mail_deleteread.png": [
+    "menu",
+    "f8819ecad50c9c63",
+    "101f81cbb86b2451",
+    "white",
+    "刷新"
+  ],
+  "minibutton_label_repeatsetting.png": [
+    "quest3",
+    "21e27eb044c3aba8",
+    "4bdff2e0c9a3fd0d",
+    "white",
+    "自动周回｜设置"
+  ],
+  "minibutton_label_repeatswitch.png": [
+    "quest3",
+    "17c7d619a433db9a",
+    "82286ad253c813d1",
+    "white",
+    "结束周回"
+  ],
+  "minibutton_label_reproduct.png": [
+    "common_ext2",
+    "df47661a886f6851",
+    "455724067c640dab",
+    "white",
+    "重复上次行动"
+  ],
+  "mission_plate_list_expired.png": [
+    "mission",
+    "a7d3c8eeb50f1c95",
+    "bdf8b07c3da4fd21",
+    "finished",
+    "已结束"
+  ],
+  "monster_ability_warning_text.png": [
+    "tfa",
+    "8704e266aa39cdb5",
+    "1ca21c7aeeef1f2a",
+    "yellow",
+    "注意！"
+  ],
+  "morale_bar_info_text.png": [
+    "tfa",
+    "486635d523b26267",
+    "2360dc25c56c9dd3",
+    "white",
+    "详情"
+  ],
+  "multipleparty_sortieunit_plate.png": [
+    "unit_ext3",
+    "6531b07cdb3cf032",
+    "f6cc1f92153d8ea2",
+    "stripe",
+    "进攻"
+  ],
+  "multipleparty_waitunit_plate.png": [
+    "unit_ext3",
+    "8fcf37b91b92109d",
+    "2332498ca9c66a53",
+    "stripe",
+    "防守"
+  ],
+  "mypage_icon_grandmission1.png": [
+    "mypage_ext3",
+    "70e5c0df77746304",
+    "4e6260308e6e7370",
+    "big",
+    "重要任务"
+  ],
+  "mypage_icon_grandmission2.png": [
+    "mypage_ext3",
+    "1821fe080e40d07b",
+    "bdc217a2e0fac7f8",
+    "big",
+    "重要任务"
+  ],
+  "mypage_icon_halloffame1.png": [
+    "mypage_ext3",
+    "c973b42ca567bd52",
+    "f20ca3cf5257f468",
+    "big",
+    "名人堂"
+  ],
+  "mypage_icon_halloffame2.png": [
+    "mypage_ext3",
+    "4475524d29e244f3",
+    "b1f7a5fc1021a522",
+    "big",
+    "名人堂"
+  ],
+  "mypage_icon_kpquest1.png": [
+    "mypage_ext3",
+    "7b602a76a911ccc2",
+    "bf079dd585f051c1",
+    "topicon",
+    "任务"
+  ],
+  "mypage_icon_kpquest2.png": [
+    "mypage_ext3",
+    "56d8cc1e231fbc6e",
+    "8b242b7bb34a9b81",
+    "topicon",
+    "任务"
+  ],
+  "mypage_icon_mail3.png": [
+    "header",
+    "92c56d88a245df8e",
+    "e8f40f6d60bba20c",
+    "icon",
+    "邮件"
+  ],
+  "mypage_icon_mail4.png": [
+    "header",
+    "0982dfcddc70bc5d",
+    "a186df49f95fce8c",
+    "icon",
+    "邮件"
+  ],
+  "mypage_icon_menu3.png": [
+    "header",
+    "6977dbe8c7f9b5b7",
+    "8288a57dc46f752f",
+    "icon",
+    "菜单"
+  ],
+  "mypage_icon_menu4.png": [
+    "header",
+    "f728ec324e850d17",
+    "fd21a9883e372858",
+    "icon",
+    "菜单"
+  ],
+  "mypage_icon_newsanniv1.png": [
+    "mypage_ext3",
+    "a848b700f6180dd5",
+    "7d9b27ae45348eec",
+    "icon",
+    "周年纪念"
+  ],
+  "mypage_icon_newsanniv2.png": [
+    "mypage_ext3",
+    "36080059c1f71f26",
+    "139ab634744631bc",
+    "icon",
+    "周年纪念"
+  ],
+  "mypage_icon_unitvote1.png": [
+    "mypage_ext3",
+    "c494265d790b8ed7",
+    "6430b6ad7c19a170",
+    "icon",
+    "兵员投票"
+  ],
+  "mypage_icon_unitvote2.png": [
+    "mypage_ext3",
+    "1395a0e517c554e8",
+    "32062fcebc9f6508",
+    "icon",
+    "兵员投票"
+  ],
+  "od_limit.png": [
+    "battle_ext2",
+    "a08e5deb9f00fe77",
+    "21185775273a7297",
+    "warn",
+    "次数已用尽"
+  ],
+  "paste_party_icon1.png": [
+    "unit_ext3",
+    "781dd08f92cb09cb",
+    "f2d6ca7d3c32fef0",
+    "icon",
+    "载入队伍"
+  ],
+  "paste_party_icon2.png": [
+    "unit_ext3",
+    "282fb3e77b4cc660",
+    "c071de24d862c4d1",
+    "icon",
+    "载入队伍"
+  ],
+  "quest_btn_worldchoice_lapis1.png": [
+    "quest2",
+    "a20c7a82892e4619",
+    "90a25edb5f69824f",
+    "world",
+    "前往拉比斯"
+  ],
+  "quest_btn_worldchoice_lapis2.png": [
+    "quest2",
+    "9be0d85b284e0368",
+    "7cc18d5bcfc10b28",
+    "world",
+    "前往拉比斯"
+  ],
+  "quest_btn_worldchoice_nomove1.png": [
+    "quest2",
+    "65f01b8ed978cf57",
+    "39b238ae2bdb3fc4",
+    "keep",
+    ""
+  ],
+  "quest_btn_worldchoice_nomove2.png": [
+    "quest2",
+    "343adc3823d2013c",
+    "9a5b5fe18c3bd719",
+    "keep",
+    ""
+  ],
+  "quest_btn_worldchoice_paradia1.png": [
+    "quest2",
+    "f956e164fd888312",
+    "8527f6af0efc787a",
+    "world",
+    "前往帕拉迪亚"
+  ],
+  "quest_btn_worldchoice_paradia2.png": [
+    "quest2",
+    "981f9da5175250ed",
+    "123cd618da95b4d8",
+    "world",
+    "前往帕拉迪亚"
+  ],
+  "quest_btn_worldchoice_train1.png": [
+    "quest2",
+    "32cbe7f519dfff06",
+    "d02be0eeed53776d",
+    "world",
+    "搭乘异界列车"
+  ],
+  "quest_btn_worldchoice_train2.png": [
+    "quest2",
+    "dd41302827473662",
+    "4845da82878aa95d",
+    "world",
+    "搭乘异界列车"
+  ],
+  "quest_button_mission_details1.png": [
+    "quest_ext3",
+    "98598d66db018022",
+    "73215410dd948542",
+    "detail",
+    "详情"
+  ],
+  "quest_button_mission_details2.png": [
+    "quest_ext3",
+    "256aae5dd8e5f25a",
+    "a6fc7ba45e7ebbf1",
+    "detail",
+    "详情"
+  ],
+  "quest_button_raid_ranking1.png": [
+    "quest2",
+    "56ff6fcd8a12f664",
+    "b5e3873e270e99b2",
+    "questcup",
+    "排名详情"
+  ],
+  "quest_button_raid_ranking2.png": [
+    "quest2",
+    "ae745b8b70b1bc10",
+    "404a1964682207fa",
+    "questcup",
+    "排名详情"
+  ],
+  "quest_ev_btn_party_or1.png": [
+    "quest2",
+    "e6787b4d1ed97b04",
+    "13dd898487400321",
+    "double",
+    "编组队伍"
+  ],
+  "quest_ev_btn_party_or2.png": [
+    "quest2",
+    "fb4cc658555f42a7",
+    "ae5c5c3858f1e1be",
+    "double",
+    "编组队伍"
+  ],
+  "quest_iconButton_mission.png": [
+    "quest3",
+    "23f1981427b21322",
+    "332c35aeecb04f65",
+    "icon",
+    "挑战"
+  ],
+  "quest_iconButton_mission_2.png": [
+    "quest3",
+    "363f45fcd3328bf3",
+    "059f4fc4ae07acd0",
+    "icon",
+    "挑战"
+  ],
+  "quest_iconButton_sealeddungeon.png": [
+    "quest3",
+    "87d4e3d3b810e2e7",
+    "0159e7d059081b95",
+    "icon",
+    "封印之间"
+  ],
+  "quest_iconButton_sealeddungeon_2.png": [
+    "quest3",
+    "fe3092b6aac40aca",
+    "46706f522e66c27f",
+    "icon",
+    "封印之间"
+  ],
+  "quest_iconButton_treasurebox.png": [
+    "quest3",
+    "4117b9e9fd82a398",
+    "add4bb730127ed27",
+    "icon",
+    "奖励"
+  ],
+  "quest_iconButton_treasurebox_2.png": [
+    "quest3",
+    "4d687e3c0e33c0c6",
+    "41f8d27caaece5ee",
+    "icon",
+    "奖励"
+  ],
+  "quest_iconButton_treasurebox_comp.png": [
+    "quest3",
+    "0595e0940b6e7ac9",
+    "ba46e14c0c791f2f",
+    "icon",
+    "奖励"
+  ],
+  "quest_iconButton_treasurebox_comp_2.png": [
+    "quest3",
+    "9df3ec159484d421",
+    "7c50280bd393aa3a",
+    "icon",
+    "奖励"
+  ],
+  "quest_limit.png": [
+    "quest2",
+    "71341c96bb192d79",
+    "189e62f532b77f58",
+    "yellow",
+    "限定任务"
+  ],
+  "quest_onceaday.png": [
+    "quest_ext3",
+    "0c18b42f8b3cf87b",
+    "19fbabf21d1e8f9f",
+    "keep",
+    ""
+  ],
+  "quest_point_bg.png": [
+    "quest2",
+    "c40312232c19a5fb",
+    "fe86daceee192c5b",
+    "left",
+    "个人积分"
+  ],
+  "quest_point_complete_txt.png": [
+    "quest2",
+    "b7cf94287b717d1e",
+    "2d6f3de748e52931",
+    "white",
+    "已完成！"
+  ],
+  "quest_ranking_bg.png": [
+    "quest2",
+    "2dc7088fb9f1819f",
+    "d17ad745a68a7cda",
+    "keep",
+    ""
+  ],
+  "quest_tab_challenge_1.png": [
+    "quest_ext3",
+    "7d27822b907dc03e",
+    "9dec5278d3bdec0d",
+    "tabred",
+    "额外挑战"
+  ],
+  "quest_tab_challenge_2.png": [
+    "quest_ext3",
+    "033646013a195e83",
+    "888c17322cc44de6",
+    "tabred",
+    "额外挑战"
+  ],
+  "quest_tab_raid_achievement_fee_off.png": [
+    "quest2",
+    "4e8f1744381c8181",
+    "b3b8c0ba1d5095f5",
+    "green",
+    "达成奖励"
+  ],
+  "quest_tab_raid_achievement_fee_on.png": [
+    "quest2",
+    "70e88edc7340760c",
+    "0959c10dbc1c1254",
+    "green",
+    "达成奖励"
+  ],
+  "quest_tab_raid_ranking_reward_off.png": [
+    "quest2",
+    "28e862543ff4660b",
+    "4fa1bd01e25ee4e1",
+    "green",
+    "排名奖励"
+  ],
+  "quest_tab_raid_ranking_reward_on.png": [
+    "quest2",
+    "cc3dd33ea6584713",
+    "b1a8f3016d82dbfe",
+    "green",
+    "排名奖励"
+  ],
+  "quest_tab_wave_challenge_off.png": [
+    "quest2",
+    "f6cf8a10143f33a3",
+    "043ab1494444f9f3",
+    "green",
+    "附加任务"
+  ],
+  "quest_tab_wave_challenge_on.png": [
+    "quest2",
+    "41d783bd8c4d4600",
+    "0895ea5fa62c85bd",
+    "green",
+    "附加任务"
+  ],
+  "quest_tab_wave_normal_off.png": [
+    "quest2",
+    "84b9a0d03f75e37d",
+    "cff4456edd0ea68d",
+    "green",
+    "任务"
+  ],
+  "quest_tab_wave_normal_on.png": [
+    "quest2",
+    "ee7ad5561be72959",
+    "981c76488bb9c564",
+    "green",
+    "任务"
+  ],
+  "quest_unit_limit2.png": [
+    "quest3",
+    "bf4edf50c2e88ec6",
+    "984edc734fd32e03",
+    "yellow",
+    "限定兵员，可携同行者"
+  ],
+  "raid_exchange_icon1.png": [
+    "quest_ext3",
+    "e8dd52e60dc91f9c",
+    "59fedcdbe91948b3",
+    "icon",
+    "兑换"
+  ],
+  "raid_exchange_icon2.png": [
+    "quest_ext3",
+    "12c3da785a9b8353",
+    "06e33a86e18d0582",
+    "icon",
+    "兑换"
+  ],
+  "raid_summon_icon1.png": [
+    "quest_ext3",
+    "c90da43efa888a90",
+    "a665912d1ebcce62",
+    "icon",
+    "召唤"
+  ],
+  "raid_summon_icon2.png": [
+    "quest_ext3",
+    "fa105aad8e63ee39",
+    "8572dff03d635199",
+    "icon",
+    "召唤"
+  ],
+  "raidbox_icon1.png": [
+    "quest_ext3",
+    "522baec904636fdd",
+    "fd065247f7d309d4",
+    "icon",
+    "箱召唤"
+  ],
+  "raidbox_icon2.png": [
+    "quest_ext3",
+    "4a1349333bccdca2",
+    "d8e4f100e8941096",
+    "icon",
+    "箱召唤"
+  ],
+  "rb_arenapt.png": [
+    "rankingbattle",
+    "fa135f48317ec434",
+    "aaadf2d36505caf8",
+    "yellow",
+    "斗技场奖牌"
+  ],
+  "result_expertgambit.png": [
+    "tfa",
+    "8bb0f23923b5664d",
+    "2154d9b1132f3f92",
+    "light",
+    "挑战加成"
+  ],
+  "result_finalmoralevalue.png": [
+    "tfa",
+    "1ef19829c0096ff4",
+    "25c5984574746824",
+    "light",
+    "最终士气值"
+  ],
+  "result_lbused.png": [
+    "tfa",
+    "d2cdaa09fa126c98",
+    "71e5e88e27d96ca6",
+    "light",
+    "极限技使用次数"
+  ],
+  "result_monsterbreakbonus.png": [
+    "tfa",
+    "3e0cd33e1cae1a1e",
+    "4874a31b62663b36",
+    "light",
+    "限时击破加成"
+  ],
+  "result_tiermod.png": [
+    "tfa",
+    "d1bb4b2806c98550",
+    "11aea299f5490a5a",
+    "light",
+    "等级与阶级加成"
+  ],
+  "result_timesresisted.png": [
+    "tfa",
+    "60fdcfe09528c998",
+    "5b05444a9c3a6c41",
+    "light",
+    "抵抗攻击次数"
+  ],
+  "result_totalmoralegain.png": [
+    "tfa",
+    "af52dacb9cb537ca",
+    "026392cc2b3d5d4b",
+    "light",
+    "累计获得士气"
+  ],
+  "result_txt_attribute_attack_defense.png": [
+    "quest3",
+    "51451ce47526b834",
+    "c97738ba8370d15c",
+    "light",
+    "抵抗属性攻击次数"
+  ],
+  "result_txt_clearturn.png": [
+    "quest_ext3",
+    "d57432cab0baefcf",
+    "80158babd20e45e7",
+    "light",
+    "通关回合数"
+  ],
+  "result_txt_dead.png": [
+    "quest_ext3",
+    "c9522b3c10eea31b",
+    "0a2d0461ee263429",
+    "light",
+    "阵亡次数"
+  ],
+  "result_txt_dmg.png": [
+    "quest_ext3",
+    "8d109e4485eccff0",
+    "bc477056536fa881",
+    "light",
+    "承受伤害"
+  ],
+  "result_txt_exunitbonus.png": [
+    "quest2",
+    "0e40066ea4b6d1d8",
+    "cf37e51fd207769d",
+    "light",
+    "ＥＸ兵员加成"
+  ],
+  "result_txt_questclear.png": [
+    "quest_ext3",
+    "94a7a1bbe6c1451a",
+    "8be5bea2179d7111",
+    "light",
+    "任务完成"
+  ],
+  "result_txt_stamina_turn.png": [
+    "quest3",
+    "c1c0adc77f4990fb",
+    "cfdf39f46c083a79",
+    "light",
+    "坚持回合数"
+  ],
+  "slot_button_middle_text_01.png": [
+    "slot_all_ui_texture",
+    "f78e0f20cc5e8c58",
+    "44960a3813546a55",
+    "white",
+    "玩一次"
+  ],
+  "slot_button_middle_text_02.png": [
+    "slot_all_ui_texture",
+    "68e6f7ce84e147fc",
+    "1787c2fad0e6d385",
+    "white",
+    "再玩一次"
+  ],
+  "sort_label_lv1only_s1.png": [
+    "sort_ext4",
+    "72691cce175c5723",
+    "71786615afb18c3e",
+    "gray",
+    "仅１级"
+  ],
+  "sort_label_lv1only_s2.png": [
+    "sort_ext4",
+    "543431972b7362b0",
+    "55569f8487529d62",
+    "white",
+    "仅１级"
+  ],
+  "sort_label_rare1start_s1.png": [
+    "sort_ext4",
+    "c944b4629b2b3f9b",
+    "ac8fa7832e0751fe",
+    "gray",
+    "初始１★"
+  ],
+  "sort_label_rare1start_s2.png": [
+    "sort_ext4",
+    "730405b5f45f54f6",
+    "1d83b8e8c9bc21c4",
+    "white",
+    "初始１★"
+  ],
+  "sort_label_rare2start_s1.png": [
+    "sort_ext4",
+    "7a03661e9612ef9b",
+    "464accb71c7853c8",
+    "gray",
+    "初始２★"
+  ],
+  "sort_label_rare2start_s2.png": [
+    "sort_ext4",
+    "351299c6b0e3eb80",
+    "3ba064c3de481a70",
+    "white",
+    "初始２★"
+  ],
+  "sort_label_setting.png": [
+    "sort2",
+    "6a17e2bc1ae50461",
+    "bef87faf039fac1a",
+    "keep",
+    ""
+  ],
+  "sort_tab_categoryfilter_s_off.png": [
+    "sort2",
+    "9cf10cb3b3b7fe3d",
+    "04390d6378b7552f",
+    "small",
+    "类别筛选"
+  ],
+  "sort_tab_categoryfilter_s_on.png": [
+    "sort2",
+    "2becb545c686f563",
+    "4b521c362a8d7373",
+    "small",
+    "类别筛选"
+  ],
+  "spd_tab_trial1.png": [
+    "special",
+    "517bea7a49a7853d",
+    "bc60b270ba265354",
+    "small",
+    "编年史"
+  ],
+  "spd_tab_trial2.png": [
+    "special",
+    "e5528a868eacf9b1",
+    "7dc3eb8117913ed6",
+    "small",
+    "编年史"
+  ],
+  "tabNavi_txt-ability-off.png": [
+    "unit3",
+    "07a0a9ec2227c2d7",
+    "ebc4aa34cc6df65d",
+    "keep",
+    ""
+  ],
+  "tabNavi_txt-ability-on.png": [
+    "unit3",
+    "1be4f05af96e4bc7",
+    "584f3d6b099d6dc4",
+    "keep",
+    ""
+  ],
+  "tabNavi_txt-awakening-off.png": [
+    "unit3",
+    "19fbcfdfba1f78df",
+    "5dc41137befdfbe0",
+    "gray",
+    "觉醒／奖励"
+  ],
+  "tabNavi_txt-awakening-on.png": [
+    "unit3",
+    "7705ff4314d97a20",
+    "65c1fcbc570d3704",
+    "white",
+    "觉醒／奖励"
+  ],
+  "tabNavi_txt-powerUp-off.png": [
+    "unit3",
+    "a8dac7c5f8bd14a2",
+    "f4ad83572f99b321",
+    "gray",
+    "强化"
+  ],
+  "tabNavi_txt-powerUp-on.png": [
+    "unit3",
+    "03f2c26c6e9f6400",
+    "c07097bfe7712549",
+    "white",
+    "强化"
+  ],
+  "text_search.png": [
+    "common",
+    "3e6932cd2eb7b115",
+    "87322b9286670392",
+    "search",
+    "搜索"
+  ],
+  "tfa_available_bonus_text.png": [
+    "tfa",
+    "85a8ac43a97020a6",
+    "964afaf52f36a896",
+    "yellow",
+    "奖励一览"
+  ],
+  "tfa_best_reward_btn1.png": [
+    "tfa",
+    "61c9ed968b1d625d",
+    "5656706f39356c20",
+    "icon",
+    "可获奖励"
+  ],
+  "tfa_best_reward_btn2.png": [
+    "tfa",
+    "e781058eb8be7449",
+    "2ddc64e68ee1ce61",
+    "icon",
+    "可获奖励"
+  ],
+  "tfa_best_reward_btn3.png": [
+    "tfa",
+    "32cf1eb87d767f5b",
+    "969eb63fdbd1425f",
+    "icon",
+    "可获奖励"
+  ],
+  "tfa_bonus_btn1.png": [
+    "tfa",
+    "61962665933f5af7",
+    "7ab9897fa6686b93",
+    "icon",
+    "奖励一览"
+  ],
+  "tfa_bonus_btn2.png": [
+    "tfa",
+    "cc204cbfd0bcfb77",
+    "1c816be70c8a7435",
+    "icon",
+    "奖励一览"
+  ],
+  "tfa_bonus_btn3.png": [
+    "tfa",
+    "052f3ac5e6e6ce46",
+    "0d108a329dbc78ca",
+    "icon",
+    "奖励一览"
+  ],
+  "tfa_dismiss_reward_text.png": [
+    "tfa",
+    "cb880267bc1e6cef",
+    "5cde9c208ba9d7db",
+    "white",
+    "放弃新奖励"
+  ],
+  "tfa_gb_drop_text.png": [
+    "tfa",
+    "55b0a92b42466001",
+    "0210c1336e5f70ba",
+    "yellow",
+    "掉落率加成"
+  ],
+  "tfa_gb_points_text.png": [
+    "tfa_ext2",
+    "d6d6f5e8f9d6b945",
+    "1102e1d296961277",
+    "warn",
+    "点数不足"
+  ],
+  "tfa_gb_req_tier1.png": [
+    "tfa_ext2",
+    "ba99cb24021b6eac",
+    "964130b3eaf8bc62",
+    "warn",
+    "仅限阶级１"
+  ],
+  "tfa_gb_req_tier2.png": [
+    "tfa_ext2",
+    "b60d46530499caa1",
+    "aca338a6ff188f9d",
+    "warn",
+    "仅限阶级２"
+  ],
+  "tfa_gb_req_tier3.png": [
+    "tfa_ext2",
+    "9890f5d6594faac7",
+    "8e627f0ca13699f8",
+    "warn",
+    "仅限阶级３"
+  ],
+  "tfa_gb_req_tier4.png": [
+    "tfa_ext2",
+    "04404e39f224150a",
+    "9621c394ac23665e",
+    "warn",
+    "仅限阶级４"
+  ],
+  "tfa_gb_req_tier5.png": [
+    "tfa_ext2",
+    "e46dfd7e8c0ac69c",
+    "dd7241b557181336",
+    "warn",
+    "仅限阶级５"
+  ],
+  "tfa_gb_req_tier6.png": [
+    "tfa_ext2",
+    "c5daeae4244f9ec8",
+    "c1677f9b89272713",
+    "warn",
+    "仅限阶级６"
+  ],
+  "tfa_gb_req_tier7.png": [
+    "tfa_ext2",
+    "e88dfcf025684c3f",
+    "af4cd970e870c983",
+    "warn",
+    "仅限阶级７"
+  ],
+  "tfa_gb_req_tier8.png": [
+    "tfa_ext2",
+    "de6db335381acd1a",
+    "c8aee8aa26c7d3b5",
+    "warn",
+    "仅限阶级８"
+  ],
+  "tfa_gb_req_tier9.png": [
+    "tfa_ext2",
+    "dcad80945a5bff5d",
+    "1f3436b8a854dd99",
+    "warn",
+    "仅限阶级９"
+  ],
+  "tfa_gb_tier2_text.png": [
+    "tfa_ext2",
+    "ad6b818f6e3b0203",
+    "2a0aecf97d197510",
+    "warn",
+    "需达到阶级２"
+  ],
+  "tfa_gb_tier3_text.png": [
+    "tfa_ext2",
+    "08412db522675509",
+    "3f862e2d6536a77f",
+    "warn",
+    "需达到阶级３"
+  ],
+  "tfa_gb_tier4_text.png": [
+    "tfa_ext2",
+    "31b9d49729bd708f",
+    "16f42d6d3accaf17",
+    "warn",
+    "需达到阶级４"
+  ],
+  "tfa_gb_tier5_text.png": [
+    "tfa_ext2",
+    "d4d1dda6d41273a2",
+    "dd307068a2b7f6a0",
+    "warn",
+    "需达到阶级５"
+  ],
+  "tfa_gb_tier6_text.png": [
+    "tfa_ext2",
+    "ba5b19d0ffe2364d",
+    "c19960877290cdfe",
+    "warn",
+    "需达到阶级６"
+  ],
+  "tfa_gb_tier7_text.png": [
+    "tfa_ext2",
+    "1650a5bceb034095",
+    "6dcdbe8e45a8581e",
+    "warn",
+    "需达到阶级７"
+  ],
+  "tfa_gb_tier8_text.png": [
+    "tfa_ext2",
+    "e49ff6e140b03a76",
+    "807b8963d6d3fb17",
+    "warn",
+    "需达到阶级８"
+  ],
+  "tfa_gb_tier9_text.png": [
+    "tfa_ext2",
+    "a6b010f5ab36992e",
+    "0b3f747edad00ed3",
+    "warn",
+    "需达到阶级９"
+  ],
+  "tfa_gb_total_text.png": [
+    "tfa",
+    "f0d4f73dabcf583a",
+    "bf82044616a9919d",
+    "lime",
+    "得分加成"
+  ],
+  "tfa_label_reset.png": [
+    "tfa_ext2",
+    "915fabad5e9ce2a2",
+    "c28a3b22542a2ac0",
+    "keep",
+    ""
+  ],
+  "tfa_monster_empty.png": [
+    "tfa",
+    "2243b25fb1c321e0",
+    "096fd52ccec71cda",
+    "gray",
+    "空"
+  ],
+  "tfa_raid_orb_prple.png": [
+    "tfa",
+    "3aaabb3b5073359c",
+    "0f15ee71ee5ed4aa",
+    "keep",
+    ""
+  ],
+  "tfa_ranking_details_btn1.png": [
+    "tfa",
+    "3c8c13d23eab0b4c",
+    "d554982ee316c5c1",
+    "questcup",
+    "排名详情"
+  ],
+  "tfa_ranking_details_btn2.png": [
+    "tfa",
+    "fb1515d4a8bd6904",
+    "f015a853db4e2592",
+    "questcup",
+    "排名详情"
+  ],
+  "tfa_shop_icon1.png": [
+    "quest_ext3",
+    "3902f8eb99b87337",
+    "40a796af8f419393",
+    "icon",
+    "商店"
+  ],
+  "tfa_shop_icon2.png": [
+    "quest_ext3",
+    "aa4c63f9dca770a5",
+    "26ec693f3e312e87",
+    "icon",
+    "商店"
+  ],
+  "tfa_switch_reward_text.png": [
+    "tfa",
+    "1174ae58cab068b7",
+    "aea1180ab04ac12f",
+    "white",
+    "替换原有奖励"
+  ],
+  "tfa_tier_text.png": [
+    "tfa",
+    "c15f146b1b17d19d",
+    "ff56ae822c64ba46",
+    "gray",
+    "阶级"
+  ],
+  "tfa_to_battle_btn1.png": [
+    "tfa",
+    "1a99ad29b8e32bd5",
+    "dc0b7f264f013400",
+    "depart",
+    "出发"
+  ],
+  "tfa_to_battle_btn2.png": [
+    "tfa",
+    "870073a40f19fbdc",
+    "beca7f02358b3ea2",
+    "depart",
+    "出发"
+  ],
+  "tfa_to_battle_btn3.png": [
+    "tfa",
+    "a826e0b9909207f5",
+    "1d047c284925eaad",
+    "depart",
+    "出发"
+  ],
+  "titlebutton_label_deletecache.png": [
+    "title",
+    "2f82bb36c0818b64",
+    "a96155d6984b46db",
+    "white",
+    "修复游戏数据"
+  ],
+  "titlebutton_label_iap_clear.png": [
+    "title",
+    "61b637de59f1ecdb",
+    "68fd01bb9a7dbd1e",
+    "white",
+    "完成待处理购买"
+  ],
+  "titlebutton_label_redownload.png": [
+    "title",
+    "f2c6ee17ecec6e27",
+    "49a5281adc73a2cd",
+    "white",
+    "重新加载数据"
+  ],
+  "unit_ability_rank3.png": [
+    "unit_ext3",
+    "034bb6fe551d0866",
+    "ad20a8c080b4bcbc",
+    "badge",
+    "觉醒＋３"
+  ],
+  "unit_ability_rank4.png": [
+    "unit3",
+    "cdd125cba8358a45",
+    "318993796c2e059b",
+    "badge",
+    "觉醒＋４"
+  ],
+  "unit_awakening_unique.png": [
+    "unit2",
+    "266b36db782eb151",
+    "55e390bf83b93dc0",
+    "keep",
+    ""
+  ],
+  "unit_awakening_unique_cursor.png": [
+    "unit2",
+    "68f7083b3649c676",
+    "aea3b1f1a72f894f",
+    "keep",
+    ""
+  ],
+  "unit_awakening_unique_off.png": [
+    "unit2",
+    "bc8f23605b407cd9",
+    "984c55bbd423c324",
+    "keep",
+    ""
+  ],
+  "unit_btn_ex_ability.png": [
+    "unit3",
+    "2be76133154c58e3",
+    "1e4b948d592725b2",
+    "icon",
+    "ＥＸ能力"
+  ],
+  "unit_btn_ex_ability_2.png": [
+    "unit3",
+    "864b3965df0d73db",
+    "8398c1c2093ef6c3",
+    "icon",
+    "ＥＸ能力"
+  ],
+  "unit_btn_normal_ability.png": [
+    "unit3",
+    "dd914d5ff674bc63",
+    "81210f6852fa9213",
+    "icon",
+    "普通能力"
+  ],
+  "unit_btn_normal_ability_2.png": [
+    "unit3",
+    "9b92805b3ceb3350",
+    "f3460ebfb5b7a4f0",
+    "icon",
+    "普通能力"
+  ],
+  "unit_campaign_gilhalf_awaking.png": [
+    "unit_ext3",
+    "8276f4ae6f12587a",
+    "fded22cfd1fcccb8",
+    "yellow",
+    "觉醒费用减半！"
+  ],
+  "unit_campaign_success_confirm.png": [
+    "unit_ext3",
+    "a0d5527d0c1da80b",
+    "2d79349a30085e03",
+    "yellow",
+    "必定大成功或以上！"
+  ],
+  "unit_campaign_success_confirm_mini.png": [
+    "unit_ext3",
+    "f397ebcc1bd7e2f6",
+    "0728343db3adf23d",
+    "yellow",
+    "必定大成功！"
+  ],
+  "unit_chara_label_job.png": [
+    "unit_ext2",
+    "ffa0f3fc235893a1",
+    "94c8129dcbeeec28",
+    "job",
+    "职业"
+  ],
+  "unit_equip_button_label_ability2.png": [
+    "unit_ext3",
+    "c69268b81130ab64",
+    "e3484d90ceaa3058",
+    "keep",
+    ""
+  ],
+  "unit_equip_button_label_visioncard.png": [
+    "unit_ext3",
+    "54fa24d62223729d",
+    "c04261ec83403286",
+    "keep",
+    ""
+  ],
+  "unit_equip_button_label_visioncard2.png": [
+    "unit_ext3",
+    "350d14a645502e1d",
+    "6b4f4fcedfba33a8",
+    "keep",
+    ""
+  ],
+  "unit_equipment_limit.png": [
+    "unit3",
+    "3ea4389fbaf53aa3",
+    "ea14bbc8c28f18f4",
+    "yellow",
+    "禁用装备"
+  ],
+  "unit_ex_completion.png": [
+    "unit3",
+    "165ad4398f27796d",
+    "6e39c8cdef3883f2",
+    "blue",
+    "觉醒完成"
+  ],
+  "unit_ex_possible.png": [
+    "unit3",
+    "c53fb7368d9a67a6",
+    "34e0fbc4f27a8606",
+    "yellow",
+    "可以觉醒"
+  ],
+  "unit_formation_limit.png": [
+    "unit3",
+    "9e4b0fb3d5dd8054",
+    "c8031709c6dbeaf0",
+    "yellow",
+    "禁用兵员"
+  ],
+  "unit_get_M.png": [
+    "unit3",
+    "ea572be94aa1f4bc",
+    "39ffe7395dccf185",
+    "yellow",
+    "已获得！"
+  ],
+  "unit_magic_category_awake.png": [
+    "unit3",
+    "d12878a5a46acc5b",
+    "bdaa71abd1222696",
+    "badge",
+    "觉醒"
+  ],
+  "unit_magic_category_bluemagic.png": [
+    "unit_ext3",
+    "bc07f89cc94f1d9b",
+    "c2dbd6594465ae40",
+    "keep",
+    ""
+  ],
+  "unit_magic_category_exclusive.png": [
+    "unit3",
+    "a14924cae92a9304",
+    "25d7a039b4cbb768",
+    "badge",
+    "兵员专属"
+  ],
+  "unit_magic_category_visioncard.png": [
+    "unit_ext3",
+    "167cc55417628941",
+    "396a9a03ff19d500",
+    "keep",
+    ""
+  ],
+  "unit_sameunit_limit.png": [
+    "unit_ext3",
+    "0513504d80e971ce",
+    "b2f5257318f281d7",
+    "yellow",
+    "禁止重复兵员"
+  ],
+  "unit_status_button_label_skin.png": [
+    "unit_ext3",
+    "072feacc197af9c6",
+    "7f2d4489b3b345a6",
+    "white",
+    "外观"
+  ],
+  "unit_status_button_small_label_category.png": [
+    "unit3",
+    "f6c5e9f1378a00f7",
+    "76be4fbc0b36e619",
+    "white",
+    "类别"
+  ],
+  "unit_status_button_small_label_chara.png": [
+    "unit3",
+    "0fa23d28032c6eee",
+    "739ebc501d9a871a",
+    "keep",
+    ""
+  ],
+  "unit_status_button_small_label_magic.png": [
+    "unit3",
+    "625c379c7f254989",
+    "5f742dab7f769c2d",
+    "keep",
+    ""
+  ],
+  "unit_status_button_small_label_special.png": [
+    "unit3",
+    "fde7e1685e8783bc",
+    "e3ca47eb7b71047a",
+    "keep",
+    ""
+  ],
+  "unit_status_completion.png": [
+    "unit3",
+    "938a41e854a3e2cd",
+    "3a092fe514d58b46",
+    "blue",
+    "觉醒完成"
+  ],
+  "unit_status_materialshortage.png": [
+    "unit3",
+    "ba556154118d6025",
+    "02e1ed81020edccc",
+    "keep",
+    ""
+  ],
+  "unit_status_possible.png": [
+    "unit3",
+    "0634c9202aa33bc3",
+    "e85239e059798f31",
+    "yellow",
+    "可以觉醒"
+  ],
+  "unit_tfa_party.png": [
+    "unit_ext3",
+    "39dc5fb89090d081",
+    "d08d66cdb0d55f50",
+    "light",
+    "意志对决队伍"
+  ],
+  "unit_vc_category_uniqueability.png": [
+    "unit3",
+    "bb2a256cf29cf7fb",
+    "6217ff69e878a565",
+    "badge",
+    "能力发动"
+  ],
+  "world_title.png": [
+    "quest2",
+    "d67deb7156963899",
+    "6bb3fbbd98ff1d9e",
+    "selector",
+    "选择世界"
+  ],
+  "worldchoice_icon_1.png": [
+    "quest_ext3",
+    "0648a9f5d729d530",
+    "459e7f199371b7c8",
+    "icon",
+    "选择世界"
+  ],
+  "worldchoice_icon_2.png": [
+    "quest_ext3",
+    "7eb7abe3da076c9f",
+    "8fe47624ba844490",
+    "icon",
+    "选择世界"
+  ]
+}

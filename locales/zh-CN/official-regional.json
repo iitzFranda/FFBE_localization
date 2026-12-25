@@ -1,0 +1,34 @@
+{
+  "MST_CAPTURE_INFO_192080201": [
+    "af6f651f91c0622f",
+    "擅长强力普通攻击和全体魔法攻击的强敌。<color=255:255:0>倒计时</color>会使全队陷入麻痹，记得准备好解除麻痹的手段。之后发动的<color=255:255:0>百万核爆</color>威力极大，尽量提高全队的精神，削弱敌人的能力，或做好防御准备。此外，也别忘了提高防御以及火、冰、雷属性耐性。"
+  ],
+  "MST_DUNGEONS_NAME_200001": [
+    "89ad1bf09900fec2",
+    "胜者的战场"
+  ],
+  "MST_DUNGEONS_NAME_200002": [
+    "a8bdc3608830add2",
+    "斗士的战场"
+  ],
+  "MST_EMBLEM_ITEM_90015": [
+    "dbbe3f89d8cc86b3",
+    "２０１９年首尔玩家见面会徽章"
+  ],
+  "MST_EMBLEM_ITEM_EXPLAIN_90015": [
+    "bbafe4ee0d8a7a9f",
+    "２０１９年首尔玩家见面会到场纪念奖励"
+  ],
+  "MST_MISSION_NAME_20000101": [
+    "6909d804e9b2ed84",
+    "统御黑暗的严厉女神"
+  ],
+  "MST_MISSION_NAME_20000201": [
+    "ae7c05ea79d9a901",
+    "身披黑暗的邪恶女神"
+  ],
+  "MST_RULE_COND_9005": [
+    "35bc8e98abe505d4",
+    "<param=item1> ｘ<param=require_num1>"
+  ]
+}

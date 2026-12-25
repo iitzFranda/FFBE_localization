@@ -1,0 +1,1827 @@
+{
+  "colo_grade_1.png": [
+    "Ver2_colosseum1.cpk",
+    "d42892b6eb8622f3",
+    "62ec7f6d805f83f4"
+  ],
+  "colo_grade_2.png": [
+    "Ver2_colosseum1.cpk",
+    "431c00a0f96bf2e5",
+    "90db890bae575e59"
+  ],
+  "colo_grade_3.png": [
+    "Ver2_colosseum1.cpk",
+    "72c7cc9c5039d9be",
+    "6c01240ce6855cdc"
+  ],
+  "dic_burefuro.png": [
+    "Ver59_series1.cpk",
+    "11c0227dfe258d4f",
+    "4783eaf1b4dbca9e"
+  ],
+  "dic_ffreisiki.png": [
+    "Ver59_series1.cpk",
+    "abe9f6889c0b473e",
+    "7384637d9f8768ad"
+  ],
+  "dic_fft.png": [
+    "Ver59_series1.cpk",
+    "176aa1720302ff59",
+    "2e8bb5af99748523"
+  ],
+  "dic_kingsknight.png": [
+    "Ver59_series1.cpk",
+    "c7d7311596f7682c",
+    "427271fc9956004f"
+  ],
+  "dic_kp.png": [
+    "Ver59_series1.cpk",
+    "4212ca3667d4ee3a",
+    "25d383fc98225ffa"
+  ],
+  "dic_seiken.png": [
+    "Ver59_series1.cpk",
+    "800a1435377b82ee",
+    "a431d69874c62e84"
+  ],
+  "dic_seiken2.png": [
+    "Ver59_series1.cpk",
+    "71ca85ab02077771",
+    "bd52973bbde0ecdf"
+  ],
+  "dic_seiken3.png": [
+    "Ver59_series1.cpk",
+    "43c7aa6a467db260",
+    "bf1a4ba8fef5257c"
+  ],
+  "event_title_text_gudon.png": [
+    "Ver97_town1.cpk",
+    "d00ab35497bd6405",
+    "1b72bd8a421de5b9"
+  ],
+  "eventname_40201.png": [
+    "Ver97_town1.cpk",
+    "4e81439ef1358d55",
+    "60c7ba00bb2be79c"
+  ],
+  "eventname_40202.png": [
+    "Ver97_town1.cpk",
+    "e33efb41b16c5af8",
+    "a25682122e8ac010"
+  ],
+  "eventname_40203.png": [
+    "Ver97_town1.cpk",
+    "817a071197649987",
+    "013873fd46e1e636"
+  ],
+  "eventname_40204.png": [
+    "Ver97_town1.cpk",
+    "a38a6b388aecded0",
+    "07a42da1bd60e4dd"
+  ],
+  "eventname_40205.png": [
+    "Ver97_town1.cpk",
+    "3d2ad8b5784adccd",
+    "b083925d792cec19"
+  ],
+  "eventname_40206.png": [
+    "Ver97_town1.cpk",
+    "5a902ae5fc26e29f",
+    "28edf8cafb9d0dac"
+  ],
+  "eventname_40207.png": [
+    "Ver97_town1.cpk",
+    "59c8e6ece3724054",
+    "518f6e4e86ee4a16"
+  ],
+  "eventname_40208.png": [
+    "Ver97_town1.cpk",
+    "851dd695ce7c4bb4",
+    "8211f44a31fe644f"
+  ],
+  "eventname_729.png": [
+    "Ver97_town1.cpk",
+    "5286e4f75fccb5c9",
+    "3115173b0d9ffafd"
+  ],
+  "eventname_733.png": [
+    "Ver97_town1.cpk",
+    "1af5e2010709c4ae",
+    "0c1b54acc915077a"
+  ],
+  "eventname_737.png": [
+    "Ver97_town1.cpk",
+    "125579f64af37557",
+    "7f6e86fb3ce64fb2"
+  ],
+  "eventname_746.png": [
+    "Ver97_town1.cpk",
+    "240807fe8464009a",
+    "6dd564b1418ac6f3"
+  ],
+  "eventname_750.png": [
+    "Ver97_town1.cpk",
+    "fe7d56208387dff3",
+    "a61e2f8a966c22fb"
+  ],
+  "eventname_755.png": [
+    "Ver97_town1.cpk",
+    "947fa32bfc1446d2",
+    "f67b82742dc2aea7"
+  ],
+  "eventname_760.png": [
+    "Ver97_town1.cpk",
+    "f756113cc8c0e541",
+    "95908f00d7e6ff63"
+  ],
+  "eventname_765.png": [
+    "Ver97_town1.cpk",
+    "2ba02b4f05d7be4e",
+    "3b8d46da5a82f1e7"
+  ],
+  "eventname_770.png": [
+    "Ver97_town1.cpk",
+    "5c033fb4e22b6a51",
+    "69b9645bc34dd9e7"
+  ],
+  "eventname_775.png": [
+    "Ver97_town1.cpk",
+    "687dda880b7042f5",
+    "841385e583b445ad"
+  ],
+  "eventname_780.png": [
+    "Ver97_town1.cpk",
+    "2beeb2b2e338df74",
+    "3b765e62802fa3a8"
+  ],
+  "eventname_785.png": [
+    "Ver97_town1.cpk",
+    "37f3f1a3cf3bfb0f",
+    "ad35bf042d22e601"
+  ],
+  "eventname_791.png": [
+    "Ver97_town1.cpk",
+    "d66c6564c79e0963",
+    "0a82dc9e9005290f"
+  ],
+  "eventname_796.png": [
+    "Ver97_town1.cpk",
+    "27274e7c092241c7",
+    "a04dbddb4daec31f"
+  ],
+  "eventname_801.png": [
+    "Ver97_town1.cpk",
+    "aea91ac5edf53be0",
+    "806f472f5d9bf08a"
+  ],
+  "eventname_806.png": [
+    "Ver97_town1.cpk",
+    "97d44571ff07af71",
+    "d6bb11c5595e3262"
+  ],
+  "eventname_812.png": [
+    "Ver97_town1.cpk",
+    "f1e0095b3d1f7c5f",
+    "f08eedf0b37efd44"
+  ],
+  "eventname_817.png": [
+    "Ver97_town1.cpk",
+    "7d9d3d34cb79a276",
+    "588bbc1900d475f6"
+  ],
+  "eventname_823.png": [
+    "Ver97_town1.cpk",
+    "e51c2eecf5ff4b62",
+    "bb6d93a6e7f5af14"
+  ],
+  "eventname_828.png": [
+    "Ver97_town1.cpk",
+    "5156cc6441620b3c",
+    "404e385798c1c627"
+  ],
+  "eventname_833.png": [
+    "Ver97_town1.cpk",
+    "b5980feb18af5d98",
+    "1f74c167e8f362cf"
+  ],
+  "eventname_838.png": [
+    "Ver97_town1.cpk",
+    "fc5f34490c1fa088",
+    "7b496878f3f97981"
+  ],
+  "eventname_845.png": [
+    "Ver97_town1.cpk",
+    "fe30165fe84cc092",
+    "5d812b4f89a88d24"
+  ],
+  "eventname_849.png": [
+    "Ver97_town1.cpk",
+    "cdfd5e68e5218fa7",
+    "3ea63d48c8400a2b"
+  ],
+  "eventname_851.png": [
+    "Ver97_town1.cpk",
+    "375ba2c4002cd1ca",
+    "ae73c365b5a5a14b"
+  ],
+  "eventname_855.png": [
+    "Ver97_town1.cpk",
+    "5bac3bea8acf044a",
+    "633e965142dc68e7"
+  ],
+  "eventname_861.png": [
+    "Ver97_town1.cpk",
+    "291e7105f28aca2a",
+    "ce1009cc23e5f0e9"
+  ],
+  "eventname_878.png": [
+    "Ver97_town1.cpk",
+    "6d5797c6f8e33957",
+    "30aff40f74db710f"
+  ],
+  "explore_banner_1.png": [
+    "Ver26_spdungeon2.cpk",
+    "da8ccab04b1e180e",
+    "e1969b42655079cc"
+  ],
+  "explore_banner_10.png": [
+    "Ver26_spdungeon2.cpk",
+    "74b027ad26a730e1",
+    "eff1ecb24a17acf9"
+  ],
+  "explore_banner_2.png": [
+    "Ver26_spdungeon2.cpk",
+    "90f45be3016a5222",
+    "0862cb4b6a66886b"
+  ],
+  "explore_banner_3.png": [
+    "Ver26_spdungeon2.cpk",
+    "dc67cc6439d89b03",
+    "008c199998d9db41"
+  ],
+  "explore_banner_4.png": [
+    "Ver26_spdungeon2.cpk",
+    "4e60708ad4ae1312",
+    "1a0c84fdb10a90c7"
+  ],
+  "explore_banner_5.png": [
+    "Ver26_spdungeon2.cpk",
+    "453c24e350dce7ce",
+    "61e172ff9bf3d5f2"
+  ],
+  "explore_banner_6.png": [
+    "Ver26_spdungeon2.cpk",
+    "8e3721e10db62465",
+    "6fe35e1778f4a521"
+  ],
+  "explore_banner_7.png": [
+    "Ver26_spdungeon2.cpk",
+    "d8b7eb06e44f8606",
+    "cc2d0f364634880c"
+  ],
+  "explore_banner_8.png": [
+    "Ver26_spdungeon2.cpk",
+    "aac1ab1085d39472",
+    "942398be3ae187ca"
+  ],
+  "explore_banner_9.png": [
+    "Ver26_spdungeon2.cpk",
+    "605b7e03a25a87a5",
+    "80c0240b57dfe384"
+  ],
+  "gacha_bg_r_ticket160.png": [
+    "Ver58_gacha1.cpk",
+    "e84585173801d74a",
+    "7ee9fe81171cd16e"
+  ],
+  "gacha_bg_r_ticket170.png": [
+    "Ver58_gacha1.cpk",
+    "e2c6b3ac25d3ff9b",
+    "de34e283bb05a539"
+  ],
+  "gacha_bg_r_ticket180.png": [
+    "Ver58_gacha1.cpk",
+    "643fbcd6c8d460dc",
+    "de627179a2e73657"
+  ],
+  "gacha_bg_r_ticket190.png": [
+    "Ver58_gacha1.cpk",
+    "03934dee5ba05024",
+    "de34e283bb05a539"
+  ],
+  "gacha_bg_r_ticket200.png": [
+    "Ver58_gacha1.cpk",
+    "bcdfdeeb0c867092",
+    "de627179a2e73657"
+  ],
+  "gacha_bg_r_ticket210.png": [
+    "Ver58_gacha1.cpk",
+    "2fe3aa2abf4edda4",
+    "cbb60ddf1ec5c227"
+  ],
+  "gacha_bg_r_ticket220.png": [
+    "Ver58_gacha1.cpk",
+    "0e3500782bbe131d",
+    "257ef478c334414c"
+  ],
+  "gacha_bg_r_ticket230.png": [
+    "Ver58_gacha1.cpk",
+    "8eb79b598db9914c",
+    "bcb56675c0842b27"
+  ],
+  "gacha_bg_r_ticket240.png": [
+    "Ver58_gacha1.cpk",
+    "cc436d46588a51a9",
+    "6fed5706b0c18cf8"
+  ],
+  "gacha_bg_r_ticket250.png": [
+    "Ver58_gacha1.cpk",
+    "1ef6ba0c29db29d6",
+    "55a0fa1aaf0fda55"
+  ],
+  "gacha_bg_r_ticket280.png": [
+    "Ver18_gacha2.cpk",
+    "8c3871f880597d35",
+    "8221877ba9601810"
+  ],
+  "gacha_bg_r_ticket290.png": [
+    "Ver18_gacha2.cpk",
+    "8dfbdea29fc285db",
+    "78ddc9aade7ea51f"
+  ],
+  "gacha_bg_r_ticket50.png": [
+    "Ver58_gacha1.cpk",
+    "770d6fbc558df1d8",
+    "68cdc97109c29351"
+  ],
+  "gacha_bg_r_ticket70.png": [
+    "Ver58_gacha1.cpk",
+    "a60689a4f78e99d6",
+    "3180648a041d43a2"
+  ],
+  "gacha_bg_r_ticket80.png": [
+    "Ver58_gacha1.cpk",
+    "449a35c5bfb211b8",
+    "f500c494cee447c2"
+  ],
+  "global_comebackquest_tuto1000_1.png": [
+    "Ver92_tuto.cpk",
+    "c5f7ae9c9958a9b2",
+    "137c7edf847e59b7"
+  ],
+  "global_comebackquest_tuto1000_2.png": [
+    "Ver92_tuto.cpk",
+    "b6a7e43ab10c003a",
+    "576c88814c45950e"
+  ],
+  "global_expd_tuto1000_1.png": [
+    "Ver92_tuto.cpk",
+    "3a70139d2c39fa9d",
+    "23e9ee5a76b5c936"
+  ],
+  "global_rewardsummon_tuto1000_1.png": [
+    "Ver92_tuto.cpk",
+    "686681ec5987a77c",
+    "85fecb81107e220a"
+  ],
+  "global_spd_bn_list_00009.png": [
+    "Ver461_spdungeon1.cpk",
+    "6f96ccf93f838ef9",
+    "6c7a1e9bf4dca99e"
+  ],
+  "global_spd_bn_list_00010.png": [
+    "Ver461_spdungeon1.cpk",
+    "53e454a79cfd8fdc",
+    "e82971f62cb2e2ed"
+  ],
+  "global_spd_bn_list_00012.png": [
+    "Ver461_spdungeon1.cpk",
+    "46fb1cb349ba70cd",
+    "63301473b79b1415"
+  ],
+  "global_spd_bn_list_00014.png": [
+    "Ver461_spdungeon1.cpk",
+    "03112d318388c862",
+    "5c0a967e303d7219"
+  ],
+  "global_spd_bn_list_00016.png": [
+    "Ver461_spdungeon1.cpk",
+    "13c917cbc0c9a335",
+    "319c6a86f2931771"
+  ],
+  "global_spd_bn_list_00017.png": [
+    "Ver461_spdungeon1.cpk",
+    "5670e528146fde00",
+    "040f5e3a623d66ed"
+  ],
+  "global_spd_bn_list_00019.png": [
+    "Ver461_spdungeon1.cpk",
+    "5a643453a0a4b35f",
+    "c89cd1043061e8ee"
+  ],
+  "global_spd_bn_list_00020.png": [
+    "Ver461_spdungeon1.cpk",
+    "0aac9a38cb5022d4",
+    "1d0cdb073ed48bce"
+  ],
+  "global_spd_bn_list_00025.png": [
+    "Ver461_spdungeon1.cpk",
+    "5e5c26119887c8ef",
+    "40fcacfc98b651af"
+  ],
+  "global_spd_bn_list_00026.png": [
+    "Ver461_spdungeon1.cpk",
+    "4696a018d6e8f300",
+    "285887d3e5092082"
+  ],
+  "global_spd_bn_list_00028.png": [
+    "Ver461_spdungeon1.cpk",
+    "e123e5908575e969",
+    "dd637c55e3aec5a5"
+  ],
+  "global_spd_bn_list_00035.png": [
+    "Ver461_spdungeon1.cpk",
+    "4cced025bd058ee1",
+    "f70738425b343e91"
+  ],
+  "global_spd_bn_list_00039.png": [
+    "Ver461_spdungeon1.cpk",
+    "49c32e199f500c40",
+    "ee3147316b63eaad"
+  ],
+  "global_spd_bn_list_00040.png": [
+    "Ver461_spdungeon1.cpk",
+    "7b932e03618204f3",
+    "614d37f84bc1e658"
+  ],
+  "global_spd_bn_list_00043.png": [
+    "Ver461_spdungeon1.cpk",
+    "bdb11a9cf9860092",
+    "3f6b3a590edd6684"
+  ],
+  "global_spd_bn_list_00044.png": [
+    "Ver461_spdungeon1.cpk",
+    "2fbbf79c6502eea5",
+    "a095b1af6d971736"
+  ],
+  "global_spd_bn_list_00055.png": [
+    "Ver461_spdungeon1.cpk",
+    "6a81ac6fd807559a",
+    "444912966d116a48"
+  ],
+  "global_spd_bn_list_00056.png": [
+    "Ver461_spdungeon1.cpk",
+    "8a623e0c2e58ef82",
+    "7b2fe389fb76ab31"
+  ],
+  "global_spd_bn_list_00058.png": [
+    "Ver461_spdungeon1.cpk",
+    "14b4b3b0a445848e",
+    "3eb6e39502a8d131"
+  ],
+  "global_spd_bn_list_00060.png": [
+    "Ver461_spdungeon1.cpk",
+    "eb10612da415d249",
+    "2554dddebb912a66"
+  ],
+  "global_spd_bn_list_00061.png": [
+    "Ver461_spdungeon1.cpk",
+    "06d58a542e7e5fe3",
+    "926f799c744c5b35"
+  ],
+  "global_spd_bn_list_00062.png": [
+    "Ver461_spdungeon1.cpk",
+    "1faf8d70a5e33aff",
+    "8dab966fd8f0d669"
+  ],
+  "global_spd_bn_list_00065.png": [
+    "Ver461_spdungeon1.cpk",
+    "8dc66f60ffff0744",
+    "0fb8c369fb23c3bb"
+  ],
+  "global_spd_bn_list_00066.png": [
+    "Ver461_spdungeon1.cpk",
+    "171f386bda130c21",
+    "29413dcaf83ef224"
+  ],
+  "global_spd_bn_list_00067.png": [
+    "Ver461_spdungeon1.cpk",
+    "0bc1bf1ab3537851",
+    "cdf627b7ac4d0c88"
+  ],
+  "global_spd_bn_list_00068.png": [
+    "Ver461_spdungeon1.cpk",
+    "09c621a93772bf0a",
+    "6d6c98299ed48aea"
+  ],
+  "global_spd_bn_list_00069.png": [
+    "Ver461_spdungeon1.cpk",
+    "3a8f459975cbaeb3",
+    "0ff33a4528f89bce"
+  ],
+  "global_spd_bn_list_00070.png": [
+    "Ver461_spdungeon1.cpk",
+    "2abea3b529f86407",
+    "b702a8bf266c8f85"
+  ],
+  "global_spd_bn_list_00071.png": [
+    "Ver461_spdungeon1.cpk",
+    "04563a299c2c84ed",
+    "20dbdae22e7ee681"
+  ],
+  "global_spd_bn_list_00072.png": [
+    "Ver461_spdungeon1.cpk",
+    "f4cab42c3a1563f2",
+    "c25a9a5f76b9933f"
+  ],
+  "global_spd_bn_list_00074.png": [
+    "Ver461_spdungeon1.cpk",
+    "800d0b4d1e6b7b6a",
+    "7c55c9a342c5d376"
+  ],
+  "global_spd_bn_list_00075.png": [
+    "Ver461_spdungeon1.cpk",
+    "0442df56ed7bf2a6",
+    "831c8c4581b49712"
+  ],
+  "global_spd_bn_list_00076.png": [
+    "Ver461_spdungeon1.cpk",
+    "27a283fd7c811a69",
+    "75b8536a6728e327"
+  ],
+  "global_spd_bn_list_00077.png": [
+    "Ver461_spdungeon1.cpk",
+    "759bedf50ad911c3",
+    "6a3ebfca59cb2f28"
+  ],
+  "global_spd_bn_list_00078.png": [
+    "Ver461_spdungeon1.cpk",
+    "c17d849478866301",
+    "b44a1a29da97de13"
+  ],
+  "global_spd_bn_list_00079.png": [
+    "Ver461_spdungeon1.cpk",
+    "fdc4d64bb7d9b40b",
+    "c99412abfd5a2b67"
+  ],
+  "global_spd_bn_list_00080.png": [
+    "Ver461_spdungeon1.cpk",
+    "1618152a700b9020",
+    "c41ea9e486de5d22"
+  ],
+  "global_spd_bn_list_00083.png": [
+    "Ver461_spdungeon1.cpk",
+    "6595c3bf00a62766",
+    "5bc9c9035fa81265"
+  ],
+  "global_spd_bn_list_00084.png": [
+    "Ver461_spdungeon1.cpk",
+    "33d65739dd723499",
+    "10e1fe49fe590f0d"
+  ],
+  "global_spd_bn_list_00085.png": [
+    "Ver461_spdungeon1.cpk",
+    "bdda4aed6d2040ab",
+    "b1eac09edd2a412c"
+  ],
+  "global_spd_bn_list_00086.png": [
+    "Ver461_spdungeon1.cpk",
+    "fae0f83e0f2c3e4d",
+    "7c1e76fe4e318cc7"
+  ],
+  "global_spd_bn_list_00087.png": [
+    "Ver461_spdungeon1.cpk",
+    "6ab2b1acd17657d5",
+    "cf2a2487a612cfa9"
+  ],
+  "global_spd_bn_list_00088.png": [
+    "Ver461_spdungeon1.cpk",
+    "841927d91fe76552",
+    "9a33919232862f99"
+  ],
+  "global_spd_bn_list_00089.png": [
+    "Ver461_spdungeon1.cpk",
+    "3f09ad5e0ecef9a1",
+    "0ac8d7469279238e"
+  ],
+  "global_spd_bn_list_00090.png": [
+    "Ver461_spdungeon1.cpk",
+    "3e4d85f4a83547ab",
+    "3e5fc46e9df91d76"
+  ],
+  "limit_00000.png": [
+    "Ver3_item1_tutorial.cpk",
+    "e11765f9f3a74d0b",
+    "0fed3a849df5ba3c"
+  ],
+  "map_icon_78009.png": [
+    "Ver1_area1.cpk",
+    "6f988e5e1a76a4c6",
+    "7f03d54109243ba9"
+  ],
+  "map_icon_78010.png": [
+    "Ver1_area1.cpk",
+    "1289e968519c446a",
+    "d005854c0a3bf00b"
+  ],
+  "map_icon_78011.png": [
+    "Ver1_area1.cpk",
+    "1024cddf1ca8d2aa",
+    "230846d00a1b6fbc"
+  ],
+  "map_icon_78012.png": [
+    "Ver1_area1.cpk",
+    "6e8128c9b6a73734",
+    "8800a51c8cd0e54a"
+  ],
+  "map_icon_78013.png": [
+    "Ver1_area1.cpk",
+    "846ee09f89b5395f",
+    "7d94c232070ce41a"
+  ],
+  "map_icon_78014.png": [
+    "Ver1_area1.cpk",
+    "faf526419cbfc894",
+    "a1f556d1056632df"
+  ],
+  "map_icon_78015.png": [
+    "Ver1_area1.cpk",
+    "1cb6e361296f823b",
+    "64b4ab667e340bc8"
+  ],
+  "map_icon_78016.png": [
+    "Ver1_area1.cpk",
+    "542ae500018c2c17",
+    "cbac59fe4f55ba3a"
+  ],
+  "map_storyevent_21_portrait_title_01.png": [
+    "Ver5_effectResource2.cpk",
+    "536dbc4df26a04c8",
+    "ce1a1448e5a03345"
+  ],
+  "map_storyevent_21_portrait_title_02.png": [
+    "Ver5_effectResource2.cpk",
+    "f35848d9953a2146",
+    "c0b56a94ec7146e3"
+  ],
+  "map_storyevent_21_portrait_title_03.png": [
+    "Ver5_effectResource2.cpk",
+    "3beb07b413a2e4df",
+    "15f19f898d20634b"
+  ],
+  "memory_plate_chapter_1_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "00f279bbbb0029e5",
+    "9102111eb5ccb610"
+  ],
+  "memory_plate_chapter_1_10.png": [
+    "Ver461_spdungeon1.cpk",
+    "19af53746d0ec61a",
+    "766db9740044a260"
+  ],
+  "memory_plate_chapter_1_11.png": [
+    "Ver461_spdungeon1.cpk",
+    "8274a7b61da7c8bd",
+    "4ee13982889b2042"
+  ],
+  "memory_plate_chapter_1_2.png": [
+    "Ver461_spdungeon1.cpk",
+    "166b546db8b29795",
+    "3a99eea3f4b3a19f"
+  ],
+  "memory_plate_chapter_1_3.png": [
+    "Ver461_spdungeon1.cpk",
+    "599720e2c0f94a9d",
+    "0d26603f0aae6596"
+  ],
+  "memory_plate_chapter_1_4.png": [
+    "Ver461_spdungeon1.cpk",
+    "7af2a2ae7a7b8cdc",
+    "4b42b362ef74b747"
+  ],
+  "memory_plate_chapter_1_5.png": [
+    "Ver461_spdungeon1.cpk",
+    "92b4b9bc828e80bf",
+    "a0c5e32b81c786f4"
+  ],
+  "memory_plate_chapter_1_6.png": [
+    "Ver461_spdungeon1.cpk",
+    "b67b08ab1d59de60",
+    "b89b8f65637d5586"
+  ],
+  "memory_plate_chapter_1_7.png": [
+    "Ver461_spdungeon1.cpk",
+    "d7334b1d0450dcc2",
+    "1706c37f656fa955"
+  ],
+  "memory_plate_chapter_1_8.png": [
+    "Ver461_spdungeon1.cpk",
+    "be352739444f13ec",
+    "8b5b19a19ffe0341"
+  ],
+  "memory_plate_chapter_1_9.png": [
+    "Ver461_spdungeon1.cpk",
+    "1d09cc903aa706fb",
+    "e91f6318bbe1e391"
+  ],
+  "memory_plate_chapter_2_10_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "079e2bc402cc438a",
+    "4f6038a3f87a0aa6"
+  ],
+  "memory_plate_chapter_2_1_1.png": [
+    "Ver26_spdungeon2.cpk",
+    "f1efabad598815a2",
+    "3c1ca54a4526ef92"
+  ],
+  "memory_plate_chapter_2_1_2.png": [
+    "Ver26_spdungeon2.cpk",
+    "fbcc04c9fed5e924",
+    "d77e90b830977acc"
+  ],
+  "memory_plate_chapter_2_1_3.png": [
+    "Ver26_spdungeon2.cpk",
+    "53992bb54c0a333d",
+    "9619d05b27f1098d"
+  ],
+  "memory_plate_chapter_2_2_1.png": [
+    "Ver26_spdungeon2.cpk",
+    "4b8b2e3544bbd574",
+    "574281dc27fcc31d"
+  ],
+  "memory_plate_chapter_2_2_2.png": [
+    "Ver26_spdungeon2.cpk",
+    "5e57245a4e76bea3",
+    "39ebc41b977b219f"
+  ],
+  "memory_plate_chapter_2_3_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "ee8688b662394f6c",
+    "a0570a9b1b58c258"
+  ],
+  "memory_plate_chapter_2_3_2.png": [
+    "Ver461_spdungeon1.cpk",
+    "0475675948b7b37b",
+    "2a43e80558ef9de4"
+  ],
+  "memory_plate_chapter_2_3_3.png": [
+    "Ver461_spdungeon1.cpk",
+    "546ba1d13371232a",
+    "8b92996bd42a36f1"
+  ],
+  "memory_plate_chapter_2_4_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "019fb09a857e8302",
+    "07dcd05e41cc8a1a"
+  ],
+  "memory_plate_chapter_2_4_2.png": [
+    "Ver461_spdungeon1.cpk",
+    "307cde151fd1c5b3",
+    "1c930116cd671a17"
+  ],
+  "memory_plate_chapter_2_4_3.png": [
+    "Ver461_spdungeon1.cpk",
+    "1ed08996cd699dd2",
+    "0d1bcea7333334ee"
+  ],
+  "memory_plate_chapter_2_5_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "a88c4662fa217e9b",
+    "01d022c7f3a9fccc"
+  ],
+  "memory_plate_chapter_2_5_2.png": [
+    "Ver461_spdungeon1.cpk",
+    "0c06bf7138ac170e",
+    "382443edabaeaff5"
+  ],
+  "memory_plate_chapter_2_6_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "83f16b5ad1f61ae8",
+    "62936bec703a0cf0"
+  ],
+  "memory_plate_chapter_2_6_2.png": [
+    "Ver461_spdungeon1.cpk",
+    "6f5672a554c0238f",
+    "acf9d899f95e70b1"
+  ],
+  "memory_plate_chapter_2_6_3.png": [
+    "Ver461_spdungeon1.cpk",
+    "3a4f4bb099c980da",
+    "c344f0e85023ecac"
+  ],
+  "memory_plate_chapter_2_7_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "17ddcabb8ce72afd",
+    "ec7df476c5ad841a"
+  ],
+  "memory_plate_chapter_2_7_2.png": [
+    "Ver461_spdungeon1.cpk",
+    "d5a459535cf09068",
+    "50331a28c32b7570"
+  ],
+  "memory_plate_chapter_2_8_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "6e1986f1e9372f02",
+    "e9eeeaac20f684ba"
+  ],
+  "memory_plate_chapter_2_8_2.png": [
+    "Ver461_spdungeon1.cpk",
+    "d1a6574805d55550",
+    "3562cc294dafe8fb"
+  ],
+  "memory_plate_chapter_2_9_1.png": [
+    "Ver461_spdungeon1.cpk",
+    "2de0dcff226d2627",
+    "836712c993ee3d9b"
+  ],
+  "memory_plate_chapter_2_9_2.png": [
+    "Ver461_spdungeon1.cpk",
+    "7391fcb178ec5bab",
+    "401af2614d471672"
+  ],
+  "rb_bn_event.png": [
+    "Ver328_banner1.cpk",
+    "31595fe78068ea22",
+    "c59a094d045312ea"
+  ],
+  "rb_bn_weekly.png": [
+    "Ver328_banner1.cpk",
+    "22e376cb4b3960bb",
+    "84aa83e1732e4981"
+  ],
+  "spd_20160824_bn_list_ff14.png": [
+    "Ver461_spdungeon1.cpk",
+    "0a076886a04e1c9a",
+    "b0201eb535928f20"
+  ],
+  "spd_20160912_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "ee0cd450754b81d2",
+    "c4a14c01ace734fa"
+  ],
+  "spd_20161013_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "0891be39f3a3e0f6",
+    "358f685ca27a01e2"
+  ],
+  "spd_20161021_bn_list_ff11.png": [
+    "Ver461_spdungeon1.cpk",
+    "0733db190fcbc0d5",
+    "625afddf1d0a7e0d"
+  ],
+  "spd_20161021_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "273e7f7cb83feee8",
+    "91b552c3fa6428ab"
+  ],
+  "spd_20161021_bn_list_ffbe_01.png": [
+    "Ver461_spdungeon1.cpk",
+    "b7870ce1a0857ec7",
+    "32387b8caee4bc14"
+  ],
+  "spd_20161021_bn_list_ffbe_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "8478d7ab514c87ff",
+    "b2f8b91fc15a2599"
+  ],
+  "spd_20161021_bn_list_ffbe_03.png": [
+    "Ver461_spdungeon1.cpk",
+    "c9eb7cd871c03bb7",
+    "d85d0e1bc2063702"
+  ],
+  "spd_20161022_bn_list_treasurehouse.png": [
+    "Ver461_spdungeon1.cpk",
+    "38d11c8c6b534d26",
+    "65d3f030b5ef26e5"
+  ],
+  "spd_20161111_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "cf54dbd99e2938d5",
+    "5aaa3b529c8fde46"
+  ],
+  "spd_20161209_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "e5731f122d95cf72",
+    "b7c9669e14539127"
+  ],
+  "spd_20170111_bn_list_ffbe_01.png": [
+    "Ver461_spdungeon1.cpk",
+    "7873db42e6b85868",
+    "aa231ce3d670fe1b"
+  ],
+  "spd_20170111_bn_list_ffbe_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "c787d42fcb35cc52",
+    "5a0993d65697e7f2"
+  ],
+  "spd_20170111_bn_list_ffbe_03.png": [
+    "Ver461_spdungeon1.cpk",
+    "e36597d48bd305f6",
+    "50e5b7b34193e825"
+  ],
+  "spd_20170111_bn_list_ffbe_04.png": [
+    "Ver461_spdungeon1.cpk",
+    "4f6ad4eb6d26cb51",
+    "06c752b8f7616ae2"
+  ],
+  "spd_20170215_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "7f0df63448222b8a",
+    "ba23fe0c20dc6927"
+  ],
+  "spd_20170220_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "3e9491d2627b69ef",
+    "b7ce2dff2618afd4"
+  ],
+  "spd_20170310_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "3c739faa3a356677",
+    "046b5e49c2534679"
+  ],
+  "spd_20170411_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "5872a05dd0261ccc",
+    "26a3ccc6920cdb76"
+  ],
+  "spd_20170411_bn_list_lasswell.png": [
+    "Ver461_spdungeon1.cpk",
+    "74411ab8f5b2de47",
+    "64329c793dc730d4"
+  ],
+  "spd_20170511_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "cc8c04962d696435",
+    "2bc3fe9ac7aec1b1"
+  ],
+  "spd_20170612_bn_list_12quest.png": [
+    "Ver26_spdungeon2.cpk",
+    "f0e7cfbd10759fb8",
+    "f1142dd31ea90e7e"
+  ],
+  "spd_20170612_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "145f0e6821fce319",
+    "ee2dceb7534b8b09"
+  ],
+  "spd_20170711_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "01385f4c08615c64",
+    "03311d2f51763eff"
+  ],
+  "spd_20170810_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "04c1b1d23c5ff338",
+    "9704cb8a632c6e83"
+  ],
+  "spd_20170912_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "400da716cea0057d",
+    "88ec1b9f4ef80be3"
+  ],
+  "spd_20171001_bn_list_chara_01.png": [
+    "Ver461_spdungeon1.cpk",
+    "6f7930f047a510ce",
+    "06ce5542416a2439"
+  ],
+  "spd_20171001_bn_list_chara_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "1858716eb08c1bcf",
+    "fc455821d6e113c4"
+  ],
+  "spd_20171001_bn_list_chara_03.png": [
+    "Ver461_spdungeon1.cpk",
+    "476e7a421b79a496",
+    "6fb02401b31f66bb"
+  ],
+  "spd_20171001_bn_list_chara_04.png": [
+    "Ver461_spdungeon1.cpk",
+    "3013973c7a11fce0",
+    "036d6d2ff1278486"
+  ],
+  "spd_20171001_bn_list_chara_05.png": [
+    "Ver461_spdungeon1.cpk",
+    "533856d2bed21167",
+    "cf8bbdfe208e10d3"
+  ],
+  "spd_20171001_bn_list_chara_06.png": [
+    "Ver461_spdungeon1.cpk",
+    "21bb402d9f3a2441",
+    "ca53baa067e5a91c"
+  ],
+  "spd_20171001_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "abae99efaeb8f455",
+    "07cc1b136f26789d"
+  ],
+  "spd_20171010_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "91c9c3d52219f3e2",
+    "9bc2cd562e86be04"
+  ],
+  "spd_20171110_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "140807ce3a929675",
+    "fcd466b1e4813b15"
+  ],
+  "spd_20171211_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "ff9301c4be2e09a1",
+    "3c2e6d230e90cc82"
+  ],
+  "spd_20171220_bn_list_contest.png": [
+    "Ver461_spdungeon1.cpk",
+    "04bbf440d506d08d",
+    "075380450353b431"
+  ],
+  "spd_20171225_bn_list_contest.png": [
+    "Ver461_spdungeon1.cpk",
+    "1e3a8ec3a23c75cd",
+    "b6e804e0e600fee3"
+  ],
+  "spd_20180111_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "779ec8dc6cead9cc",
+    "39fe6cb11e72c62d"
+  ],
+  "spd_20180209_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "43d9aa49dd0e2346",
+    "58c2f6792bdcc14e"
+  ],
+  "spd_20180219_bn_list_seiken.png": [
+    "Ver461_spdungeon1.cpk",
+    "fb1ba8dd503b8aa8",
+    "d287c735b21edf55"
+  ],
+  "spd_20180219_bn_list_seiken_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "2532dd0482721d5b",
+    "4b3adcd071094fd7"
+  ],
+  "spd_20180309_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "a06651cc345e0c4a",
+    "bdba37c3c01b31e7"
+  ],
+  "spd_20180330_bn_list_tizu.png": [
+    "Ver461_spdungeon1.cpk",
+    "29680da14c64baaf",
+    "b583d8d0f41fc471"
+  ],
+  "spd_20180410_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "3cc39315e371ae06",
+    "11be3cc76ae39b7e"
+  ],
+  "spd_20180410_bn_list_wp.png": [
+    "Ver26_spdungeon2.cpk",
+    "9c12625aa082e24b",
+    "95e82203cf8aaf4b"
+  ],
+  "spd_20180510_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "2629496f2b80d735",
+    "29b76e94dd343430"
+  ],
+  "spd_20180611_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "f5e716c1f9a14b69",
+    "7461f7b6e7f1aff5"
+  ],
+  "spd_20180620_bn_list_orders.png": [
+    "Ver461_spdungeon1.cpk",
+    "2d691fd342bb9611",
+    "1ccb55750e2f3103"
+  ],
+  "spd_20180620_bn_list_orders_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "c8dd5b5d3b3efc33",
+    "897ee0db9a0f21aa"
+  ],
+  "spd_20180710_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "6434e2e957de3220",
+    "e90a74c3a498d902"
+  ],
+  "spd_20180720_bn_list_octopath.png": [
+    "Ver461_spdungeon1.cpk",
+    "853ea53a97b3cf79",
+    "824e66184332bdf3"
+  ],
+  "spd_20180720_bn_list_octopath_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "7c15ceb9e20b1812",
+    "2b9f406bbccd5f9e"
+  ],
+  "spd_20180810_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "b4f27655de82f721",
+    "99fbda7a92832c26"
+  ],
+  "spd_20180920_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "c5a671b5e1466b2c",
+    "f6435357d13c594b"
+  ],
+  "spd_20180928_bn_list_chara_07.png": [
+    "Ver461_spdungeon1.cpk",
+    "6e4589e79311edb7",
+    "539c7c9cd8e4f335"
+  ],
+  "spd_20180928_bn_list_chara_08.png": [
+    "Ver461_spdungeon1.cpk",
+    "a4290bdf3ca44910",
+    "089aa52b5c13761a"
+  ],
+  "spd_20180928_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "9f43e7b03949e4dd",
+    "fb0bf81c7ac33a78"
+  ],
+  "spd_20181010_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "6b9207cbe50ee9cf",
+    "3c00c0e26f787f93"
+  ],
+  "spd_20181023_bn_list_goldbomb.png": [
+    "Ver461_spdungeon1.cpk",
+    "3e23164e26c5e3ec",
+    "556b957cbdab1873"
+  ],
+  "spd_20181023_bn_list_goldbomb_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "f0ba9163bd951347",
+    "663c92ae1f20fb6a"
+  ],
+  "spd_20181112_bn_list_ffbe.png": [
+    "Ver461_spdungeon1.cpk",
+    "4ea2096058fdc517",
+    "dfa423a76d9a75c9"
+  ],
+  "spd_20181120_bn_list_dqxisraid2.png": [
+    "Ver461_spdungeon1.cpk",
+    "2d093ac4536a2dc7",
+    "ab466cb2c3b3193e"
+  ],
+  "spd_20181120_bn_list_ff5_01.png": [
+    "Ver461_spdungeon1.cpk",
+    "85f554711de3fd9f",
+    "9f139472d4fbc34c"
+  ],
+  "spd_20181120_bn_list_ff5_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "210575f6ab3b911a",
+    "b34d1c49e6df4b18"
+  ],
+  "spd_20181120_bn_list_tower.png": [
+    "Ver461_spdungeon1.cpk",
+    "78dbcd5ceaaf4485",
+    "732a9dd3db0a37d9"
+  ],
+  "spd_20181211_bn_list_fanfan.png": [
+    "Ver461_spdungeon1.cpk",
+    "d93a73db7d0b6159",
+    "f8f580c029c6c463"
+  ],
+  "spd_20181211_bn_top_memory.png": [
+    "Ver461_spdungeon1.cpk",
+    "c3715ffc6dff6626",
+    "5946d7d04d7912b1"
+  ],
+  "spd_20190121_bn_list_ff6.png": [
+    "Ver461_spdungeon1.cpk",
+    "96d06535fa68307c",
+    "1f10d5fcb2901188"
+  ],
+  "spd_20190121_bn_list_ff6_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "4ec72b136333832c",
+    "776d06ad5627af89"
+  ],
+  "spd_20190131_ff2_bn_list.png": [
+    "Ver461_spdungeon1.cpk",
+    "3774236a74c79f01",
+    "8f643928120c87a5"
+  ],
+  "spd_20190131_ff2_bn_list_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "ccfca3ae4ff9b28b",
+    "8c32eef5c980fc19"
+  ],
+  "spd_20190311_bn_list_fes2.png": [
+    "Ver461_spdungeon1.cpk",
+    "fbc01abf68d26ff9",
+    "d8e5abb1918e7859"
+  ],
+  "spd_20190807_bn_list_kh.png": [
+    "Ver461_spdungeon1.cpk",
+    "c6fad26e92de5a02",
+    "3725e81c39d82211"
+  ],
+  "spd_20190823_bn_list_kh_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "895597f63cdc44fa",
+    "577bc411c2ca36a1"
+  ],
+  "spd_bn_list_00001.png": [
+    "Ver461_spdungeon1.cpk",
+    "d1162439314244ea",
+    "9561d4154cae5354"
+  ],
+  "spd_bn_list_00002.png": [
+    "Ver461_spdungeon1.cpk",
+    "fa2ddc200d5cba33",
+    "86742a4388b36d0c"
+  ],
+  "spd_bn_list_00003.png": [
+    "Ver461_spdungeon1.cpk",
+    "4c737560d21f3289",
+    "4ed13e3926c1f4ef"
+  ],
+  "spd_bn_list_00004.png": [
+    "Ver461_spdungeon1.cpk",
+    "c18cd6b6a29e72d8",
+    "c758bded6ca0457e"
+  ],
+  "spd_bn_list_00005.png": [
+    "Ver461_spdungeon1.cpk",
+    "b1784f1d2cfdca94",
+    "5b20afc5358895b6"
+  ],
+  "spd_bn_list_00006.png": [
+    "Ver461_spdungeon1.cpk",
+    "45e8693fb5e437b2",
+    "977d6b788dd12e93"
+  ],
+  "spd_bn_list_00006_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "f5fc6350bfbf25b3",
+    "4a4ae9f7b6d18ed8"
+  ],
+  "spd_bn_list_00008.png": [
+    "Ver461_spdungeon1.cpk",
+    "6c1a72973bf4f5e2",
+    "fe4a9c6cd2b78d45"
+  ],
+  "spd_bn_list_00009.png": [
+    "Ver461_spdungeon1.cpk",
+    "0d70d5beafce47da",
+    "f94873ac68fa0e04"
+  ],
+  "spd_bn_list_00009_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "8c7c695ba59f4eec",
+    "384e97162e926e33"
+  ],
+  "spd_bn_list_00010.png": [
+    "Ver461_spdungeon1.cpk",
+    "8377d5a3fa316d35",
+    "3da7ed908211b29d"
+  ],
+  "spd_bn_list_00011.png": [
+    "Ver461_spdungeon1.cpk",
+    "256af683efd13895",
+    "067f5137a89fa977"
+  ],
+  "spd_bn_list_00012.png": [
+    "Ver461_spdungeon1.cpk",
+    "c1726eb9d9a23328",
+    "79b0d8fe73b8b424"
+  ],
+  "spd_bn_list_00012_02.png": [
+    "Ver461_spdungeon1.cpk",
+    "0911567d7092e560",
+    "5961332ccc14fda8"
+  ],
+  "spd_bn_list_00013.png": [
+    "Ver461_spdungeon1.cpk",
+    "bc208b4d4b0aee77",
+    "de870195547827b6"
+  ],
+  "spd_bn_list_bahamut.png": [
+    "Ver461_spdungeon1.cpk",
+    "aa6080af8d353996",
+    "32be0f801a3168c9"
+  ],
+  "spd_bn_list_reward_series_fanfestaticket.png": [
+    "Ver21_spdreward1.cpk",
+    "6360f415d7a2f7a3",
+    "467824bc2908a285"
+  ],
+  "spd_bn_list_reward_workshop.png": [
+    "Ver21_spdreward1.cpk",
+    "33dff9c678a8bbf1",
+    "c56f539650e0ee8e"
+  ],
+  "spd_bn_top_00001.png": [
+    "Ver461_spdungeon1.cpk",
+    "bfa48d7503f06df9",
+    "c26200e68f003a68"
+  ],
+  "spd_bn_top_00002.png": [
+    "Ver461_spdungeon1.cpk",
+    "d17e241b41f944ad",
+    "4674c89f98f4d3f7"
+  ],
+  "spd_bn_top_00003.png": [
+    "Ver461_spdungeon1.cpk",
+    "eff7dc06a4d8a7f2",
+    "da00b13f0eb99376"
+  ],
+  "spd_bn_top_00004.png": [
+    "Ver461_spdungeon1.cpk",
+    "f463acc026e7ce84",
+    "200dc04460b5e990"
+  ],
+  "tex_storyevent04_text.png": [
+    "Ver3_effectResource1.cpk",
+    "d32a6b44f00bbd40",
+    "f0248d824fc026e3"
+  ],
+  "tex_text_vp_aluze_01.png": [
+    "Ver3_effectResource1.cpk",
+    "cd7a5212880ab55e",
+    "0df3846536f8757b"
+  ],
+  "tex_text_vp_frey_01.png": [
+    "Ver3_effectResource1.cpk",
+    "f49ad018d91f9654",
+    "cd9b3f7e51fbb9d8"
+  ],
+  "tex_text_vp_geraldo_01.png": [
+    "Ver3_effectResource1.cpk",
+    "39589c3ea2794a72",
+    "6987a7965f154f10"
+  ],
+  "tex_text_vp_lenneth_01.png": [
+    "Ver3_effectResource1.cpk",
+    "6f28158856299aa5",
+    "0bce60325d587270"
+  ],
+  "tex_text_vp_lucio_01.png": [
+    "Ver3_effectResource1.cpk",
+    "0adb659e05dfdb05",
+    "586c4d75eb7990da"
+  ],
+  "touchscreen.png": [
+    "Ver9_gachaeffect1_tutorial.cpk",
+    "99538173355c406c",
+    "fd6303cf5de0e7b5"
+  ],
+  "touchscreen_orange.png": [
+    "Ver9_gachaeffect1_tutorial.cpk",
+    "764e32876a2b72e9",
+    "7ade5b048e164299"
+  ],
+  "townname_1101.png": [
+    "Ver97_town1.cpk",
+    "72d797a390bb9168",
+    "259dae91ed8c9042"
+  ],
+  "townname_1102.png": [
+    "Ver97_town1.cpk",
+    "3b0a1a281efaf35f",
+    "022c4d3e57bf65f4"
+  ],
+  "townname_1103.png": [
+    "Ver97_town1.cpk",
+    "cc2e72d43f57ce50",
+    "53db42432c6c2a30"
+  ],
+  "townname_1104.png": [
+    "Ver97_town1.cpk",
+    "8abf6d709815c57a",
+    "6ac228927a89782e"
+  ],
+  "townname_1201.png": [
+    "Ver97_town1.cpk",
+    "2f46de54c0714218",
+    "4f4874702d53beaa"
+  ],
+  "townname_1202.png": [
+    "Ver97_town1.cpk",
+    "52c18e5e8c3722bb",
+    "fa55a700b42f8206"
+  ],
+  "townname_1203.png": [
+    "Ver97_town1.cpk",
+    "f3845a792615b1a1",
+    "b4b9a64c88e87f4d"
+  ],
+  "townname_1204.png": [
+    "Ver97_town1.cpk",
+    "e5427d237614c453",
+    "6d7c1a2dd72c934f"
+  ],
+  "townname_12101.png": [
+    "Ver97_town1.cpk",
+    "6bec72ae52eedd35",
+    "9ec00e35fc29b56e"
+  ],
+  "townname_12103.png": [
+    "Ver97_town1.cpk",
+    "95e74b14e9f5fc86",
+    "b76dc35b27d104e6"
+  ],
+  "townname_12104.png": [
+    "Ver97_town1.cpk",
+    "bdf9080f5bbc74dd",
+    "cb02f964c905a555"
+  ],
+  "townname_1301.png": [
+    "Ver97_town1.cpk",
+    "574ff4aa2e03849c",
+    "32bc06cda07d4811"
+  ],
+  "townname_1302.png": [
+    "Ver97_town1.cpk",
+    "d20f9742ba4e8246",
+    "0b4fadeda75bc99f"
+  ],
+  "townname_13101.png": [
+    "Ver97_town1.cpk",
+    "664c14ed0c7c8844",
+    "babfef426aaa0281"
+  ],
+  "townname_13102.png": [
+    "Ver97_town1.cpk",
+    "a69a65420cb8f4dc",
+    "023e4bf5f3c88f3a"
+  ],
+  "townname_13104.png": [
+    "Ver97_town1.cpk",
+    "bbafdfb0584067b0",
+    "a229ab4c6362fff9"
+  ],
+  "townname_14101.png": [
+    "Ver97_town1.cpk",
+    "74b75e4899289efd",
+    "28da7c2792e78d6e"
+  ],
+  "townname_14102.png": [
+    "Ver97_town1.cpk",
+    "371a2e7d18d884ea",
+    "2cb1b3d006c180a0"
+  ],
+  "townname_14103.png": [
+    "Ver97_town1.cpk",
+    "ae7e28c8c103ec2a",
+    "d745a5ce397e9ad3"
+  ],
+  "townname_14104.png": [
+    "Ver97_town1.cpk",
+    "d3ac919ea6df06f1",
+    "382eb8017c7b0634"
+  ],
+  "townname_14105.png": [
+    "Ver97_town1.cpk",
+    "d4cea8b0198d0227",
+    "1ea36b14fbcfee43"
+  ],
+  "townname_14301.png": [
+    "Ver97_town1.cpk",
+    "88a1f317162dd1d4",
+    "2d949ffe17e0aa44"
+  ],
+  "townname_15101.png": [
+    "Ver97_town1.cpk",
+    "1838e5b97fda6cfd",
+    "21954a77c1147959"
+  ],
+  "townname_15103.png": [
+    "Ver97_town1.cpk",
+    "8249c8d9311264ad",
+    "99958a2d3042d9a1"
+  ],
+  "townname_15104.png": [
+    "Ver97_town1.cpk",
+    "7a48a13d3127b99f",
+    "68e4742e05620185"
+  ],
+  "townname_15201.png": [
+    "Ver97_town1.cpk",
+    "28f74a12145c72cb",
+    "e1092537e580371d"
+  ],
+  "townname_16101.png": [
+    "Ver97_town1.cpk",
+    "dbb2db585fdc36ac",
+    "2ca69381e5a71d5c"
+  ],
+  "townname_16201.png": [
+    "Ver97_town1.cpk",
+    "e66f1c7424b4b106",
+    "1ac3c150591c86a0"
+  ],
+  "townname_17101.png": [
+    "Ver97_town1.cpk",
+    "53327cf37d321538",
+    "4a86355799d9f963"
+  ],
+  "townname_17103.png": [
+    "Ver97_town1.cpk",
+    "cb0f759905501039",
+    "fc7d054f5238fc7a"
+  ],
+  "townname_2101.png": [
+    "Ver97_town1.cpk",
+    "51616df3ad87322d",
+    "d52d3360ed193cab"
+  ],
+  "townname_2102.png": [
+    "Ver97_town1.cpk",
+    "2f4cf9fc6f0e5790",
+    "99d4f46cfdb96b03"
+  ],
+  "townname_2201.png": [
+    "Ver97_town1.cpk",
+    "e7856deca8ef6876",
+    "a6e62f8e12ef81c2"
+  ],
+  "townname_3101.png": [
+    "Ver97_town1.cpk",
+    "0d8ef3b83ebe2093",
+    "5224f402c28f08a0"
+  ],
+  "townname_3201.png": [
+    "Ver97_town1.cpk",
+    "84cd7237ab1c471c",
+    "3a426516017c14c8"
+  ],
+  "townname_4101.png": [
+    "Ver97_town1.cpk",
+    "a5f75509c318c47c",
+    "90cc253886f3798e"
+  ],
+  "townname_4201.png": [
+    "Ver97_town1.cpk",
+    "68dfc369d44d3b27",
+    "ee1ba7d4961b5226"
+  ],
+  "townname_4202.png": [
+    "Ver97_town1.cpk",
+    "6b85ae23a97c66ed",
+    "5290ed48bb234c90"
+  ],
+  "townname_5101.png": [
+    "Ver97_town1.cpk",
+    "e09c631ab501acdf",
+    "de6b3baa4696e5ba"
+  ],
+  "townname_5201.png": [
+    "Ver97_town1.cpk",
+    "02657d204e8ce1a7",
+    "c66f30fc0a85c321"
+  ],
+  "townname_6101.png": [
+    "Ver97_town1.cpk",
+    "63f1ead05100874c",
+    "331fde22c393c771"
+  ],
+  "townname_6102.png": [
+    "Ver97_town1.cpk",
+    "b2f6e13725ed4ad9",
+    "f44dd122d6ef3460"
+  ],
+  "townname_7101.png": [
+    "Ver97_town1.cpk",
+    "07f352e216fd309e",
+    "b7cb366f676062a4"
+  ],
+  "townname_8101.png": [
+    "Ver97_town1.cpk",
+    "fac28c44b8eb7110",
+    "7c6268f3d34e4e2d"
+  ],
+  "townname_9001.png": [
+    "Ver97_town1.cpk",
+    "d8a909eacddaa41d",
+    "cf6f69a5da541806"
+  ],
+  "townname_9101.png": [
+    "Ver97_town1.cpk",
+    "7eff42072725e37a",
+    "09b361a685172ec7"
+  ],
+  "trust_0000.png": [
+    "Ver13_item1.cpk",
+    "bc99e9658fe92766",
+    "887b9f763ad45214"
+  ],
+  "tuto10000_1.png": [
+    "Ver92_tuto.cpk",
+    "ff2da288f213641a",
+    "4ea9be347b1a6ed9"
+  ],
+  "tuto10000_2.png": [
+    "Ver92_tuto.cpk",
+    "9d3e6bfab177e66c",
+    "fc53ba46df166ec8"
+  ],
+  "tuto1000_1.png": [
+    "Ver22_tuto_tutorial.cpk",
+    "224e9e1137e0c3da",
+    "62cb8c99a603f7a0"
+  ],
+  "tuto1000_2.png": [
+    "Ver22_tuto_tutorial.cpk",
+    "4050da8bb4ef0201",
+    "e8f04c43b407b9a8"
+  ],
+  "tuto1000_3.png": [
+    "Ver22_tuto_tutorial.cpk",
+    "d2d6a61f9bc5adef",
+    "448037548d1de975"
+  ],
+  "tuto13000_1.png": [
+    "Ver92_tuto.cpk",
+    "1d5d0ce066f95737",
+    "91b0c3a47f213912"
+  ],
+  "tuto13000_2.png": [
+    "Ver92_tuto.cpk",
+    "d57970f69234b0bc",
+    "518557fbca86981c"
+  ],
+  "tuto14000_1.png": [
+    "Ver92_tuto.cpk",
+    "25d00f42670cfcbf",
+    "01d79dd06ff91f31"
+  ],
+  "tuto14000_2.png": [
+    "Ver92_tuto.cpk",
+    "37ade459bf9f195e",
+    "8b07d42b215af3b6"
+  ],
+  "tuto14000_3.png": [
+    "Ver92_tuto.cpk",
+    "aeaf48634ef268a1",
+    "35164896dcc74a74"
+  ],
+  "tuto16000_1.png": [
+    "Ver92_tuto.cpk",
+    "1e38c40535d8fc6c",
+    "d474487800849350"
+  ],
+  "tuto16000_2.png": [
+    "Ver92_tuto.cpk",
+    "4bd043b350065025",
+    "69f06e00ef01f2f6"
+  ],
+  "tuto16000_3.png": [
+    "Ver92_tuto.cpk",
+    "8e114a1f07b0c8a9",
+    "4e24909e27048529"
+  ],
+  "tuto17000_1.png": [
+    "Ver92_tuto.cpk",
+    "6b413775d0d135d8",
+    "14dc5d894f1e0c5a"
+  ],
+  "tuto17000_2.png": [
+    "Ver92_tuto.cpk",
+    "47e44c5e78f6b1e6",
+    "f90b17355e7729db"
+  ],
+  "tuto2000_1.png": [
+    "Ver22_tuto_tutorial.cpk",
+    "ee66d866fb4f7d55",
+    "7f4c4532b303deb4"
+  ],
+  "tuto2000_2.png": [
+    "Ver22_tuto_tutorial.cpk",
+    "5cdb57859f1e4f8e",
+    "158999c00b51f2e6"
+  ],
+  "tuto2000_3.png": [
+    "Ver22_tuto_tutorial.cpk",
+    "d6547a45e3744504",
+    "34a9ede7e498c03a"
+  ],
+  "tuto2000_4.png": [
+    "Ver22_tuto_tutorial.cpk",
+    "0b681c964be19d1f",
+    "2918dcf6fba643b6"
+  ],
+  "tuto21000_1.png": [
+    "Ver92_tuto.cpk",
+    "0a5c0f109412ee2d",
+    "ae19dba838967e7c"
+  ],
+  "tuto21000_2.png": [
+    "Ver92_tuto.cpk",
+    "eed0e473990e6e01",
+    "2a14ba6180cf0126"
+  ],
+  "tuto21000_3.png": [
+    "Ver92_tuto.cpk",
+    "26aa9eaa60e5499a",
+    "7930d207f3850383"
+  ],
+  "tuto21000_4.png": [
+    "Ver92_tuto.cpk",
+    "86199a704ab7ee1b",
+    "e0ecb6cdcdcb5868"
+  ],
+  "tuto21000_5.png": [
+    "Ver92_tuto.cpk",
+    "a07ebf78ef5eff99",
+    "4a9d0f4925575f56"
+  ],
+  "tuto21000_6.png": [
+    "Ver92_tuto.cpk",
+    "cc2d2bfb33f8a197",
+    "11957cf122c2b35f"
+  ],
+  "tuto21000_7.png": [
+    "Ver92_tuto.cpk",
+    "8b8fbfbf8bb1ef21",
+    "433de82077cf3891"
+  ],
+  "tuto22000_1.png": [
+    "Ver92_tuto.cpk",
+    "8c9c5cbe66f60bdd",
+    "d92e95ccb691b63c"
+  ],
+  "tuto22000_2.png": [
+    "Ver92_tuto.cpk",
+    "12bebbb09b3f90b3",
+    "4e44d9340594513b"
+  ],
+  "tuto22000_3.png": [
+    "Ver92_tuto.cpk",
+    "12bebbb09b3f90b3",
+    "4e44d9340594513b"
+  ],
+  "tuto24000_1.png": [
+    "Ver92_tuto.cpk",
+    "0ba4988b63a6a0c0",
+    "061943bcfc618c3a"
+  ],
+  "tuto24000_2.png": [
+    "Ver92_tuto.cpk",
+    "821fd20bb415f7b9",
+    "05cf63923bd5837a"
+  ],
+  "tuto24000_3.png": [
+    "Ver92_tuto.cpk",
+    "a3badc5f4a72ee7d",
+    "63e46f8d11a2e5de"
+  ],
+  "tuto24000_4.png": [
+    "Ver92_tuto.cpk",
+    "25dbc6c79bdaf4da",
+    "553e7c4febc09317"
+  ],
+  "tuto24000_5.png": [
+    "Ver92_tuto.cpk",
+    "dc7bded6e9ac8d7a",
+    "d109103289c55a74"
+  ],
+  "tuto24000_6.png": [
+    "Ver92_tuto.cpk",
+    "4471388ada451f3c",
+    "82849b6d87638b56"
+  ],
+  "tuto25000_1.png": [
+    "Ver92_tuto.cpk",
+    "604a77220480f5a4",
+    "8638e664f48009a3"
+  ],
+  "tuto25000_2.png": [
+    "Ver92_tuto.cpk",
+    "878fbb06e24e66f8",
+    "197b79e91ecbef24"
+  ],
+  "tuto26000_1.png": [
+    "Ver92_tuto.cpk",
+    "e1fe45a5e8356a6f",
+    "b3e11d572020832b"
+  ],
+  "tuto26000_2.png": [
+    "Ver92_tuto.cpk",
+    "2e8c5295777e9c3a",
+    "664183d641e6f74f"
+  ],
+  "tuto26000_3.png": [
+    "Ver92_tuto.cpk",
+    "86b093fe2c2db413",
+    "858729840a18a441"
+  ],
+  "tuto26000_4.png": [
+    "Ver92_tuto.cpk",
+    "442797952ace2f6d",
+    "e4e0c022a303193c"
+  ],
+  "tuto_clear_1st.png": [
+    "Ver92_tuto.cpk",
+    "350d8c4364c40d3c",
+    "2dca236ec49d778a"
+  ],
+  "tuto_episode_01.png": [
+    "Ver92_tuto.cpk",
+    "88128239a0b0bb27",
+    "1aee6f98bc35cf33"
+  ]
+}

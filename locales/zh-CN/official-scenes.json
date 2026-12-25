@@ -1,0 +1,286 @@
+{
+  "common_lang/sd/event/11/Ver23_211020101.cpk": [
+    "r54/overwrite-repair-1.zip",
+    "8209f967783c36acb4738502d4be33a9f2b62c12af27be72f587442d9ba59815"
+  ],
+  "common_lang/sd/event/SG/Ver12_90000201.cpk": [
+    "r54/data-002.zip",
+    "a6c90f96eb582a8eecdedff956a81300c08e9879bbd715bd9ec17129b2c75e3c"
+  ],
+  "common_lang/sd/event/SG/Ver12_90000202.cpk": [
+    "r54/data-002.zip",
+    "44ff4a85657320463b46c5b3280665527a24a9b023d37957da927541d9947fd7"
+  ],
+  "common_lang/sd/event/SG/Ver12_90000203.cpk": [
+    "r54/data-002.zip",
+    "01e2172ba23f5bff8fad99f76e68c1f118434af2fed0e4deaa45963e67dd72cb"
+  ],
+  "common_lang/sd/event/SG/Ver12_90000204.cpk": [
+    "r54/data-002.zip",
+    "cce2f90ded737aba9e6bc7fc2523b34eac21e6f05161adbcd1ba09e99f11ecf4"
+  ],
+  "common_lang/sd/event/SG/Ver13_90001002.cpk": [
+    "r54/content-001.zip",
+    "9422146f5fef55c4ae970ce51b7d826457ba8976d72d0c0f77e7641c998899eb"
+  ],
+  "common_lang/sd/event/SG/Ver13_90001003.cpk": [
+    "r54/content-001.zip",
+    "ca56851fb6629941ff35c9a09d28853e4ed9c44d927329b31787d85a561ab47d"
+  ],
+  "common_lang/sd/event/SG/Ver13_90001004.cpk": [
+    "r54/content-001.zip",
+    "ab670af378122f521c663fe17a0f7f57cb5e6d01f580f5a8e62d421f64c42705"
+  ],
+  "common_lang/sd/event/SG/Ver14_90001001.cpk": [
+    "r54/content-001.zip",
+    "c42cfd1b562b401b5eb225b25a8a37aa41dc6fd261d6721dd5615fe86033bd2a"
+  ],
+  "common_lang/sd/event/SG/Ver14_90001005.cpk": [
+    "r54/content-001.zip",
+    "3d4c786b085966946bfee03fd40250b06cc8a7ef4f1c99cd4344ed94a7719314"
+  ],
+  "common_lang/sd/event/SG/Ver15_90001002.cpk": [
+    "r54/content-001.zip",
+    "9422146f5fef55c4ae970ce51b7d826457ba8976d72d0c0f77e7641c998899eb"
+  ],
+  "common_lang/sd/event/SG/Ver15_90001003.cpk": [
+    "r54/content-001.zip",
+    "ca56851fb6629941ff35c9a09d28853e4ed9c44d927329b31787d85a561ab47d"
+  ],
+  "common_lang/sd/event/SG/Ver15_90001004.cpk": [
+    "r54/content-001.zip",
+    "ab670af378122f521c663fe17a0f7f57cb5e6d01f580f5a8e62d421f64c42705"
+  ],
+  "common_lang/sd/event/SG/Ver16_90001001.cpk": [
+    "r54/content-001.zip",
+    "c42cfd1b562b401b5eb225b25a8a37aa41dc6fd261d6721dd5615fe86033bd2a"
+  ],
+  "common_lang/sd/event/SG/Ver16_90001002.cpk": [
+    "r54/data-002.zip",
+    "231c1558b2d137624ffc292841495a0aa42ff444c683ef82b4bca9b1cce59457"
+  ],
+  "common_lang/sd/event/SG/Ver16_90001003.cpk": [
+    "r54/data-002.zip",
+    "ec09d823f568e73a089cfdd4de06d6d41386a8836487a16ac328af7c4aed7f51"
+  ],
+  "common_lang/sd/event/SG/Ver16_90001004.cpk": [
+    "r54/data-002.zip",
+    "0698696401cc8ae8a4456cf359c740f35c2d63e7d27faaf3a7351432ab8d3d75"
+  ],
+  "common_lang/sd/event/SG/Ver16_90001005.cpk": [
+    "r54/content-001.zip",
+    "3d4c786b085966946bfee03fd40250b06cc8a7ef4f1c99cd4344ed94a7719314"
+  ],
+  "common_lang/sd/event/SG/Ver17_90000701.cpk": [
+    "r54/data-002.zip",
+    "bd8c589fc6c539a17a6aa677f40ee18ef3e99adec666d13990b3e2397b678f41"
+  ],
+  "common_lang/sd/event/SG/Ver17_90000702.cpk": [
+    "r54/data-002.zip",
+    "53499f79330f768c5bf3ecb36cf930d047a412baef5681c8d38268e42aced5d5"
+  ],
+  "common_lang/sd/event/SG/Ver17_90000703.cpk": [
+    "r54/data-002.zip",
+    "2b3492631b10a4c2c94dbac615bbd08980efaf540afd294332129aee2de3f2d8"
+  ],
+  "common_lang/sd/event/SG/Ver17_90000704.cpk": [
+    "r54/data-002.zip",
+    "2bd3c6850036d72417c472e92bacf993893ff6b3f4b53487aef2e53fe5cbcc95"
+  ],
+  "common_lang/sd/event/SG/Ver17_90000705.cpk": [
+    "r54/data-002.zip",
+    "9bad63053839e51b2ffde7c341fbf91c32d26ea3fe95c3fd691db863132004ad"
+  ],
+  "common_lang/sd/event/SG/Ver17_90000706.cpk": [
+    "r54/data-002.zip",
+    "76cdd4d98d8bd061f6ae5c20d1a2c7077852f4c20ac5479b8c78e76b0e5bd43f"
+  ],
+  "common_lang/sd/event/SG/Ver17_90000802.cpk": [
+    "r54/data-002.zip",
+    "925605f6ebd52903cfddfd45694034cda73ecb9d6e93de1c2a95c6a1f8423873"
+  ],
+  "common_lang/sd/event/SG/Ver17_90001001.cpk": [
+    "r54/data-002.zip",
+    "84061ab0d15db762a44675375dfe09eaab2b1026c57ff77dc434b96e5fd4bec4"
+  ],
+  "common_lang/sd/event/SG/Ver17_90001005.cpk": [
+    "r54/data-002.zip",
+    "9008b69d268a0a9f644cd8bf370c5e64544c2190e1811f69f9171464c323eef0"
+  ],
+  "common_lang/sd/event/SG/Ver18_90000801.cpk": [
+    "r54/data-002.zip",
+    "17faa70acc06a8aadae6b9c87b377052d52b0e24eb7d26a06744ed551b955aae"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000101.cpk": [
+    "r54/data-002.zip",
+    "bb1dfe741a1a7cbc3587b302c63981a0ce9f106936d2f9d9981873fa46f4882b"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000102.cpk": [
+    "r54/data-002.zip",
+    "ba46a9eeaa7840b72063c6d381d9ce59d93afb93096082d48f24e5f7ab925691"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000103.cpk": [
+    "r54/data-002.zip",
+    "8c70ca52c4a845cab03bb94f61ae596572dfa8001607c08fe913f56270de6d53"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000104.cpk": [
+    "r54/data-002.zip",
+    "f98f012be9419d18821b911e47a039784c6144b0fa531ac229417090cae3fb77"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000105.cpk": [
+    "r54/data-002.zip",
+    "8dcb75e579b4a4ca418139d07facafe45be870e9d161e9b834ba71639dc0d191"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000106.cpk": [
+    "r54/data-002.zip",
+    "50b6e1b6195277fa6a969c814e91504bb4261258316b4acc44cdab00d34731be"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000107.cpk": [
+    "r54/data-002.zip",
+    "88d153ef43a5ac47fbd55ee1ba0a59848375163225c201c3dcccd2a4df728e52"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000108.cpk": [
+    "r54/data-002.zip",
+    "76fadd01045d9441e658e6ad5664c768389d5b4154d907e8e0ccfe2126ddd241"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000109.cpk": [
+    "r54/data-002.zip",
+    "e537c9cf272fae28666812cf3c41b70ce5b4b8ced584a114f2ce4cd39510859d"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000110.cpk": [
+    "r54/data-002.zip",
+    "bb7a050727d414939ee238bba6e969ff705f2b073f5813a788cc63da3f7b7719"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000111.cpk": [
+    "r54/data-002.zip",
+    "f660e49212cf4179d7c2246bd5e2809bace51fd8a0f50c52eeaf6f4b36b5657e"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000112.cpk": [
+    "r54/data-002.zip",
+    "e10889fda9811e12de4eebeea9132bbaf90d7d64489b7ae8cd98d93893d95e5d"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000113.cpk": [
+    "r54/data-002.zip",
+    "6032c4abb5e667cb61e250986e3eccfffcfdba635676aa55af64cc2eb61473ff"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000114.cpk": [
+    "r54/data-002.zip",
+    "6e88e9f76e8ee8b0b9288f1b7307e5d621c18c0b3f824d501252bf5af741723d"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000115.cpk": [
+    "r54/data-002.zip",
+    "5651d4aa2a70ea8f9ef18d97dca6045031c7ff19ae27847d28629aaa3582f7a7"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000116.cpk": [
+    "r54/data-002.zip",
+    "33b0cb32af8d66e140eb6e50b13fa0831024c0fc93d34090312727b106ace049"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000117.cpk": [
+    "r54/data-002.zip",
+    "58af5bbcdda35cf4d6d01a89a48748387a24bd55bddeff68352f6c66f93bc3ac"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000118.cpk": [
+    "r54/data-002.zip",
+    "b4b220f73601671b0a7aa9c0233c677b0d2efcf67d3f70afe0ea31c4cf2c832f"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000119.cpk": [
+    "r54/data-002.zip",
+    "6885854e2b89c3d76d672c498cd68819a5551d6034a84f6e7ccea59ebf9a998c"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000120.cpk": [
+    "r54/data-002.zip",
+    "969b9e61b71b92833e92f1b153e2fcce74857f7a227d13957f68a2fd1299378c"
+  ],
+  "common_lang/sd/event/SG/Ver22_90000121.cpk": [
+    "r54/data-002.zip",
+    "7ae853910cc8e79d71ca641d0cf95c323fde9f5d129c6ac9616d347d2ed3451e"
+  ],
+  "common_lang/sd/event/sub11/Ver14_211020119.cpk": [
+    "r54/event-sub11.zip",
+    "faa237257f9f65617ba6bcf513c86256ea4870240866315149faa83d841873fd"
+  ],
+  "common_lang/sd/event/sub11/Ver14_211020120.cpk": [
+    "r54/event-sub11.zip",
+    "4c32d10d71aee6226a8d6b97d88072381146f45d084a74e1537888a6ba6bc317"
+  ],
+  "common_lang/sd/event/sub11/Ver15_211020118.cpk": [
+    "r54/event-sub11.zip",
+    "b0ad03c1a5b154c6b2e2bf3e589d6d28bfaa8792f94fe451f60036d46061a171"
+  ],
+  "common_lang/sd/event/sub11/Ver15_211020122.cpk": [
+    "r54/event-sub11.zip",
+    "e23f8a56dc9239f86853b231afe4cbc8a90e8b6d01d3af3f122ae2ebed8e84e1"
+  ],
+  "common_lang/sd/event/sub11/Ver17_211020123.cpk": [
+    "r54/phone-tested-data-r24.zip",
+    "c2fd9b89d424b7d43b87a2c0171e72abb985894b6df5682c219b849d316cd9bf"
+  ],
+  "common_lang/sd/event/sub11/Ver18_211020121.cpk": [
+    "r54/event-sub11.zip",
+    "07641d11e4645a69194aa32424af22ff93d635d5ccb00bba198ae54f5689b1da"
+  ],
+  "common_lang/sd/event/sub11/Ver20_211020117.cpk": [
+    "r54/event-sub11.zip",
+    "6f61a10cdeb93e3eb76df9afa628988975bf86e1d13dd2932bbc8389f4ea97c6"
+  ],
+  "common_lang/sd/event/sub11/Ver21_211020111.cpk": [
+    "r54/phone-tested-data-r24.zip",
+    "b5f24651440ab24683490fa870938e3f66853c45e7cc69c14cefb4348b3a0805"
+  ],
+  "common_lang/sd/event/sub11/Ver22_211020113.cpk": [
+    "r54/event-sub11.zip",
+    "2ae475a6b81ff78cf88712ea9f22349420425f676eae729dd7180a784cd5f1ab"
+  ],
+  "common_lang/sd/event/sub11/Ver22_211020114.cpk": [
+    "r54/event-sub11.zip",
+    "2bc8aab990946987ac728e73d0b2fdd0a65c034cdc66045fc0218b3c4f566ce8"
+  ],
+  "common_lang/sd/event/sub11/Ver22_211020115.cpk": [
+    "r54/event-sub11.zip",
+    "f515da6a67203f1592e4b221c9fe9ec30e7061f58657f20632c619792826fe38"
+  ],
+  "common_lang/sd/event/sub11/Ver22_211020116.cpk": [
+    "r54/event-sub11.zip",
+    "a581c8921c0a0d6e7a9e771a07c5ca2c9963c548c654c10cbf59a68c99a5629b"
+  ],
+  "common_lang/sd/event/sub11/Ver25_211020112.cpk": [
+    "r54/event-sub11.zip",
+    "38a657a5ef08c84131bb19b502d198bd18b591401162b5b81ac8af8a05c0ba6e"
+  ],
+  "common_lang/sd/event/subSP1/Ver11_211020125.cpk": [
+    "r54/data-002.zip",
+    "0d2c7c57f0d9b8bced628a262038902f053a4fc9cab847306046ec50fcbbf7a9"
+  ],
+  "common_lang/sd/event/subSP1/Ver12_211020126.cpk": [
+    "r54/data-002.zip",
+    "b807fb8bb9181dcbaf82cbac1472f92e613eaf45d6e136a34056108699261191"
+  ],
+  "common_lang/sd/event/subSP1/Ver18_211020124.cpk": [
+    "r54/data-002.zip",
+    "00923745f62f28729dd661afc60ffafeb1ffaf5fe03e1bb79f7a38adb93f5d7d"
+  ],
+  "common_lang/sd/event/subSP1/Ver21_111020228.cpk": [
+    "r54/data-002.zip",
+    "063ab11186b280b5957f2d9c6290202f8ea3f833070811c5a311d0a20b7eda33"
+  ],
+  "common_lang/sd/map/11/Ver128_211020100.cpk": [
+    "r54/quest-raid-event-data-r36.zip",
+    "67907464c516778eb061e5d121c93bf6ad5c755352f293220b25b80812cc28cb"
+  ],
+  "common_lang/sd/map/11/Ver19_211020220.cpk": [
+    "r54/data-003.zip",
+    "c8cb166a7c8c5ea3bd4f10235ab4a3a2687f33e8d9d7fa902e51249c30fb5e09"
+  ],
+  "common_lang/sd/map/11/Ver27_211020200.cpk": [
+    "r54/data-003.zip",
+    "ffb1456503488afe79daa274c8941257c814c0dc7692ac04433ebd34bd4281f4"
+  ],
+  "common_lang/sd/map/11/Ver42_211020400.cpk": [
+    "r54/data-003.zip",
+    "6912eeb05b415f5813c75e3419bd5b9634ef1f648027d90f49f0675764234b1f"
+  ],
+  "common_lang/sd/map/11/Ver45_211020300.cpk": [
+    "r54/data-003.zip",
+    "af6a1b51bf441033ce9597e393dc3dc025fbe778ff80010d536103b1b6c362b8"
+  ]
+}

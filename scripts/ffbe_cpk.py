@@ -506,7 +506,8 @@ def patch_cpk_sg_text(
     return bytes(out_cpk), t_zh, t_id, t_glob
 
 
-_PLACEHOLDER_RE = re.compile(r"%\([^)]+\)[sd]|%(?:\d+\$)?(?:0\d+)?(?:\.\d+)?[sd]|\{[^{}]*\}")
+_PLACEHOLDER_RE = re.compile(
+    r"%%|%[A-Z][A-Z0-9_]*%|%\([^)]+\)[sd]|%(?:\d+\\?\$)?(?:0\d+)?(?:\.\d+)?[sd]|\{[^{}]*\}")
 _SG_RECORD_RE = re.compile(r"^\d+\^")
 
 
