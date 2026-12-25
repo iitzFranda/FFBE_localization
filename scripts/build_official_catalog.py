@@ -88,6 +88,18 @@ def mainland_rows(path):
     return {k: next(iter(v)) for k, v in candidates.items() if len(v) == 1}
 
 
+def resistance_list(source, text):
+    # BattleUI splits this field on an ASCII colon before rendering each
+    # resistance beside its percentage. A time or a caption uses visible punctuation.
+    elements = ("Fire", "Ice", "Lightning", "Water", "Wind", "Earth", "Light", "Dark")
+    expected = [name + " Resistance" for name in elements] + ["Non-Elemental"]
+    translated = text.split("：")
+    if (source.split(":") != expected or len(translated) != len(expected)
+            or any(not value.startswith(element) for value, element in zip(translated, "火冰雷水风土光暗无"))):
+        raise ValueError("Review the r54 battle resistance list and element order")
+    return ":".join(translated)
+
+
 def ui_catalog(english, mainland, archive, existing, fixes, convert):
     result, sources = {}, {}
     for key, source in english.items():
@@ -119,6 +131,9 @@ def ui_catalog(english, mainland, archive, existing, fixes, convert):
     unused = fixes.keys() - result.keys()
     if unused:
         raise ValueError(f"Unused r54 UI corrections: {sorted(unused)}")
+    key = "BATTLE_TEXT_ELEMENT_RESIST_LIST"
+    if key in result:
+        result[key] = resistance_list(english[key], result[key])
     return result, sources
 
 

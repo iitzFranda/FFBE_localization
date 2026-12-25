@@ -13,6 +13,21 @@ from ffbe_cpk import to_fullwidth_display
 
 
 class TextSelectionTests(unittest.TestCase):
+    def test_engine_list_delimiters_and_visible_colons_are_distinct(self):
+        key = "BATTLE_TEXT_ELEMENT_RESIST_LIST"
+        en = ":".join(element + " Resistance" for element in
+                      ("Fire", "Ice", "Lightning", "Water", "Wind", "Earth", "Light", "Dark"))
+        en += ":Non-Elemental"
+        values = [element + "属性耐性" for element in "火冰雷水风土光暗无"]
+        src = {key: en, "TIME": "Time: 13:00"}
+        archive = {key: (en, ":".join(values)), "TIME": (src["TIME"], "时间: 13:00")}
+        localized, _ = ui_catalog(src, {}, archive, {}, {}, str)
+        self.assertEqual(localized[key].split(":"), values)
+        self.assertEqual(localized["TIME"], "时间： １３：００")
+        for malformed in (values[:-1], list(reversed(values)), values+["其他"]):
+            with self.assertRaisesRegex(ValueError, "element order"):
+                ui_catalog(src, {}, {key: (en, ":".join(malformed))}, {}, {}, str)
+
     def test_non_unique_and_empty_rows_never_pick_the_last_translation(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "main.csv"
