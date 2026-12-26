@@ -227,6 +227,370 @@ def guide_block(image, font, left, top, right, bottom, size, style, text):
             draw_caption(image, area, line, font, size=size, color=color, stroke=1)
 
 
+def _luma(pixel):
+    return 0.2126 * pixel[0] + 0.7152 * pixel[1] + 0.0722 * pixel[2]
+
+
+def _dist(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2])
+
+
+def _median_color(samples):
+    ordered = sorted(samples, key=lambda pixel: pixel[0] + pixel[1] + pixel[2])
+    return ordered[len(ordered) // 2]
+
+
+def _average_color(samples):
+    count = len(samples)
+    return tuple(sum(sample[i] for sample in samples) // count for i in range(4))
+
+
+def sat(pixel):
+    return max(pixel[:3]) - min(pixel[:3])
+
+
+def is_gold(pixel):
+    return (pixel[0] > 128 and pixel[1] > 78 and pixel[2] < 168
+            and pixel[0] > pixel[2] + 32 and pixel[1] > pixel[2] + 4)
+
+
+def is_gold_aa(pixel):
+    return (pixel[0] > 72 and pixel[1] > 42 and pixel[2] < 176
+            and pixel[0] > pixel[2] + 12 and pixel[1] + 8 >= pixel[2]
+            and pixel[0] + 20 >= pixel[1] and sat(pixel) > 24)
+
+
+def is_gold_remnant(pixel):
+    return (pixel[0] > 48 and pixel[0] > pixel[2] + 14 and pixel[1] + 8 >= pixel[2]
+            and pixel[0] + 12 >= pixel[1] and sat(pixel) > 16)
+
+
+def is_cyan_glow(pixel):
+    return pixel[1] > 210 and pixel[2] > 210 and pixel[1] > pixel[0] + 24 and pixel[2] > pixel[0] + 20
+
+
+def is_blue_gloss(pixel):
+    return pixel[2] > 150 and pixel[2] > pixel[0] + 40 and sat(pixel) > 80
+
+
+def is_pale(pixel):
+    return _luma(pixel) > 176 or min(pixel[:3]) > 168
+
+
+def is_bonus_ink(pixel, far):
+    """Green or cyan bonus numbers such as ATK+51 sit on dark equipment tiles."""
+    if _luma(far) > 96:
+        return False
+    return (pixel[1] >= 90 and pixel[1] > pixel[0] + 26 and pixel[1] > pixel[2] + 6
+            and sat(pixel) > 34)
+
+
+def is_dark(pixel):
+    return _luma(pixel) < 58 or max(pixel[:3]) < 72
+
+
+def cover_label(image, box):
+    """Erase diagram lettering while keeping icons, cards, frames and photo fill."""
+    left, top, right, bottom = box
+    left, top = max(0, left), max(0, top)
+    right, bottom = min(image.width, right), min(image.height, bottom)
+    if right - left < 2 or bottom - top < 2:
+        return
+    width, height = image.size
+    source = image.copy()
+    src = source.load()
+    pixels = image.load()
+    box_w, box_h = right - left, bottom - top
+
+    def in_box(x, y):
+        return left <= x < right and top <= y < bottom
+
+    def in_image(x, y):
+        return 0 <= x < width and 0 <= y < height
+
+    def is_red_letter(pixel):
+        return (pixel[0] >= 160 and pixel[1] <= 96 and pixel[2] <= 96
+                and pixel[0] > pixel[1] + 70 and sat(pixel) > 70)
+
+    def is_bright_gold(pixel):
+        return is_gold(pixel) and _luma(pixel) >= 150 and sat(pixel) >= 100
+
+    def is_green_ink(pixel):
+        return (pixel[1] >= 90 and pixel[1] > pixel[0] + 26 and pixel[1] > pixel[2] + 6
+                and sat(pixel) > 34)
+
+    def touches_set(x, y, pool, radius=2):
+        for dy in range(-radius, radius + 1):
+            for dx in range(-radius, radius + 1):
+                if (dx or dy) and (x + dx, y + dy) in pool:
+                    return True
+        return False
+
+    def components(pool):
+        seen = set()
+        found = []
+        for start in pool:
+            if start in seen:
+                continue
+            stack = [start]
+            seen.add(start)
+            component = []
+            while stack:
+                cx, cy = stack.pop()
+                component.append((cx, cy))
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        xx, yy = cx + dx, cy + dy
+                        if (xx, yy) in pool and (xx, yy) not in seen:
+                            seen.add((xx, yy))
+                            stack.append((xx, yy))
+            found.append(component)
+        return found
+
+    def bounds(component):
+        xs = [point[0] for point in component]
+        ys = [point[1] for point in component]
+        return min(xs), min(ys), max(xs), max(ys)
+
+    pale = {(x, y) for y in range(top, bottom) for x in range(left, right)
+            if is_pale(src[x, y]) and not is_cyan_glow(src[x, y])}
+    dark = {(x, y) for y in range(top, bottom) for x in range(left, right) if is_dark(src[x, y])}
+    gold = {(x, y) for y in range(top, bottom) for x in range(left, right)
+            if is_bright_gold(src[x, y]) or (is_gold_aa(src[x, y]) and _luma(src[x, y]) >= 120)}
+    red = {(x, y) for y in range(top, bottom) for x in range(left, right) if is_red_letter(src[x, y])}
+    green = {(x, y) for y in range(top, bottom) for x in range(left, right) if is_green_ink(src[x, y])}
+    glow = {(x, y) for y in range(top, bottom) for x in range(left, right) if is_cyan_glow(src[x, y])}
+
+    letter_pale = {point for point in pale if touches_set(*point, dark, 2) and min(src[point[0], point[1]][:3]) >= 220}
+    ground = [src[x, y] for y in range(top, bottom) for x in range(left, right)
+              if (x, y) not in letter_pale and (x, y) not in gold and (x, y) not in red
+              and (x, y) not in green and (x, y) not in glow]
+    box_bg = _median_color(ground or [src[left, top]])
+    pale_field = is_pale(box_bg) or _luma(box_bg) >= 150
+
+    chrome = set(glow)
+    marked = set()
+
+    dark_icons = set()
+    for component in components(dark):
+        min_x, min_y, max_x, max_y = bounds(component)
+        width_c = max_x - min_x + 1
+        height_c = max_y - min_y + 1
+        fill_ratio = len(component) / max(1, width_c * height_c)
+        if (len(component) >= 80 and min(width_c, height_c) >= 16
+                and width_c / max(1, height_c) < 2.4
+                and fill_ratio >= 0.32
+                and len(component) < (right - left) * (bottom - top) * 0.42
+                and not (height_c >= box_h * 0.90 and width_c >= box_w * 0.15)):
+            dark_icons.update(component)
+    chrome.update(dark_icons)
+
+    for component in components(pale):
+        min_x, min_y, max_x, max_y = bounds(component)
+        width_c = max_x - min_x + 1
+        height_c = max_y - min_y + 1
+        fill = _median_color([src[x, y] for x, y in component])
+        members = set(component)
+        neighbours = [src[x + dx, y + dy]
+                      for x, y in component
+                      for dy in range(-2, 3) for dx in range(-2, 3)
+                      if in_box(x + dx, y + dy) and (x + dx, y + dy) not in members]
+        near = _median_color(neighbours) if neighbours else fill
+        contrast = _luma(fill) - _luma(near)
+        outlined = sum(1 for point in component if touches_set(*point, dark, 2))
+        outline_frac = outlined / max(1, len(component))
+        fill_ratio = len(component) / max(1, width_c * height_c)
+        inner_icon = sum(1 for y in range(min_y, max_y + 1) for x in range(min_x, max_x + 1)
+                         if (x, y) in dark_icons)
+        touches_border = (min_x <= left + 1 or max_x >= right - 2
+                          or min_y <= top + 1 or max_y >= bottom - 2)
+        bevel = height_c <= 3 and width_c >= max(12, int(box_w * 0.5)) and touches_border
+        field = ((width_c >= box_w * 0.78 or height_c >= box_h * 0.82)
+                 and outline_frac < 0.30 and contrast < 22)
+        icon_rim = (fill_ratio < 0.48 and inner_icon >= max(40, len(component) // 2)
+                    and min(width_c, height_c) >= 12)
+        if is_bright_gold(fill) or is_gold(fill):
+            continue
+        if bevel or field or icon_rim or height_c > 56 or len(component) > 2400:
+            chrome.update(component)
+            continue
+        pale_icon = (min(width_c, height_c) >= 16 and fill_ratio >= 0.42
+                     and min(fill[:3]) < 220 and len(component) >= 120
+                     and outline_frac < 0.35 and not is_gold(fill) and not is_bright_gold(fill))
+        letter = (
+            1 <= height_c <= 56
+            and 6 <= len(component) <= 2400
+            and width_c <= max(120, int(box_w * 0.98))
+            and not pale_icon
+            and (
+                (outline_frac >= 0.22 and _luma(fill) >= _luma(box_bg) + 16
+                    and (contrast >= 12 or _luma(fill) >= _luma(box_bg) + 28))
+                or (_luma(fill) >= _luma(box_bg) + 36 and fill_ratio >= 0.35
+                    and (pale_field or outline_frac >= 0.12 or len(component) <= 480 or height_c <= 10))
+                or (contrast >= 36 and fill_ratio >= 0.45 and (pale_field or outline_frac >= 0.18))
+            )
+        )
+        if letter:
+            marked.update(component)
+        elif pale_icon or len(component) >= 80 or (height_c >= 18 and width_c >= 16):
+            chrome.update(component)
+
+    for component in components(gold):
+        min_x, min_y, max_x, max_y = bounds(component)
+        width_c = max_x - min_x + 1
+        height_c = max_y - min_y + 1
+        fill = _median_color([src[x, y] for x, y in component])
+        outlined = sum(1 for point in component if touches_set(*point, dark, 2))
+        outline_frac = outlined / max(1, len(component))
+        touches_border = (min_x <= left + 1 or max_x >= right - 2
+                          or min_y <= top + 1 or max_y >= bottom - 2)
+        chrome_bar = touches_border and height_c <= 7 and width_c >= max(12, int(box_w * 0.45))
+        compact_icon = (min(width_c, height_c) >= 14 and width_c / max(1, height_c) < 1.7
+                        and len(component) > 90 and outline_frac < 0.34
+                        and _luma(fill) < 145 and not is_bright_gold(fill))
+        if chrome_bar or compact_icon:
+            chrome.update(component)
+            continue
+        if 1 <= height_c <= 56 and 6 <= len(component) <= 2200:
+            marked.update(component)
+
+    for component in components(red):
+        min_x, min_y, max_x, max_y = bounds(component)
+        width_c = max_x - min_x + 1
+        height_c = max_y - min_y + 1
+        fill_ratio = len(component) / max(1, width_c * height_c)
+        badge = (min(width_c, height_c) >= 12 and fill_ratio >= 0.55
+                 and width_c / max(1, height_c) < 1.45 and len(component) >= 80)
+        if badge:
+            chrome.update(component)
+            continue
+        if 1 <= height_c <= 40 and 4 <= len(component) <= 900:
+            marked.update(component)
+
+    gray = set()
+    for y in range(top, bottom):
+        for x in range(left, right):
+            pixel = src[x, y]
+            if (x, y) in chrome or (x, y) in marked or (x, y) in pale:
+                continue
+            if is_green_ink(pixel) and _luma(box_bg) <= 110:
+                gray.add((x, y))
+            elif (sat(pixel) <= 40 and 118 <= _luma(pixel) <= 210
+                  and _luma(pixel) >= _luma(box_bg) + 22):
+                gray.add((x, y))
+    for component in components(gray):
+        min_x, min_y, max_x, max_y = bounds(component)
+        height_c = max_y - min_y + 1
+        width_c = max_x - min_x + 1
+        if 1 <= height_c <= 40 and 4 <= len(component) <= 1200 and width_c <= max(140, box_w):
+            marked.update(component)
+
+    marked -= chrome
+    outline = set()
+    for x, y in list(marked):
+        for dy in range(-2, 3):
+            for dx in range(-2, 3):
+                xx, yy = x + dx, y + dy
+                if not in_box(xx, yy) or (xx, yy) in marked or (xx, yy) in chrome:
+                    continue
+                pixel = src[xx, yy]
+                if ((xx, yy) in dark or is_bright_gold(pixel) or is_gold_aa(pixel)
+                        or is_red_letter(pixel) or is_green_ink(pixel)):
+                    outline.add((xx, yy))
+                elif (is_pale(pixel) or (sat(pixel) <= 48 and _luma(pixel) >= _luma(box_bg) + 16)):
+                    outline.add((xx, yy))
+    marked |= outline
+    marked -= chrome
+    if pale_field:
+        for component in components(dark):
+            if not any(touches_set(*point, marked, 2) for point in component):
+                continue
+            if any(point in dark_icons or point in chrome for point in component):
+                continue
+            min_x, min_y, max_x, max_y = bounds(component)
+            fill_ratio = len(component) / max(1, (max_x - min_x + 1) * (max_y - min_y + 1))
+            if fill_ratio < 0.55 and len(component) < (right - left) * (bottom - top) * 0.38:
+                marked.update(component)
+        marked -= chrome
+
+    def inpaint(points):
+        blocked = set(points)
+        filled = {}
+        for x, y in points:
+            chosen = None
+            for radius in range(1, 24):
+                samples = []
+                for dy in range(-radius, radius + 1):
+                    for dx in range(-radius, radius + 1):
+                        if max(abs(dx), abs(dy)) != radius:
+                            continue
+                        xx, yy = x + dx, y + dy
+                        if not in_box(xx, yy) or (xx, yy) in blocked or (xx, yy) in glow:
+                            continue
+                        sample = src[xx, yy]
+                        if not pale_field and (
+                                is_bright_gold(sample) or is_gold_aa(sample) or is_red_letter(sample)
+                                or (is_pale(sample) and _luma(sample) >= _luma(box_bg) + 24)):
+                            continue
+                        samples.append(sample)
+                if len(samples) >= 3:
+                    mid = _median_color(samples)
+                    close = [sample for sample in samples if _dist(sample, mid) <= 56]
+                    chosen = _average_color(close or samples)
+                    break
+            if chosen is None:
+                chosen = box_bg
+            filled[x, y] = chosen if chosen[3] >= 200 else (*chosen[:3], 255)
+        for (x, y), color in filled.items():
+            pixels[x, y] = color
+
+    inpaint(marked)
+
+    leftover = set()
+    after = image.load()
+    for y in range(top, bottom):
+        for x in range(left, right):
+            if (x, y) in chrome or (x, y) in marked:
+                continue
+            pixel = after[x, y]
+            near_mark = any((x + dx, y + dy) in marked
+                            for dy in range(-2, 3) for dx in range(-2, 3))
+            if not near_mark:
+                continue
+            if ((is_pale(pixel) and _luma(pixel) >= _luma(box_bg) + 20)
+                    or is_bright_gold(pixel) or is_gold_aa(pixel) or is_red_letter(pixel)):
+                leftover.add((x, y))
+            elif (x, y) in dark and any((x + dx, y + dy) in marked
+                                        for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                leftover.add((x, y))
+    leftover -= chrome
+    if leftover:
+        inpaint(leftover)
+
+
+def paint_diagrams(image, spec, font):
+    """Cover leftover English labels that sit inside tutorial screenshots."""
+    items = list((spec or {}).get("diagrams", ()))
+    for item in items:
+        if len(item) not in {6, 7}:
+            raise ValueError("Invalid diagram label")
+        left, top, right, bottom, size, text = item[:6]
+        if not text or text != to_fullwidth_display(text):
+            raise ValueError(f"Invalid diagram text: {text}")
+        if not (0 <= left < right <= image.width and 168 < top < bottom < image.height):
+            raise ValueError(f"Diagram label outside page: {text}")
+        cover_label(image, (left, top, right, bottom))
+    for item in items:
+        left, top, right, bottom, size, text = item[:6]
+        color = item[6] if len(item) == 7 else "#ffffff"
+        lines = text.split("\n")
+        row = (bottom - top) / len(lines)
+        for index, line in enumerate(lines):
+            area = (left, round(top + row * index), right, round(top + row * (index + 1)))
+            draw_caption(image, area, line, font, size=size, color=color, stroke=1)
+    return image
+
+
 def localize_guide(source, spec, font):
     if hashlib.sha256(source).hexdigest()[:16] != spec["digest"]:
         raise ValueError("Tutorial has changed")
@@ -245,6 +609,8 @@ def localize_guide(source, spec, font):
     guide_block(tile, font, 129, 86, 620, 166, 40, "heading", spec["title"])
     for block in spec["blocks"]:
         guide_block(tile, font, *block)
+    paint_diagrams(tile, spec, font)
+    tile.paste(original.crop((210, 693, 430, 732)), (210, 693))
     return original, tile
 
 

@@ -451,6 +451,10 @@
     "1534ecdfa219849b",
     "重新加载本机游戏数据吗？<br>将保留存档和已安装的游戏文件。"
   ],
+  "TITLE_DELETE_MAP_DATA": [
+    "9d403f89babd1e40",
+    "删除活动的可下载资料可释放设备存储空间。<br><br><br><br><color=255:255:0>日后如有需要，将会再次下载活动所需资料。</color><br><br><br><br>是否继续？"
+  ],
   "TITLE_REDOWNLOAD": [
     "52aa88faff21f5dc",
     "重新加载本机数据"
