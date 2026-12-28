@@ -12,7 +12,7 @@ import re
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from extract_sort_ui_zh_cn import fit_frame, premultiplied_rgba, read_atlas, whole_frame
 from ffbe_cpk import extract_files_from_cpk, list_cpk_filenames, parse_plist_frame_rect
@@ -90,10 +90,11 @@ def atlas_sources(directory, names):
 
 def guide_overlay(original, translated, spec, font):
     """Keep r54's page number, localize the instructional text around the diagrams."""
-    from build_unit_captions import guide_block, paint_diagrams
+    from build_unit_captions import guide_block
     if original.size != (640, 755) or translated.size != original.size:
         raise ValueError("Unexpected help page geometry")
     tile = translated.copy()
+    tile.paste(original.crop((210, 693, 430, 732)), (210, 693))
     if spec:
         guide_block(tile, font, 205, 5, 435, 40, 27, "heading", spec["section"])
         guide_block(tile, font, 111, 86, 620, 166, 39, "heading", spec["title"])
@@ -114,8 +115,6 @@ def guide_overlay(original, translated, spec, font):
                     draw_caption(tile, (x, y0, end, y1), line, font, size=size)
             else:
                 guide_block(tile, font, x, y, end, bottom, size, role, text)
-        paint_diagrams(tile, spec, font)
-    tile.paste(original.crop((210, 693, 430, 732)), (210, 693))
     return tile
 
 
@@ -230,42 +229,6 @@ def adapted_help(packs, specs, font):
             yield name, original.size, (0, 0, *original.size), original, after
 
 
-POPUP_BANNER = {
-    "pack": "Ver92_tuto.cpk",
-    "digest": "aa463cd939edadfc",
-    "diagrams": [
-        [68, 600, 562, 650, 28, "联动活动", "#ffe27a"],
-        [168, 664, 476, 730, 24, "即将推出……"],
-    ],
-}
-
-
-def localize_popup(packs, font):
-    """Keep the celebrity portrait and signature, translate the event lines."""
-    raw = extract_files_from_cpk(packs / POPUP_BANNER["pack"], {"popup_banner.png"})["popup_banner.png"]
-    if hashlib.sha256(raw).hexdigest()[:16] != POPUP_BANNER["digest"]:
-        raise ValueError("Review changed collaboration banner")
-    with Image.open(io.BytesIO(raw)) as image:
-        if image.size != (640, 755):
-            raise ValueError("Unexpected collaboration banner geometry")
-        original = image.convert("RGBA")
-    after = paint_popup_banner(original, font)
-    yield "popup_banner.png", original.size, (0, 0, *original.size), original, after
-
-
-def paint_popup_banner(original, font):
-    """Translate the collaboration lines and hide leftover Coming Soon silhouettes."""
-    from build_unit_captions import draw_caption, paint_diagrams
-
-    after = paint_diagrams(original.copy(), POPUP_BANNER, font)
-    # Photo inpaint leaves Coming Soon silhouettes; a dark plate matches the original shadow.
-    plate = Image.new("RGBA", after.size, (0, 0, 0, 0))
-    ImageDraw.Draw(plate).rounded_rectangle((176, 668, 468, 712), radius=10, fill=(8, 8, 10, 220))
-    after = Image.alpha_composite(after, plate)
-    left, top, right, bottom, size, text = POPUP_BANNER["diagrams"][1][:6]
-    return draw_caption(after, (left, top, right, bottom), text, font, size=size, color="#ffffff", stroke=1)
-
-
 def reflow_exploration(raw, font):
     """Keep the original blue emphasis without orphaning a closing quote on line two."""
     from build_unit_captions import draw_caption
@@ -305,7 +268,7 @@ def extend(base, packs, inputs, output, font):
                     dst.writestr(name, raw)
             for name, size, rect, original, translated in chain(
                     official_art(packs, inputs, frames, singles, font), global_art(packs, inputs, controls, areas, font),
-                    adapted_help(packs, extra, font), localize_popup(packs, font)):
+                    adapted_help(packs, extra, font)):
                 if name in metadata or not re.fullmatch(r"[A-Za-z0-9_.+-]+\.png", name):
                     raise ValueError("Duplicate or invalid UI control: " + name)
                 if original.size != translated.size or original.tobytes() == translated.tobytes():
@@ -318,8 +281,7 @@ def extend(base, packs, inputs, output, font):
     verified = {name: row for name, row in metadata.items() if row.get("scope") == "official"}
     signature = hashlib.sha256(json.dumps(verified, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return {"atlas_frames": len(frames), "standalone": len(singles), "global_controls": len(controls),
-            "area_banners": len(areas), "adapted_guides": len(extra), "popup_banner": 1,
-            "total": len(metadata), "layout": signature}
+            "area_banners": len(areas), "adapted_guides": len(extra), "total": len(metadata), "layout": signature}
 
 
 if __name__ == "__main__":

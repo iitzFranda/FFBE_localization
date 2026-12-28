@@ -7,7 +7,7 @@ from build_official_catalog import (
     LOCALE, battle_variants, challenge_text, digest, help_text, mainland_help, mainland_supplement,
     place_names, preserve_quest_lists, proofread_details, regional_text, special_quests, step_titles,
 )
-from build_official_frames import POPUP_BANNER, chinese_frame, match_pixels, paint_popup_banner, digest as image_digest
+from build_official_frames import chinese_frame, match_pixels, digest as image_digest
 from build_official_scenes import SCENE, field_text, project_controls
 from ffbe_cpk import to_fullwidth_display
 from official_terms import equivalent_descriptions, normalize_names
@@ -239,44 +239,3 @@ class FrameTests(unittest.TestCase):
             for left, top, right, bottom, _, _, caption in guide["blocks"]:
                 self.assertTrue(0 <= left < right <= 640 and 0 <= top < bottom <= 755)
                 self.assertEqual(caption, to_fullwidth_display(caption))
-            for item in guide.get("diagrams", ()):
-                left, top, right, bottom, size, caption = item[:6]
-                self.assertTrue(0 <= left < right <= 640 and 168 < top < bottom < 755)
-                self.assertGreaterEqual(size, 10)
-                self.assertEqual(caption, to_fullwidth_display(caption))
-
-    def test_collaboration_banner_keeps_the_pinned_source_and_fullwidth_lines(self):
-        self.assertEqual(POPUP_BANNER["digest"], "aa463cd939edadfc")
-        for item in POPUP_BANNER["diagrams"]:
-            left, top, right, bottom, size, caption = item[:6]
-            self.assertTrue(0 <= left < right <= 640 and 168 < top < bottom < 755)
-            self.assertGreaterEqual(size, 10)
-            self.assertEqual(caption, to_fullwidth_display(caption))
-        self.assertEqual(POPUP_BANNER["diagrams"][0][5], "联动活动")
-        self.assertEqual(POPUP_BANNER["diagrams"][1][5], "即将推出……")
-        self.assertGreaterEqual(POPUP_BANNER["diagrams"][0][1], 596)
-        self.assertLessEqual(POPUP_BANNER["diagrams"][0][3], 654)
-        self.assertLessEqual(POPUP_BANNER["diagrams"][0][0], 74)
-        self.assertGreaterEqual(POPUP_BANNER["diagrams"][0][2], 555)
-        self.assertLessEqual(POPUP_BANNER["diagrams"][1][0], 176)
-        self.assertGreaterEqual(POPUP_BANNER["diagrams"][1][0], 160)
-        self.assertLessEqual(POPUP_BANNER["diagrams"][1][1], 670)
-        self.assertGreaterEqual(POPUP_BANNER["diagrams"][1][2], 460)
-        self.assertLessEqual(POPUP_BANNER["diagrams"][1][2], 478)
-        self.assertGreaterEqual(POPUP_BANNER["diagrams"][1][3], 724)
-        self.assertLessEqual(POPUP_BANNER["diagrams"][1][3], 732)
-        source = LOCALE.parents[2] / "local-assets/offline/r54/development/zh-official/inspect-next/full-now/orig-popup_banner.png"
-        if source.is_file():
-            original = Image.open(source).convert("RGBA")
-            painted = paint_popup_banner(original, r"C:/Windows/Fonts/NotoSansSC-VF.ttf")
-            self.assertEqual(painted.getpixel((100, 690)), original.getpixel((100, 690)))
-            self.assertLess(max(painted.getpixel((190, 690))[:3]), 40)
-            self.assertGreater(painted.getpixel((337, 612))[0], 160)
-        reward = json.loads((LOCALE / "official-guides.json").read_text(encoding="utf8"))
-        tap, nxt = reward["global_rewardsummon_tuto1000_1.png"]["diagrams"]
-        self.assertEqual(tap[5], "点击")
-        self.assertEqual(nxt[5], "下次 ０")
-        self.assertGreaterEqual(tap[1], 540)
-        self.assertLessEqual(tap[3], 574)
-        self.assertGreaterEqual(nxt[1], 640)
-        self.assertGreaterEqual(nxt[3], 658)
