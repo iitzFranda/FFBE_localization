@@ -8,7 +8,7 @@ from build_official_catalog import (
     place_names, preserve_quest_lists, proofread_details, regional_text, special_quests, step_titles,
 )
 from build_official_frames import chinese_frame, match_pixels, digest as image_digest
-from build_official_scenes import SCENE, field_text, project_controls
+from build_official_scenes import COMMON_TABLE, SCENE, common_names, field_text, project_controls
 from ffbe_cpk import to_fullwidth_display
 from official_terms import equivalent_descriptions, normalize_names
 
@@ -18,6 +18,29 @@ def locale(stem):
 
 
 class PinnedMasterTests(unittest.TestCase):
+    def test_shared_speakers_keep_ids_and_reference_names(self):
+        def row(key, english, traditional):
+            return [key, english, traditional] + [""] * 6
+        names = {
+            (COMMON_TABLE, "100001"): row("100001", "Lasswell", "拉斯韋爾"),
+            (COMMON_TABLE, "100008"): row("100008", "???", "？？？"),
+            (COMMON_TABLE, "100009"): row("100009", "test", "test"),
+            (COMMON_TABLE, "100010"): row("100010", "Daisy", "黛西"),
+        }
+        cn = {(COMMON_TABLE, "100001"): ["100001", "", "拉斯韦尔"],
+              (COMMON_TABLE, "100008"): ["100008", "", "？？？"]}
+        def convert(label):
+            return label.replace("韋爾", "韦尔")
+        self.assertEqual(common_names(names, cn, convert), {
+            "100001": "拉斯韦尔", "100008": "？？？", "100010": "黛西",
+        })
+        with self.assertRaisesRegex(ValueError, "Missing Mainland"):
+            common_names(names, {}, convert)
+        with self.assertRaisesRegex(ValueError, "Review shared"):
+            common_names(names, cn, lambda text: "错名")
+        with self.assertRaisesRegex(ValueError, "Unexpected shared"):
+            common_names({("other.txt", "100001"): names[COMMON_TABLE, "100001"]}, cn, convert)
+
     def test_proofreading_requires_original_and_previous_translation(self):
         key = "MST_SPCHALLENGE_DES_1"
         en, old, updated = "Use magic!", "使用魔法（魔法）！", "使用魔法！"

@@ -20,6 +20,9 @@ from prepare_official_inputs import MAINLAND_SHA256
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
 SCENE = re.compile(r"common_lang/sd/(?:map|event)/[A-Za-z0-9_]+/Ver\d+_\d+\.cpk")
+COMMON_PACK = "common_lang/sd/common/Ver94_map_common_tutorial.cpk"
+COMMON_HASH = "e1bd31319ad5d5a028a51598894e04d3034085b3cd3dd97253b7934d95db5a15"
+COMMON_TABLE = "common_teller_sg.txt"
 COLUMN = 9  # ID at column 0, original English at 1, dedicated Chinese at 9.
 
 
@@ -110,6 +113,45 @@ def localize_pack(english, chinese, glossary, convert, timing=None):
     return translated, counts
 
 
+def common_names(originals, mainland, convert):
+    """Resolve the shared 100000 series used by <name=...> across events and maps."""
+    out = {}
+    for (table, row_id), row in originals.items():
+        if (table != COMMON_TABLE or len(row) != 9 or row[0] != row_id or not row_id.isdecimal()
+                or not 100000 <= int(row_id) <= 100014):
+            raise ValueError("Unexpected shared speaker row: " + row_id)
+        if row_id == "100009" and row[1:3] == ["test", "test"]:
+            continue
+        archived = to_fullwidth_display(convert(row[2]))
+        reference = mainland.get((table, row_id))
+        if reference is None and int(row_id) < 100010:
+            raise ValueError("Missing Mainland speaker: " + row_id)
+        text = to_fullwidth_display(reference[2]) if reference else archived
+        if text != archived or (text != "？？？" and not re.fullmatch(r"[\u3400-\u9fff]+", text)):
+            raise ValueError("Review shared speaker: " + row_id)
+        out[row_id] = text
+    return out
+
+
+def shared_speakers(r54, mainland, convert):
+    # Mainland has its copy in map_common. r54 moved this table to the tutorial
+    # pack and added the five season-three characters. Keep the r54 container.
+    with r54.open("r54/data-002.zip") as stream, ZipFile(stream) as pack:
+        data = pack.read("native/" + COMMON_PACK)
+    if hashlib.sha256(data).hexdigest() != COMMON_HASH:
+        raise ValueError("Review the shared r54 speaker pack")
+    original = records(data)
+    reference = records(mainland.read("assets/cpk/common_lang/sd/common/map_common.cpk"))
+    names = common_names(original, reference, convert)
+    result, stats = patch_cpk_sg_zh_cn_column(data, {COMMON_TABLE: names})
+    if (stats["translated"], stats["fallback"], stats["entries"]) != (14, 1, 1):
+        raise ValueError("Incomplete shared speaker table")
+    expected = {key: row + [names.get(key[1], row[1])] for key, row in original.items()}
+    if records(result) != expected:
+        raise ValueError("Shared speaker column verification failed")
+    return result, len(names)
+
+
 def append_fields(apk, bundle, base, output, convert):
     if output.resolve() in (base.resolve(), bundle.resolve(), apk.resolve()):
         raise ValueError("Choose a new story output")
@@ -161,6 +203,11 @@ def append_fields(apk, bundle, base, output, convert):
                         target.addfile(info, BytesIO(updated))
                         counts["new_packs"] += 1
             counts["retained_packs"] = len(previous)
+            shared, counts["common_speakers"] = shared_speakers(r54, mainland, convert)
+            info = tarfile.TarInfo(COMMON_PACK)
+            info.size = len(shared)
+            target.addfile(info, BytesIO(shared))
+            counts["new_packs"] += 1
         pending.replace(output)
     return dict(counts)
 
