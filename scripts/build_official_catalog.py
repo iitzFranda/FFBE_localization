@@ -19,6 +19,7 @@ from ffbe_cpk import to_fullwidth_display
 from ffbe_utils import FILE_PAT, get_latest_files, load_manifest_cache_from_paths
 from prepare_official_inputs import TABLE_SCOPE
 from official_terms import equivalent_descriptions, normalize_names
+from r54_display import panel_labels
 
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
@@ -515,6 +516,11 @@ def run(args, convert):
     corrections = proofread_details(quest_pages, load(LOCALE / "official-quest-edits.json"))
     output.update(corrections)
     quest_pages["zh-CN"].update(corrections)
+    panels = panel_labels(english, output, load(LOCALE / "r54-panels.json"))
+    if panels.keys() & prior.keys():
+        raise ValueError("A navigation entry already owns a panel label")
+    more.update({k: t for k, t in panels.items() if k not in master})
+    output.update(panels)
     active = output | prior
     missing = {key for key, value in english_ui.items() if key not in protected and key not in patches
                and visible(value) and re.search(r"[a-zA-Z]{2,}", TAG.sub("", value))}
@@ -531,6 +537,7 @@ def run(args, convert):
         "named_summons": len(banners), "step_labels": len(steps), "reference_tables": len(tables) + 1,
         "quest_additions": len(quest_entries), "quest_pages": len(quest_pages["zh-CN"]),
         "quest_page_keys": len(quest_pages["en"]), "quest_corrections": len(corrections),
+        "panel_labels": len(panels),
         "mainland_help": len(help_rows), "area_names": len(extra),
         "regional_corrections": len(regional), "terminology": terms, "mainland_prose": len(descriptions),
         "prior_master_changes": sum(output[k] != value for k, value in master.items()),

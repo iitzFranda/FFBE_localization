@@ -259,6 +259,22 @@
     "ce60081ea5a499b6",
     "［超限驱动］"
   ],
+  "PANEL_QUEST_PANEL_COMPLETE_DES": [
+    "287b82f31cbbfbf3",
+    "完成整张九宫格！"
+  ],
+  "PANEL_QUEST_PANEL_COMPLETE_NAME": [
+    "c18132766dafa010",
+    "九宫格已完成！"
+  ],
+  "PANEL_QUEST_UNAVAILABLE": [
+    "5e7b8ac1e5b02b05",
+    "已领取全部九宫格报酬！"
+  ],
+  "PANEL_QUEST_UNLOCK_PROGRESS": [
+    "695d80221354e48a",
+    "完成上一张九宫格后解锁！"
+  ],
   "PARADE_RADAR_CHART_ATK": [
     "5d6b5c297a9d9a08",
     "伤害"
