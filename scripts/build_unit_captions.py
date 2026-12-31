@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from extract_sort_ui_zh_cn import crop_frame, premultiplied_rgba, read_atlas, whole_frame
 from ffbe_cpk import extract_files_from_cpk, to_fullwidth_display
+from guide_insets import apply_insets, load_insets
 
 
 CAPTIONS = Path(__file__).resolve().parents[1] / "locales/zh-CN/unit-captions.json"
@@ -248,22 +249,34 @@ def localize_guide(source, spec, font):
     return original, tile
 
 
-def write_guides(dst, metadata, packs, font):
+def unit_guides(packs, font, insets, *, inset_only=False):
     guides = json.loads(GUIDES.read_text(encoding="utf8"))
     for pack, pages in GUIDE_FILES.items():
-        files = extract_files_from_cpk(packs / pack, set(pages))
-        for name in pages:
-            if name in metadata or name not in files:
+        selected = [name for name in pages if not inset_only or name in insets]
+        if not selected:
+            continue
+        files = extract_files_from_cpk(packs / pack, set(selected))
+        for name in selected:
+            if name not in guides or name not in files:
                 raise ValueError(f"Duplicate or missing tutorial: {name}")
             try:
                 original, tile = localize_guide(files[name], guides.pop(name), font)
+                if name in insets:
+                    tile = apply_insets(tile, insets.pop(name), font)
             except (KeyError, ValueError) as exc:
                 raise ValueError(f"{name}: {exc}") from exc
-            metadata[name] = {"rect": (0, 0, *original.size), "atlas": original.size}
-            for locale, image in (("en", original), ("cn", tile)):
-                dst.writestr(f"{locale}/{name}.rgba", premultiplied_rgba(image))
-    if guides:
+            yield name, original, tile
+    if guides and not inset_only:
         raise ValueError(f"Unreferenced tutorials: {sorted(guides)}")
+
+
+def write_guides(dst, metadata, packs, font):
+    for name, original, tile in unit_guides(packs, font, load_insets()):
+        if name in metadata:
+            raise ValueError(f"Duplicate tutorial: {name}")
+        metadata[name] = {"rect": (0, 0, *original.size), "atlas": original.size}
+        for locale, image in (("en", original), ("cn", tile)):
+            dst.writestr(f"{locale}/{name}.rgba", premultiplied_rgba(image))
 
 
 def extend_bundle(base, packs, output, font):

@@ -247,7 +247,19 @@ def reflow_exploration(raw, font):
     return tile.tobytes()
 
 
+def check_unit_guides(archive, pages):
+    """Fail before copying a shop ZIP made with older unit tutorial text."""
+    for name, original, tile in pages:
+        for lang, image in (("en", original), ("cn", tile)):
+            member = f"{lang}/{name}.rgba"
+            if member not in archive.namelist() or archive.read(member) != premultiplied_rgba(image):
+                raise ValueError(f"Rebuild unit-captions.zip and shop-captions.zip for {name}")
+
+
 def extend(base, packs, inputs, output, font):
+    from build_unit_captions import unit_guides
+    from guide_insets import apply_insets, load_insets
+
     if base.resolve() == output.resolve():
         raise ValueError("Keep the previous artwork bundle intact")
     frames = json.loads((LOCALE / "official-frames.json").read_text("utf8"))
@@ -255,11 +267,15 @@ def extend(base, packs, inputs, output, font):
     controls = json.loads((LOCALE / "global-controls.json").read_text("utf8"))
     areas = json.loads((LOCALE / "official-areas.json").read_text("utf8"))
     extra = json.loads((LOCALE / "adapted-guides.json").read_text("utf8"))
+    insets = load_insets()
+    inset_pages = len(insets)
+    inset_labels = sum(len(v["labels"]) for v in insets.values())
     output.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         pending = Path(temp) / "all.zip"
         with ZipFile(base) as src, ZipFile(pending, "w", ZIP_DEFLATED, compresslevel=3) as dst:
             metadata = json.loads(src.read("frames.json"))
+            check_unit_guides(src, unit_guides(packs, font, insets, inset_only=True))
             for name in src.namelist():
                 if name != "frames.json":
                     raw = src.read(name)
@@ -271,16 +287,21 @@ def extend(base, packs, inputs, output, font):
                     adapted_help(packs, extra, font)):
                 if name in metadata or not re.fullmatch(r"[A-Za-z0-9_.+-]+\.png", name):
                     raise ValueError("Duplicate or invalid UI control: " + name)
+                if name in insets:
+                    translated = apply_insets(translated, insets.pop(name), font)
                 if original.size != translated.size or original.tobytes() == translated.tobytes():
                     raise ValueError("Invalid Chinese replacement: " + name)
                 metadata[name] = {"scope": "official", "atlas": size, "rect": rect}
                 for lang, tile in (("en", original), ("cn", translated)):
                     dst.writestr(f"{lang}/{name}.rgba", premultiplied_rgba(tile))
+            if insets:
+                raise ValueError("Missing inset pages: " + ", ".join(sorted(insets)))
             dst.writestr("frames.json", json.dumps(metadata, sort_keys=True))
         pending.replace(output)
     verified = {name: row for name, row in metadata.items() if row.get("scope") == "official"}
     signature = hashlib.sha256(json.dumps(verified, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    return {"atlas_frames": len(frames), "standalone": len(singles), "global_controls": len(controls),
+    return {"inset_pages": inset_pages, "inset_labels": inset_labels,
+            "atlas_frames": len(frames), "standalone": len(singles), "global_controls": len(controls),
             "area_banners": len(areas), "adapted_guides": len(extra), "total": len(metadata), "layout": signature}
 
 
