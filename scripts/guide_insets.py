@@ -11,7 +11,7 @@ from ffbe_cpk import to_fullwidth_display
 INSETS = Path(__file__).resolve().parents[1] / "locales/zh-CN/guide-insets.json"
 TONES = {
     "white": "#ffffff", "silver": "#c3c4c7", "blue": "#cee6ff", "green": "#85ff28",
-    "dim": "#8a99ae", "gold": "#ffd357", "cyan": "#86f3ff", "ice": "#e9f6ff",
+    "dim": "#8a99ae", "gold": "#ffd357", "cyan": "#86f3ff", "ice": "#e9f6ff", "red": "#ff7868", "navy": "#092240",
 }
 
 
