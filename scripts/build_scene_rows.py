@@ -14,7 +14,7 @@ from prepare_story_rows import checked, document
 from prepare_script_anchors import checked_anchors
 from puzzle_scenes import EVENT, MAP, controls
 from script_matches import RECAP, archive_text, native, recap_index, recap_text
-from scene_inventory import check_numbered, inventory
+from scene_inventory import check_numbered, check_story_events, inventory
 from r54_display import simplified_prose
 
 
@@ -447,6 +447,7 @@ def build(cache, destination, anchors=None):
     stats["authored_files"] = stats_by_file
     report = inventory(material, data)
     check_numbered(report)
+    check_story_events(report)
     destination.mkdir(exist_ok=True, parents=True)
     (destination / "scene-inventory.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf8")

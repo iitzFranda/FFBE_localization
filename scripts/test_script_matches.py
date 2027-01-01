@@ -2,7 +2,7 @@ import unittest
 
 from build_scene_rows import ELLE_REPLIES, corrected_source, digest, generate, mainland_wording
 from prepare_script_anchors import checked_anchors, script_lines
-from scene_inventory import inventory, layout_check
+from scene_inventory import check_story_events, inventory, layout_check
 from script_matches import bind_speaker, projection
 
 
@@ -11,6 +11,16 @@ def row(en, key="10"):
 
 
 class OriginalScriptTests(unittest.TestCase):
+    def test_story_event_check_includes_tellers_and_separate_map_recaps(self):
+        for label in ("event/SPR1", "event3/SPR55", "event4/SPR62", "map/digest", "event3/digest"):
+            group = {"speaker": {}, "text": {"localized": 3}}
+            check_story_events({label: group})
+            for kind in group:
+                group[kind]["fallback"] = 1
+                with self.assertRaisesRegex(ValueError, label + " " + kind):
+                    check_story_events({label: group})
+                del group[kind]["fallback"]
+
     def test_elle_rebinding_does_not_edit_shared_tellers_or_other_replies(self):
         source = "<name=300001><br>Here!<wait=50>"
         for key in ELLE_REPLIES:

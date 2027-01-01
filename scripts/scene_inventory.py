@@ -74,3 +74,13 @@ def check_numbered(report):
             info = rows[field]
             if not info.get("localized") or info.get("fallback"):
                 raise ValueError(f"Missing translations in {family} {field}")
+
+
+def check_story_events(report):
+    """Require complete r54 story-event and recap display inputs, including names."""
+    for label, rows in report.items():
+        if not re.fullmatch(r"(?:event[2-5]?/SPR\d+|(?:event3|map)/digest)", label):
+            continue
+        for kind in ("text", "speaker"):
+            if rows[kind].get("fallback"):
+                raise ValueError(f"Missing translations in {label} {kind}")
