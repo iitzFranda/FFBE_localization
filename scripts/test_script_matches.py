@@ -1,6 +1,6 @@
 import unittest
 
-from build_scene_rows import ELLE_REPLIES, corrected_source, digest, generate, mainland_wording
+from build_scene_rows import ELLE_REPLIES, check_quiz_colors, corrected_source, digest, generate, mainland_wording
 from prepare_script_anchors import checked_anchors, script_lines
 from scene_inventory import check_story_events, inventory, layout_check
 from script_matches import bind_speaker, projection
@@ -11,6 +11,14 @@ def row(en, key="10"):
 
 
 class OriginalScriptTests(unittest.TestCase):
+    def test_two_or_three_quiz_options_follow_their_original_colors(self):
+        check_quiz_colors("<name=7><br>Green: A<br>Blue: B", "<name=7><br>绿：甲<br>蓝：乙")
+        en = "Red: A<br>Green: B<br>Blue: C<keywait>"
+        check_quiz_colors(en, "红：甲<br>绿：乙<br>蓝：丙<keywait>")
+        for bad in ("绿：乙<br>红：甲<br>蓝：丙", "红：甲<br>蓝：丙", "红：甲绿：乙蓝：丙"):
+            with self.assertRaisesRegex(ValueError, "quiz"):
+                check_quiz_colors(en, bad)
+
     def test_story_event_check_includes_tellers_and_separate_map_recaps(self):
         for label in ("event/SPR1", "event3/SPR55", "event4/SPR62", "map/digest", "event3/digest"):
             group = {"speaker": {}, "text": {"localized": 3}}

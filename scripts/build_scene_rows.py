@@ -175,6 +175,19 @@ def corrected_source(key, en):
     return en.replace(*repair)
 
 
+def check_quiz_colors(source, translation):
+    """Keep the player's red/green/blue portals aligned with the original answers."""
+    colors = {"red": "红", "green": "绿", "blue": "蓝"}
+    order = re.findall(r"(red|green|blue):", source, re.I)
+    if len(order) < 2:
+        return
+    lines = [s.strip() for s in translation.split("<br>") if body(s)]
+    if len(lines) != len(order) or any(
+            not re.fullmatch(colors[color.lower()] + "：.+", TAG.sub("", line))
+            for line, color in zip(lines, order)):
+        raise ValueError("Check the order and layout of the colored quiz answers")
+
+
 def chapter_edits(cache, book, *, revisions=False):
     """Anchor authored lines to one pack, table, row ID and all source columns."""
     result = {}
@@ -209,6 +222,8 @@ def chapter_edits(cache, book, *, revisions=False):
             # Validate the approved display source, including pinned repairs,
             # then allow only discretionary line wrapping.
             en = corrected_source(expected, fields[1])
+            if "/event/SP2/" in path or "/event4/SP7/" in path:
+                check_quiz_colors(en, text)
             if broken(en) or not applicable(en, text) or controls(en) != controls(text):
                 raise ValueError(f"Unexpected chapter controls or display text at {path}:{key}")
             if result.setdefault(row, text) != text:
