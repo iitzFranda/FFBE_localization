@@ -321,6 +321,9 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
                         continue
                     norm = canonical(en)
                     mark = ("teller:" if teller else "line:") + digest(en)
+                    # A localized speaker may disagree with the unit and NPC
+                    # tables. Pin such corrections to the *entire* source row.
+                    fixed_name = "teller-row:" + digest(row) if teller else None
                     source, text = exact.get((path, name, key, norm), ("", None))
                     if polish:
                         source, text = "wording", polish
@@ -336,6 +339,9 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
                             raise ValueError("Invalid Dollhouse prompt " + digest(row))
                     elif hidden:
                         source, text = "unknown_speaker", "？？？"
+                    elif fixed_name and fixed_name in edits:
+                        source, text = "review", edits[fixed_name]
+                        used.add(fixed_name)
                     elif mark in edits and (not teller or not text):
                         source, text = "review", edits[mark]
                         used.add(mark)

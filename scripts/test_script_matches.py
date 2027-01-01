@@ -1,6 +1,6 @@
 import unittest
 
-from build_scene_rows import generate, mainland_wording
+from build_scene_rows import digest, generate, mainland_wording
 from prepare_script_anchors import checked_anchors, script_lines
 from scene_inventory import inventory, layout_check
 from script_matches import bind_speaker, projection
@@ -11,6 +11,19 @@ def row(en, key="10"):
 
 
 class OriginalScriptTests(unittest.TestCase):
+    def test_name_correction_beats_archive_only_for_the_pinned_teller_row(self):
+        p = "common_lang/sd/event2/SPR33/Ver9_12.cpk"
+        file = "12_event_teller_sg.txt"
+        a, b = row("Guard"), row("Guard", "11")
+        cache = {"earlier": {}, "installed": {p: {file: {"10": a, "11": b}}},
+                 "references": {p: {file: {"10": ["Guard", "守卫"], "11": ["Guard", "守卫"]}}}}
+        edits = {"teller-row:" + digest(a): "卫兵"}
+        text, _, _ = generate(cache, str, {}, edits, {})
+        self.assertEqual(text, {a: "卫兵", b: "守卫"})
+        cache["installed"][p][file]["10"] = a + "^"
+        with self.assertRaisesRegex(ValueError, "Unmatched scene amendments"):
+            generate(cache, str, {}, edits, {})
+
     def test_source_tables_preserve_commas_and_exclude_duplicate_keys(self):
         self.assertEqual(script_lines("10,a,b\r\n9,a\r\n9,b\nnope,foo\n11,"), {"10": "a,b"})
         with self.assertRaisesRegex(ValueError, "anchors"):
