@@ -37,6 +37,11 @@ def numbers(text):
     clean = re.sub(r"<[^>]*>", "", normalize("NFKC", text))
     # The four Dark Visions ranks include the month in words in English.
     clean = clean.replace("November 2024", "11 2024")
+    # Compare campaign amounts in base units and the standard Chinese
+    # series spelling with its English equivalent.
+    clean = re.sub(r"\b(\d+) [Mm]illion\b", lambda m: str(int(m[1]) * 1000000), clean)
+    clean = re.sub(r"(\d+)万", lambda m: str(int(m[1]) * 10000), clean)
+    clean = clean.replace("FF零式", "FF Type-0")
     # Join only thousands groups. A list such as 1,2 must never turn into 12.
     clean = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", clean)
     return Counter(re.findall(r"\d+", clean))

@@ -88,6 +88,9 @@ class PanelQuestText(unittest.TestCase):
         self.assertEqual(numbers("1,200,000"), numbers("１２０００００"))
         self.assertEqual(numbers("1,000 (November 2024)"), numbers("２０２４年１１月，第１０００名"))
         self.assertNotEqual(numbers("November 2024"), numbers("２０２４年１２月"))
+        self.assertEqual(numbers("35 Million"), numbers("３５００万"))
+        self.assertNotEqual(numbers("35 Million"), numbers("３５万"))
+        self.assertEqual(numbers("FF Type-0"), numbers("ＦＦ零式"))
         self.assertNotEqual(numbers("1,2"), numbers("１２"))
         self.assertNotEqual(numbers("EX+１ × ５"), numbers("EX+１ × ４"))
 

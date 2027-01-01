@@ -522,7 +522,8 @@ def run(args, convert):
     more.update({k: t for k, t in panels.items() if k not in master})
     output.update(panels)
     reviewed = {}
-    for topic in ("dollhouse", "quests", "monsters", "monster-skills", "events", "rewards", "challenges"):
+    for topic in ("dollhouse", "quests", "monsters", "monster-skills", "events", "rewards", "challenges",
+                  "battle-hints"):
         labels = additions(english, output.keys() | prior.keys(), load(LOCALE / f"r54-{topic}.json"))
         reviewed[topic] = len(labels)
         more.update(labels)
