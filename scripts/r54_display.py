@@ -74,10 +74,10 @@ def additions(english, occupied, reviewed):
 PROSE_KEY = re.compile(
     r"MST_(?:(?:[A-Z_]+_)?(?:LONGDESCRIPTION|SHORTDESCRIPTION|NAME|EXPLAIN|DESCRIPTION|"
     r"DESC|DES|LONG_DES|MSG|SUMMON|FUSION|AFFINITY|EVOLUTION|SHOP|GOAL_DETAIL)|"
-    r"CAPTURE_INFO|RECIPE_EXPLAINLONG|TOWNSTORE_COMMENT|(?:GACHA|PROCESS_TYPE)_EXPLAIN_LONG|"
+    r"CHALLENGE_COND_INFO_DETAIL|CAPTURE_INFO|RECIPE_EXPLAINLONG|TOWNSTORE_COMMENT|(?:GACHA|PROCESS_TYPE)_EXPLAIN_LONG|"
     r"NV_CLASS_UP|VISION_CARD_(?:DICTIONARY|EXPLAIN_LONG|EXPLAIN_SHORT))_[0-9]+[A-Z0-9_]*"
 )
-PROSE_CHARS = re.compile(r"著|妳|牠|麻痺|沃尔斯托克|安洁莉丝剧团|莫古力(?!量)")
+PROSE_CHARS = re.compile(r"著|妳|牠|麻痺|伊尔梅亚|枯萎病|沃尔斯托克|安洁莉丝剧团|莫古力(?!量)")
 PROTECTED_PROSE = re.compile(r"<[^<>]*>|\{[^{}]*\}|%(?:\d+\$)?[dfsux]")
 
 
@@ -90,6 +90,7 @@ def simplified_prose(text):
         if m[0].startswith(("<", "{")):
             return m[0]
         part = m[0].replace("妳", "你").replace("牠", "它").replace("麻痺", "麻痹")
+        part = part.replace("伊尔梅亚", "伊鲁米亚").replace("枯萎病", "枯木病")
         part = part.replace("沃尔斯托克", "弗尔斯特克").replace("安洁莉丝剧团", "安洁莉克剧团")
         part = re.sub("莫古力(?=王|抓捕者|会依照)", "莫古利", part)
         # 穿著者 and 存著作为 contain no author, and 配合著
