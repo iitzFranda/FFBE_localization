@@ -127,6 +127,18 @@
     "18fdd549b2ed367a",
     "新远征"
   ],
+  "EXPLAIN_REWARD_1004": [
+    "804e4613b853567d",
+    "去莫古利大臣那里领取丰厚奖励吧！６４个花瓣纪念物可兑换１张★５概率１０％召唤券！"
+  ],
+  "EXPLAIN_REWARD_1010": [
+    "5a6957aec3baa08d",
+    "这是今天的登录奖励！别忘了每天免费的「彩虹水晶概率５％召唤」，库啵！"
+  ],
+  "EXPLAIN_REWARD_1011": [
+    "5a6957aec3baa08d",
+    "这是今天的登录奖励！别忘了每天免费的「彩虹水晶概率５％召唤」，库啵！"
+  ],
   "FRAGMENT_CONVERSION_EX_UNIT_CONFIRM_TEXT": [
     "37b94d7dc2fc990e",
     "<size=20>已选中<color=255:255:0>突破等级上限的兵员</color>。转换后，<color=255:255:0>该兵员将会消失</color>。※与合适的兵员合成，可回收突破等级上限所用的素材。</size>"
@@ -186,6 +198,14 @@
   "LIMITED_MISSION_ACCESS_WARNING": [
     "5ed70fd811a5362f",
     "※每日协调世界时８点重置挑战次数，最多恢复至<param=max_challenge>次。<br>若次数显示异常，请返回标题画面或重新启动游戏。"
+  ],
+  "LOGIN_BONUS_SPECIAL_MAIL_MSG_1039": [
+    "4cfd758067d4f7d2",
+    "纪念★５出现概率提升的每日奖励"
+  ],
+  "LOGIN_BONUS_SPECIAL_MAIL_TITLE_1039": [
+    "7c9854f312c4cd5a",
+    "纪念★５出现概率提升的登录奖励"
   ],
   "LOGIN_BONUS_TOTAL_NEXT_GET_DAYS": [
     "e4b209e30c562636",
@@ -367,6 +387,18 @@
     "5ed8944a85a9763f",
     "访客"
   ],
+  "SEARCH_ITEM_MISSION_NOTHING_ANNOTATION": [
+    "69d18943e0b5d71a",
+    "<br><br>※部分道具只能在次元夹缝中获得。<br>※制作时有一定概率获得特殊道具。"
+  ],
+  "SERVER_MSG_118": [
+    "6940212b0d058efe",
+    "金币总额有误。"
+  ],
+  "SERVER_MSG_151": [
+    "e1721c0d26caed7c",
+    "无法正常读取金币数据，操作已取消。<br>为保护你的数据，应用即将关闭。"
+  ],
   "SERVER_MSG_164": [
     "41bab0d4e6b68445",
     "无法读取本机游戏数据。"
@@ -374,6 +406,10 @@
   "SERVER_MSG_166": [
     "c6d4b8bce917fce0",
     "此次购买将超出每月宝石购买限额，无法购买。本月上限为<color=255: 247: 153>%s</color>。"
+  ],
+  "SERVER_MSG_200": [
+    "37dcce5b7944b8db",
+    "金币不足，无法购买礼包。"
   ],
   "SERVER_MSG_22": [
     "41bab0d4e6b68445",
@@ -395,9 +431,17 @@
     "41bab0d4e6b68445",
     "无法读取本机游戏数据。"
   ],
+  "SERVER_MSG_84": [
+    "8695948f6f346337",
+    "金币不足。"
+  ],
   "SERVER_MSG_922": [
     "41bab0d4e6b68445",
     "无法读取本机游戏数据。"
+  ],
+  "SERVER_MSG_99": [
+    "7305bc94450188dc",
+    "兑换后金币将超出持有上限，无法兑换。"
   ],
   "SG_INCREASE_ESPER_DMG": [
     "fbd02eaa09f2776a",
@@ -459,9 +503,29 @@
     "f5aeb0b6798a7470",
     "技能点"
   ],
+  "SUSPEND_DELETE_MISSION_CONFIRM_TEXT": [
+    "a5e19cc5555a15dc",
+    "删除中断的任务记录后，将返回主界面。<br>本次任务中获得的<color=255:255:0>兵员、道具和金币</color>都将丢失。<br><br>确定删除吗？"
+  ],
+  "SUSPEND_DELETE_RM_CONFIRM_TEXT": [
+    "8c4770dba1b011bd",
+    "删除中断的任务记录后，将返回主界面。<br>本次任务中获得的<color=255:255:0>兵员、道具、金币及挑战进度</color>都将丢失。<br><br>确定删除吗？"
+  ],
+  "TFA_BONUS_REWARD_LIST_DISCLAIMER_1": [
+    "85f30961b3ec07d1",
+    "各级别可获得的奖励不同。这里显示的是通关后，某项奖励在３个命运奖励选项中出现的概率。<br><br>※未计入首领等级和兵员提供的概率加成。实际概率请查看「可获得报酬」。"
+  ],
+  "TFA_BONUS_REWARD_LIST_DISCLAIMER_2": [
+    "7a7efc4f8bf8bf29",
+    "各级别可获得的奖励不同。这里显示的是通关后，某项奖励在３个命运奖励选项中出现的概率。"
+  ],
   "TFA_MAX_LEVEL": [
     "438f2d4ef4d8d687",
     "最高等级：<param=num>"
+  ],
+  "TFA_TOTAL_DROP_BONUS": [
+    "e935ccade3b5efcf",
+    "总掉落概率加成"
   ],
   "TITLE_DELETE_DATA": [
     "1534ecdfa219849b",
@@ -482,5 +546,17 @@
   "TUTORIAL_DOWNLOAD_SIZE": [
     "78ddfb9cef66a8a8",
     "本机数据大小：<param=size>"
+  ],
+  "UPGRADE_SCREEN_GIL": [
+    "9bf3be584c487500",
+    "持有金币："
+  ],
+  "USDP_POPUP_MAGIC_EVA": [
+    "544f70312a18f95a",
+    "魔法闪避率"
+  ],
+  "USDP_POPUP_PHYSICAL_EVA": [
+    "208680fef1c28f07",
+    "物理闪避率"
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "BUNDLE_OF_RICHES_BUNDLE_DESC": [
+    "66ee3dd6e7a597b8",
+    "4a69502fa81e1911",
+    "每天都能买１份，让金币装满你的口袋！"
+  ],
+  "EQUIP_GROW_NO_BONUS_EQUIP": [
+    "39047631ff5bf26f",
+    "1f8bdaa43dd2c6e4",
+    "所选装备不享受能力获取概率加成。"
+  ],
+  "EQUIP_GROW_NO_BONUS_UNIT": [
+    "a9021008f2187213",
+    "aefc902fa53ca78e",
+    "队伍中没有能提高能力获取概率的兵员。"
+  ],
+  "EQUIP_GROW_RARE_ABILITY_EXPLAIN": [
+    "5f1ea15c595f6170",
+    "aafb320b38c25c1a",
+    "可获得的能力取决于装备类型。这里显示的概率，是指每层通关后的３个备选项中，该能力至少出现１次的概率。"
+  ],
+  "GACHA_DETAIL": [
+    "7498ed5c5a47b8b6",
+    "f7915b6d52129d66",
+    "掉落比率"
+  ],
+  "ITEM_SELL_GIL_OVER": [
+    "409222eac62a3fe6",
+    "7aed3e8cb5b7a344",
+    "金币即将达到持有上限，超出部分将会损失。<br>仍要继续吗？"
+  ],
+  "SG_DAILY_LOGIN_INBOX_MESSAGE": [
+    "488b327c7d3fa502",
+    "3935d4acc08d77d8",
+    "第ｘ天奖励。获得Ｙ金币。"
+  ],
+  "UNIT_CLASSUP_SHORTAGE_GIL": [
+    "8695948f6f346337",
+    "53cbbf74fe58d791",
+    "金币不足。"
+  ],
+  "UNIT_NV_CLASS_UP_IMPOSSIBLE_CONFIRM_GIL": [
+    "21109dd4b94210f5",
+    "1b5ed7085beface8",
+    "・已备齐觉醒所需的金币<br>"
+  ],
+  "UNIT_SELL_GIL": [
+    "1c41c2a178aa300d",
+    "78e10c94a00093eb",
+    "金币"
+  ],
+  "UNIT_SELL_OVER_GIL": [
+    "6cf7b4875dd7a155",
+    "3a2f4cea2042fd8a",
+    "※将超出<color=255:255:0>金币持有上限</color>（超出部分不计入）"
+  ],
+  "UNIT_SELL_RESULT": [
+    "f4d2a1d7988e8a68",
+    "411bd243f7069ab2",
+    "已出售兵员，获得<param=gil>金币。"
+  ]
+}

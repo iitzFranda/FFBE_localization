@@ -19,6 +19,7 @@ from ffbe_cpk import to_fullwidth_display
 from ffbe_utils import FILE_PAT, get_latest_files, load_manifest_cache_from_paths
 from prepare_official_inputs import TABLE_SCOPE
 from official_terms import equivalent_descriptions, normalize_names
+from r54_catalog_terms import catalog_terms, shared_labels
 from r54_display import additions, canonical_actors, panel_labels, prose_changes, simplified_prose
 
 
@@ -482,6 +483,9 @@ def run(args, convert):
                 revised = simplified_prose(value)
                 if revised != value and safe(english_ui[key], revised):
                     group[key] = revised
+    widgets = shared_labels(english_ui, unit_ui | navigation, load(LOCALE / "r54-shared-ui.json"))
+    for group in (unit_ui, navigation):
+        group.update({k: widgets[k] for k in group.keys() & widgets.keys()})
     prior = unit_ui | load(args.options) | navigation | load(args.npc_names)
     protected = master.keys() | prior.keys()
     patches, sources = ui_catalog(english_ui, mainland, archived_ui, protected,
@@ -544,8 +548,10 @@ def run(args, convert):
     output.update(actors)
     prose = prose_changes(english, output)
     output.update(prose)
-    for key in prose.keys() & quest_pages["zh-CN"].keys():
-        quest_pages["zh-CN"][key] = prose[key]
+    terms_review = catalog_terms(english, output)
+    output.update(terms_review)
+    for key in (prose.keys() | terms_review.keys()) & quest_pages["zh-CN"].keys():
+        quest_pages["zh-CN"][key] = output[key]
     active = output | prior
     missing = {key for key, value in english_ui.items() if key not in protected and key not in patches
                and visible(value) and re.search(r"[a-zA-Z]{2,}", TAG.sub("", value))}
@@ -563,7 +569,7 @@ def run(args, convert):
         "quest_additions": len(quest_entries), "quest_pages": len(quest_pages["zh-CN"]),
         "quest_page_keys": len(quest_pages["en"]), "quest_corrections": len(corrections),
         "panel_labels": len(panels),
-        "r54_reviewed": reviewed,
+        "r54_reviewed": reviewed, "catalog_terms": len(terms_review), "shared_widgets": len(widgets),
         "npc_unit_names": len(actors), "simplified_prose": len(prose),
         "mainland_help": len(help_rows), "area_names": len(extra),
         "regional_corrections": len(regional), "terminology": terms, "mainland_prose": len(descriptions),

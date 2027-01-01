@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from build_shop_catalog import digest, load
 from extend_unit_catalog import english_index
+from r54_catalog_terms import shared_labels
 from r54_display import check_label, numbers, simplified_prose
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
@@ -94,6 +95,9 @@ def build(args):
     paralysis = "SUMMON_BEAST_BOARD_RESIST_BAD_STATE_PARALYSIS"
     if paralysis in navigation:
         navigation[paralysis] = simplified_prose(navigation[paralysis])
+    rates = "GACHA_DETAIL"
+    navigation.update(shared_labels({rates: "Drop Rates"}, navigation,
+                                    {rates: load(LOCALE / "r54-shared-ui.json")[rates]}))
     master = load(args.master)
     paths = installed_titles(args.bundle)
     text = english_index((args.packs / "mst_text.bin").read_bytes(), include=lambda k: bool(ROUTE.fullmatch(k)))
