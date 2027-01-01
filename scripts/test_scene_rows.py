@@ -2,7 +2,7 @@ import unittest
 
 from build_scene_rows import (
     LOCALE, applicable, canonical, chapter_edits, clean_reference, corrected_source,
-    digest, generate, hard, load, roles
+    digest, generate, hard, load, restore_tellers, roles
 )
 from prepare_story_rows import checked, select_members
 from puzzle_scenes import MAP, validate_answer
@@ -96,6 +96,33 @@ class StoryText(unittest.TestCase):
         self.assertEqual(data, {})
         self.assertEqual(report["ambiguous_rows"], 1)
         self.assertNotIn("dialogue_rows", report)
+        values, report, _ = generate(cache, str, {}, {}, {}, resolutions={digest(line): "带我回去。"})
+        self.assertEqual(values, {line: "带我回去。"})
+        self.assertEqual(report["ambiguous_rows"], 0)
+        self.assertEqual(report["resolved_conflicts"], 1)
+        for bad in ({"unknown": "随意选择。"}, {digest(line): "<page>带我回家。"}):
+            with self.assertRaisesRegex(ValueError, "conflict"):
+                generate(cache, str, {}, {}, {}, resolutions=bad)
+
+    def test_restore_only_a_missing_id_in_the_previous_display_column(self):
+        path = "common_lang/sd/event/sub11/Ver1_10.cpk"
+        names = {"300020": row("300020", "Villager") + "^村民"}
+        old = row("22", "<name=300020><br>Hi!<keywait>") + "^<name=200001>你好！<keywait>"
+        cache = shelf({})
+        cache["earlier"][path] = {"10_event_teller_sg.txt": names, "10_event_text_sg.txt": {"22": old}}
+        book = {path: {"22": digest(old)}}
+        fixes = restore_tellers(cache, book)
+        self.assertEqual(fixes, {old: "<name=300020>你好！<keywait>"})
+        self.assertEqual(generate(cache, str, {}, {}, {})[0], {})
+        self.assertEqual(generate(cache, str, {}, {}, {}, chapters=fixes)[0], fixes)
+        names["200001"] = row("200001", "Sage") + "^贤者"
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            restore_tellers(cache, book)
+        names.clear()
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            restore_tellers(cache, book)
+        with self.assertRaisesRegex(ValueError, "previous"):
+            restore_tellers(cache, {path: {"22": digest(old + " ")}})
 
     def test_roles_keep_scope_and_dont_replace_a_user_name(self):
         labels = {"1": row("1", "Captain"), "2": row("2", "???")}

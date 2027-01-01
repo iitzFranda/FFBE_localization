@@ -159,23 +159,29 @@ def corrected_source(key, en):
     return en.replace(*repair)
 
 
-def chapter_edits(cache, book):
+def chapter_edits(cache, book, *, revisions=False):
     """Anchor authored lines to one pack, table, row ID and all source columns."""
     result = {}
     for path, entries in book.items():
-        m = re.fullmatch(r"common_lang/sd/(map|event)[2-5]?/[0-9]+/Ver[0-9]+_([0-9]+)\.cpk", path)
+        m = re.fullmatch(r"common_lang/sd/(map|event)[2-5]?/(?:sub)?[0-9]+/Ver[0-9]+_([0-9]+)\.cpk", path)
         if not m:
             raise ValueError("Unexpected chapter path: " + path)
         name = "map_text_sg.txt" if m[1] == "map" else m[2] + "_event_text_sg.txt"
-        tables = cache["installed"].get(path, cache["earlier"].get(path, {}))
+        tables = cache["earlier"].get(path, {})
+        if not revisions:
+            tables = cache["installed"].get(path, tables)
         original = tables.get(name, {})
         for key, (expected, text) in entries.items():
             row = original.get(key)
             if not row or digest(row) != expected:
                 raise ValueError(f"Review source for {path}:{key}")
             fields = row.split("^")
-            if (len(fields) not in (7, 8, 9, 10) or fields[0] != key or not fields[1]
-                    or (len(fields) == 10 and fields[9] not in ("", fields[1]))):
+            if len(fields) not in (7, 8, 9, 10) or fields[0] != key or not fields[1]:
+                raise ValueError(f"Invalid chapter row: {path}:{key}")
+            translated = len(fields) == 10 and fields[9] not in ("", fields[1])
+            if revisions and (not translated or fields[9] == text):
+                raise ValueError(f"Expected a changed previous translation: {path}:{key}")
+            if translated and not revisions:
                 raise ValueError(f"Chapter row already has a translation: {path}:{key}")
             # Retain the speaker, speed, timing and interaction commands. Only
             # discretionary word wrapping may differ from the original line.
@@ -187,9 +193,35 @@ def chapter_edits(cache, book):
     return result
 
 
-def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None):
+def restore_tellers(cache, book):
+    """Use the original speaker ID when the old translation references a missing one."""
+    corrected = {}
+    for path, keys in book.items():
+        match = re.fullmatch(r"common_lang/sd/event/(?:sub)?[0-9]+/Ver[0-9]+_([0-9]+)\.cpk", path)
+        if not match:
+            raise ValueError("Invalid speaker repair path: " + path)
+        table = cache["earlier"].get(path, {})
+        names = table.get(match[1] + "_event_teller_sg.txt", {})
+        lines = table.get(match[1] + "_event_text_sg.txt", {})
+        entries = corrected.setdefault(path, {})
+        for key, signature in keys.items():
+            row = lines.get(key, "")
+            fields = row.split("^")
+            if digest(row) != signature or len(fields) != 10:
+                raise ValueError(f"Review previous speaker row at {path}:{key}")
+            current = re.findall(r"<name=(3[0-9]{5})>", fields[1])
+            stale = re.findall(r"<name=(2[0-9]{5})>", fields[9])
+            if (len(current) != 1 or len(stale) != 1 or current[0] not in names or stale[0] in names):
+                raise ValueError(f"Ambiguous speaker repair at {path}:{key}")
+            text = fields[9].replace("<name=" + stale[0] + ">", "<name=" + current[0] + ">")
+            entries[key] = [signature, text]
+    return chapter_edits(cache, corrected, revisions=True)
+
+
+def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None, resolutions=None):
     puzzles = puzzles or {}
     chapters = chapters or {}
+    resolutions = resolutions or {}
     puzzle_rows = set()
     exact, inside, names = references(cache, lru_cache(maxsize=60000)(convert))
     chosen = {}
@@ -207,7 +239,7 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
                 for key, row in lines.items():
                     cols = row.split("^")
                     en = cols[1]
-                    if section == "earlier" and cols[9] and cols[9] != en:
+                    if section == "earlier" and cols[9] and cols[9] != en and row not in chapters:
                         continue
                     plain = body(en)
                     puzzle = EVENT.fullmatch(path) and not teller and digest(row) in puzzles
@@ -262,8 +294,20 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
         raise ValueError("Unmatched scene amendments: " + ", ".join(sorted(edits.keys() - used)))
     if puzzle_rows != puzzles.keys():
         raise ValueError("Unknown Dollhouse line: " + ", ".join(sorted(puzzles.keys() - puzzle_rows)))
+    resolved = set()
     for key in conflicts:
-        del chosen[key]
+        marker = digest(key)
+        if marker not in resolutions:
+            del chosen[key]
+            continue
+        text = resolutions[marker]
+        source = key.split("^")[1]
+        if not applicable(source, text) or controls(source) != controls(text):
+            raise ValueError("Invalid reviewed conflict: " + marker)
+        chosen[key] = text
+        resolved.add(marker)
+    if resolved != resolutions.keys():
+        raise ValueError("Unmatched reviewed conflict")
     if not chapters.keys() <= chosen.keys():
         raise ValueError("Missing or conflicting authored chapter text")
     totals = Counter()
@@ -281,7 +325,8 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
         by_group[group]["localized"] += 1
     totals["packs"] = len(paths)
     totals["distinct_rows"] = len(chosen)
-    totals["ambiguous_rows"] = len(conflicts)
+    totals["ambiguous_rows"] = len(conflicts) - len(resolved)
+    totals["resolved_conflicts"] = len(resolved)
     totals["authored_chapter_keys"] = len(chapters)
     return chosen, dict(totals, by_source=by_source, by_group=by_group), missing
 
@@ -289,16 +334,19 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
 def build(cache, destination):
     from opencc import OpenCC
     material = json.loads(checked(cache.read_bytes()))
-    chapters, stats_by_file = {}, {}
-    for file in sorted((LOCALE / "chapters").glob("*.json")):
-        rows = chapter_edits(material, load(file))
+    chapters = restore_tellers(material, load(LOCALE / "restore-tellers.json"))
+    stats_by_file = {"restore-tellers.json": len(chapters)}
+    edited = LOCALE / "revisions"
+    for file in sorted([*(LOCALE / "chapters").glob("*.json"), *edited.glob("*.json")]):
+        rows = chapter_edits(material, load(file), revisions=file.parent == edited)
         for key, value in rows.items():
             if chapters.setdefault(key, value) != value:
                 raise ValueError("Inconsistent chapter translations in " + file.name)
-        stats_by_file[file.stem] = len(rows)
+        stats_by_file[file.relative_to(LOCALE).as_posix()] = len(rows)
     data, stats, missing = generate(material, OpenCC("t2s").convert, load(LOCALE / "speaker-names.json"),
                                     load(LOCALE / "scene-edits.json"), load(LOCALE / "official-field.json"),
-                                    load(LOCALE / "dollhouse-lines.json"), chapters)
+                                    load(LOCALE / "dollhouse-lines.json"), chapters,
+                                    load(LOCALE / "scene-resolutions.json"))
     stats["authored_files"] = stats_by_file
     destination.mkdir(exist_ok=True, parents=True)
     (destination / "scene-rows.json").write_bytes(document(data))
