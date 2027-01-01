@@ -155,8 +155,18 @@ BROKEN_BRACKETS = {
 }
 
 
+# In SPR35 the same raw teller 300001 is reused for an actual soldier
+# in SPR34. Bind just these six replies to Elle's existing NPC entry.
+ELLE_REPLIES = {
+    "05fd4c5a25302513", "f41a1e592d51f489", "c7b069f6a6c55394",
+    "0f820b2f7a85bedc", "c84e769e237b9bec", "6230bebef65e9ca7",
+}
+
+
 def corrected_source(key, en):
     repair = PAUSE_TYPOS.get(key) or BROKEN_BRACKETS.get(key)
+    if key in ELLE_REPLIES:
+        repair = ("<name=300001>", "<name_npc=100002600>")
     if not repair:
         return en
     if en.count(repair[0]) != 1:
@@ -195,8 +205,8 @@ def chapter_edits(cache, book, *, revisions=False):
                 raise ValueError(f"Expected a changed previous translation: {path}:{key}")
             if translated and not revisions:
                 raise ValueError(f"Chapter row already has a translation: {path}:{key}")
-            # Retain the speaker, speed, timing and interaction commands. Only
-            # discretionary word wrapping may differ from the original line.
+            # Validate the approved display source, including pinned repairs,
+            # then allow only discretionary line wrapping.
             en = corrected_source(expected, fields[1])
             if broken(en) or not applicable(en, text) or controls(en) != controls(text):
                 raise ValueError(f"Unexpected chapter controls or display text at {path}:{key}")

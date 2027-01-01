@@ -1,6 +1,6 @@
 import unittest
 
-from build_scene_rows import digest, generate, mainland_wording
+from build_scene_rows import ELLE_REPLIES, corrected_source, digest, generate, mainland_wording
 from prepare_script_anchors import checked_anchors, script_lines
 from scene_inventory import inventory, layout_check
 from script_matches import bind_speaker, projection
@@ -11,6 +11,14 @@ def row(en, key="10"):
 
 
 class OriginalScriptTests(unittest.TestCase):
+    def test_elle_rebinding_does_not_edit_shared_tellers_or_other_replies(self):
+        source = "<name=300001><br>Here!<wait=50>"
+        for key in ELLE_REPLIES:
+            self.assertEqual(corrected_source(key, source), "<name_npc=100002600><br>Here!<wait=50>")
+            with self.assertRaisesRegex(ValueError, "source marker"):
+                corrected_source(key, source.replace("300001", "300002"))
+        self.assertEqual(corrected_source(digest(source), source), source)
+
     def test_name_correction_beats_archive_only_for_the_pinned_teller_row(self):
         p = "common_lang/sd/event2/SPR33/Ver9_12.cpk"
         file = "12_event_teller_sg.txt"
