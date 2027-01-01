@@ -256,9 +256,10 @@ def check_unit_guides(archive, pages):
                 raise ValueError(f"Rebuild unit-captions.zip and shop-captions.zip for {name}")
 
 
-def extend(base, packs, inputs, output, font):
+def extend(base, packs, inputs, output, font, banner_bundle=None):
     from build_unit_captions import unit_guides
     from guide_insets import apply_insets, load_insets
+    from render_event_titles import event_tiles
 
     if base.resolve() == output.resolve():
         raise ValueError("Keep the previous artwork bundle intact")
@@ -267,6 +268,7 @@ def extend(base, packs, inputs, output, font):
     controls = json.loads((LOCALE / "global-controls.json").read_text("utf8"))
     areas = json.loads((LOCALE / "official-areas.json").read_text("utf8"))
     extra = json.loads((LOCALE / "adapted-guides.json").read_text("utf8"))
+    vortex = list(event_tiles(banner_bundle, inputs, font)) if banner_bundle else []
     insets = load_insets()
     inset_pages = len(insets)
     inset_labels = sum(len(v["labels"]) for v in insets.values())
@@ -284,7 +286,7 @@ def extend(base, packs, inputs, output, font):
                     dst.writestr(name, raw)
             for name, size, rect, original, translated in chain(
                     official_art(packs, inputs, frames, singles, font), global_art(packs, inputs, controls, areas, font),
-                    adapted_help(packs, extra, font)):
+                    adapted_help(packs, extra, font), vortex):
                 if name in metadata or not re.fullmatch(r"[A-Za-z0-9_.+-]+\.png", name):
                     raise ValueError("Duplicate or invalid UI control: " + name)
                 if name in insets:
@@ -302,11 +304,13 @@ def extend(base, packs, inputs, output, font):
     signature = hashlib.sha256(json.dumps(verified, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return {"inset_pages": inset_pages, "inset_labels": inset_labels,
             "atlas_frames": len(frames), "standalone": len(singles), "global_controls": len(controls),
-            "area_banners": len(areas), "adapted_guides": len(extra), "total": len(metadata), "layout": signature}
+            "area_banners": len(areas), "vortex_banners": len(vortex), "adapted_guides": len(extra),
+            "total": len(metadata), "layout": signature}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("base", "packs", "inputs", "output", "font"):
         parser.add_argument("--" + flag, type=Path, required=True)
+    parser.add_argument("--banner-bundle", type=Path, help="r54 import ZIP for the additional Vortex panels")
     print(json.dumps(extend(**vars(parser.parse_args()))))

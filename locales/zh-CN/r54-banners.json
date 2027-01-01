@@ -1,0 +1,664 @@
+{
+  "jp_event_3033_en.png": [
+    "r54/content-r44.zip",
+    "",
+    "0ac1ade437994cf4",
+    "doll",
+    [
+      "剧情活动",
+      "人偶屋之谜",
+      "可获得能力觉醒素材与活动限定兵员！"
+    ]
+  ],
+  "jp_event_5062_en.png": [
+    "r54/content-r53.zip",
+    "",
+    "0be8e0d9bf31579b",
+    "spider",
+    [
+      "高难度任务",
+      "巨蛛的庆典",
+      "弱点：风",
+      "３０００宝石、神秘水晶",
+      "还有圣诞多米诺碎片等好礼！"
+    ]
+  ],
+  "event_3301_epilogue.png": [
+    "r54/content-r45.zip",
+    "",
+    "a5fdfe7a773848fa",
+    "inherit",
+    [
+      "尾声",
+      "传承之旅"
+    ]
+  ],
+  "spd_2024_bn_list_kyukyoku.png": [
+    "r54/season5-data-r40.zip",
+    "Ver1_spdungeon8.cpk",
+    "faaf9cf5e3564478",
+    "summon",
+    [
+      "究极召唤",
+      "失去雷因与樱后，雷根一行逃往卢恩菲利亚。",
+      "阿沙尔仍在身后穷追不舍……"
+    ]
+  ],
+  "event_218.png": [
+    "r54/data-010.zip",
+    "",
+    "a92e2c08c0b4989a",
+    "cn",
+    [
+      "spd_bn_list_00006.png",
+      "977d6b788dd12e93"
+    ]
+  ],
+  "event_225.png": [
+    "r54/data-010.zip",
+    "",
+    "06e96fc8af89ab91",
+    "cn",
+    [
+      "spd_bn_list_00002.png",
+      "86742a4388b36d0c"
+    ]
+  ],
+  "event_224.png": [
+    "r54/data-010.zip",
+    "",
+    "b0d48f5388ce7ccf",
+    "cn",
+    [
+      "spd_bn_list_00001.png",
+      "9561d4154cae5354"
+    ]
+  ],
+  "event_217.png": [
+    "r54/data-010.zip",
+    "",
+    "b46ad292a1487bf9",
+    "cn",
+    [
+      "spd_bn_list_00005.png",
+      "5b20afc5358895b6"
+    ]
+  ],
+  "event_226.png": [
+    "r54/data-010.zip",
+    "",
+    "1b45735b1781f798",
+    "cn",
+    [
+      "spd_bn_list_00003.png",
+      "4ed13e3926c1f4ef"
+    ]
+  ],
+  "event_219.png": [
+    "r54/data-010.zip",
+    "",
+    "c87675f712dfef01",
+    "cn",
+    [
+      "spd_bn_list_00009.png",
+      "f94873ac68fa0e04"
+    ]
+  ],
+  "event_221.png": [
+    "r54/data-010.zip",
+    "",
+    "a7bfd0fdffa83068",
+    "cn",
+    [
+      "spd_bn_list_00012_02.png",
+      "5961332ccc14fda8"
+    ]
+  ],
+  "event_401.png": [
+    "r54/data-010.zip",
+    "",
+    "c52d7fd3d94b9237",
+    "cn",
+    [
+      "spd_20161021_bn_list_ffbe.png",
+      "91b552c3fa6428ab"
+    ]
+  ],
+  "event_899.png": [
+    "r54/data-010.zip",
+    "",
+    "123ebb5f71873a6f",
+    "cn",
+    [
+      "spd_bn_top_00003.png",
+      "da00b13f0eb99376"
+    ]
+  ],
+  "event_216.png": [
+    "r54/data-010.zip",
+    "",
+    "9f4fe4d2609b1384",
+    "wealth",
+    [
+      "spd_bn_list_00004.png",
+      "c758bded6ca0457e",
+      "富豪之间"
+    ]
+  ],
+  "event_963.png": [
+    "r54/data-010.zip",
+    "",
+    "6a81ac6fd807559a",
+    "vengeful",
+    [
+      "global_spd_bn_list_00055.png",
+      "444912966d116a48",
+      "复仇之间",
+      "挑战国际版原创高难度任务，库啵！"
+    ]
+  ],
+  "event_227.png": [
+    "r54/data-010.zip",
+    "",
+    "bc208b4d4b0aee77",
+    "cryst",
+    [
+      "晶石之间",
+      "获取能力觉醒素材！"
+    ]
+  ],
+  "event_229.png": [
+    "r54/data-010.zip",
+    "",
+    "bc208b4d4b0aee77",
+    "cryst",
+    [
+      "晶石之间",
+      "获取能力觉醒素材！"
+    ]
+  ],
+  "event_228.png": [
+    "r54/data-010.zip",
+    "",
+    "f76beac42518d6d4",
+    "forticite",
+    [
+      "辉石之间",
+      "获取勇气能力觉醒素材！"
+    ]
+  ],
+  "event_301.png": [
+    "r54/data-010.zip",
+    "",
+    "1a8c8292aed5f685",
+    "vault",
+    [
+      "一周年纪念迷宫",
+      "秘密的宝物库"
+    ]
+  ],
+  "event_302.png": [
+    "r54/data-010.zip",
+    "",
+    "1a8c8292aed5f685",
+    "vault",
+    [
+      "一周年纪念迷宫",
+      "秘密的宝物库"
+    ]
+  ],
+  "event_318.png": [
+    "r54/data-010.zip",
+    "",
+    "b5ec8a7c395c446e",
+    "blue",
+    [
+      "青魔法之间",
+      "带特定兵员出战，学习青魔法！"
+    ]
+  ],
+  "event_dark_visions.png": [
+    "r54/data-010.zip",
+    "",
+    "a8dd2e67eb3231d6",
+    "vision",
+    [
+      "暗黑幻境",
+      "混沌降临"
+    ]
+  ],
+  "event_1199.png": [
+    "r54/data-010.zip",
+    "",
+    "08860f4156173a1d",
+    "purge",
+    [
+      "炼狱降临",
+      "挑战赢取宝石和限定徽章！"
+    ]
+  ],
+  "event_9961.png": [
+    "r54/data-010.zip",
+    "",
+    "00f4cc56f6ea3cba",
+    "rush",
+    [
+      "炼狱降临连战",
+      "可获得宝石与「炼狱征服者」！"
+    ]
+  ],
+  "event_909.png": [
+    "r54/data-010.zip",
+    "",
+    "f8a7054faeff0c3d",
+    "trial",
+    [
+      "系列头目战",
+      "挑战来自异世界的强敌，库啵！"
+    ]
+  ],
+  "event_898.png": [
+    "r54/data-010.zip",
+    "",
+    "f0e7cfbd10759fb8",
+    "trial",
+    [
+      "十二武具之间",
+      "最多可派出１０名兵员参战，库啵！"
+    ]
+  ],
+  "event_1899.png": [
+    "r54/data-010.zip",
+    "",
+    "34adfc1c26a1fc34",
+    "types",
+    [
+      "十二种族讨伐战",
+      "收集配方，制作各类种族杀手！"
+    ]
+  ],
+  "event_9130.png": [
+    "r54/content-r47.zip",
+    "Ver1_spdungeon9.cpk",
+    "d2d9b51dee92a0a9",
+    "trueboss",
+    [
+      "真·系列首领战",
+      "挑战系列经典首领，觉醒至ＮＶ＋！"
+    ]
+  ],
+  "spd_20201231_bn_list_Chronicle_FF15.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "f37b86ccfd93b076",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20210129_bn_list_Chronicle_FF9_02.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "8330baf2053f6bc8",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20210319_bn_list_Chronicle_FF11.png": [
+    "r54/content-003.zip",
+    "",
+    "e09301bd5d219b35",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20210225_bn_list_Chronicle_FFBE2nd_01.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "301483aa4a359ce3",
+    "chronicle",
+    [
+      "编年战斗",
+      "第２季"
+    ]
+  ],
+  "spd_20210331_bn_list_Chronicle_FF7.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "b9f28ee406dd7b08",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20210430_bn_list_Chronicle_FF6.png": [
+    "r54/content-003.zip",
+    "",
+    "34746e7f31ca5a7d",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20210510_bn_list_Chronicle_FF0.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "13daf84fa4742d35",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20210531_bn_list_Chronicle_FFBE3rd_01.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "9da3f3a4e00336f8",
+    "chronicle",
+    [
+      "编年战斗",
+      "第３季"
+    ]
+  ],
+  "spd_20210630_bn_list_Chronicle_FF10.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "a500641c74dcdf82",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20210730_bn_list_Chronicle_FFBE4th_01.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "5ef3759ec1979a99",
+    "chronicle",
+    [
+      "编年战斗",
+      "第４季"
+    ]
+  ],
+  "spd_20210810_bn_list_Chronicle_FF5_01.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "c671e973003a97de",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20211029_bn_list_Chronicle_FF8_01.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "8dd466d5f8248629",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20211130_bn_list_Chronicle_FF1_01.png": [
+    "r54/content-003.zip",
+    "",
+    "c05227808017383d",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20220210_bn_list_Chronicle_FF2_01.png": [
+    "r54/content-003.zip",
+    "",
+    "af5623f37ea183c3",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20220621_bn_list_Chronicle_FF3.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "d5e4a11be4fa95e0",
+    "chronicle",
+    [
+      "编年战斗",
+      ""
+    ]
+  ],
+  "spd_20210831_bn_list_Chronicle_FF4_02.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "bd61a12156bc0d7f",
+    "boss7040",
+    [
+      "编年战斗",
+      "斯卡米留尼",
+      "可获得配方、勇气徽章等好礼！"
+    ]
+  ],
+  "spd_20220228_bn_list_Chronicle_FF12_03.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "456c4c4ab56bda98",
+    "boss7120",
+    [
+      "编年战斗",
+      "审判者基斯",
+      "可获得配方、勇气徽章等好礼！"
+    ]
+  ],
+  "spd_20211007_bn_list_Chronicle_FFBE.png": [
+    "r54/content-003.zip",
+    "",
+    "7ddfbea61cf3ede6",
+    "boss7190",
+    [
+      "再临帝王・编年战斗",
+      "镜像恶龙・邪煞",
+      "可获得配方、勇气徽章等好礼！"
+    ]
+  ],
+  "spd_20211007_bn_list_Chronicle_FFBE_ex.png": [
+    "r54/content-003.zip",
+    "",
+    "636d4df05514e50f",
+    "boss7191",
+    [
+      "再临帝王・编年战斗",
+      "武器・邪煞",
+      "可获得神秘水晶、宝石等好礼！"
+    ]
+  ],
+  "event_7200.png": [
+    "r54/content-002.zip",
+    "",
+    "04b2e62bc407bf99",
+    "boss7200",
+    [
+      "编年战斗",
+      "诸修罗妄魂战",
+      "可获得配方、勇气徽章等好礼！"
+    ]
+  ],
+  "spd_20210510_bn_list_Chronicle_FFBE_TetraSlyphid.png": [
+    "r54/phone-tested-data-r24.zip",
+    "",
+    "3d356398fcd2de44",
+    "boss7003",
+    [
+      "编年战斗",
+      "失控四方风精灵",
+      "仅限ＦＦＢＥ兵员，赢取神秘水晶与限定徽章！"
+    ]
+  ],
+  "spd_20241111_bn_list_weapon.png": [
+    "r54/season5-data-r40.zip",
+    "",
+    "ff79dd40ee177c82",
+    "arms6511",
+    [
+      "极武器任务",
+      "圣王之力解放",
+      "水属性兵员获得能力加成！",
+      "通关可获得「抵抗圣王之力的意志」！"
+    ]
+  ],
+  "spd_20241120_bn_list_LoM_crown.png": [
+    "r54/season5-data-r40.zip",
+    "",
+    "cf4468f2ae995598",
+    "arms4653",
+    [
+      "真王冠任务",
+      "琉昂街道之战",
+      "仅限火属性兵员出战！",
+      "获取夏罗的大师王冠，觉醒他的能力！"
+    ]
+  ],
+  "spd_20241130_bn_list_FF8_weapon.png": [
+    "r54/season5-data-r40.zip",
+    "",
+    "47f4a1cda715e497",
+    "arms4662",
+    [
+      "真武器任务",
+      "解放的欲望魔女",
+      "持有的ＦＦＶＩＩＩ兵员获得能力加成！",
+      "通关可获得「左轮枪刃（ＦＦＶＩＩＩ）」！"
+    ]
+  ],
+  "spd_20241227_bn_list_FF7_crown.png": [
+    "r54/season5-data-r40.zip",
+    "",
+    "90a47d58d2cff49c",
+    "arms4672",
+    [
+      "极王冠任务",
+      "塔克斯乱入",
+      "仅限「反叛者们」类别兵员挑战！",
+      "获取专属大师王冠，觉醒星之旅人蒂法的能力！"
+    ]
+  ],
+  "spd_20241227_bn_list_papuwa_weapon.png": [
+    "r54/season5-data-r40.zip",
+    "",
+    "5e0e0f9a7d659d4a",
+    "arms6532",
+    [
+      "真武器任务",
+      "巴布亚岛秋季大决战",
+      "「被召集的人们」类别兵员获得能力加成！",
+      "挑战可获得「帕普瓦的草裙」！"
+    ]
+  ],
+  "spd_20241227_bn_list_FF7_weapon.png": [
+    "r54/season5-data-r40.zip",
+    "",
+    "0c68a822f1a920af",
+    "arms4671",
+    [
+      "极武器任务",
+      "神罗战士的荣耀",
+      "ＦＦＶＩＩ兵员获得能力加成！",
+      "挑战可获得「赛特拉战斗记录」！"
+    ]
+  ],
+  "spd_20250110_bn_list_FF7_weapon.png": [
+    "r54/season5-data-r40.zip",
+    "",
+    "8d9d4294e0a766c6",
+    "arms6542",
+    [
+      "极武器任务",
+      "沉睡在棺中的混沌生物",
+      "火属性兵员获得能力加成！",
+      "挑战可获得「猛兽战技」！"
+    ]
+  ],
+  "spd_20250120_bn_list_guruguru_weapon.png": [
+    "r54/season5-data-r40.zip",
+    "",
+    "f688ecb61fb9f749",
+    "arms4682",
+    [
+      "真武器任务",
+      "地狱大公",
+      "持有的「救世者们」类别兵员获得能力加成！",
+      "挑战可获得「星尘剑」！"
+    ]
+  ],
+  "event_402.png": [
+    "r54/data-010.zip",
+    "",
+    "9f56a7b7ca644d07",
+    "short",
+    [
+      "短篇故事",
+      "通关角色故事，解锁新能力！"
+    ]
+  ],
+  "event_3279.png": [
+    "r54/data-010.zip",
+    "",
+    "d727dc41ce72554e",
+    "chapter",
+    [
+      "第４章",
+      "魔将的谱系"
+    ]
+  ],
+  "event_3282.png": [
+    "r54/data-010.zip",
+    "",
+    "df716bb266e7f111",
+    "chapter",
+    [
+      "第５章　后篇",
+      "破灭的幻兽"
+    ]
+  ],
+  "event_3264.png": [
+    "r54/overwrite-repair-2.zip",
+    "",
+    "fa5e6bb56be007b2",
+    "chapter",
+    [
+      "第５章",
+      "再临帝王"
+    ]
+  ],
+  "event_7170.png": [
+    "r54/data-010.zip",
+    "",
+    "f9b4cb63a63a28a8",
+    "rush7170",
+    [
+      "活动　首领生存连战",
+      "绝岛强敌连战",
+      "赢取活动限定装备，召唤指定范围内的兵员！"
+    ]
+  ],
+  "event_7180.png": [
+    "r54/data-010.zip",
+    "",
+    "3e50322c9dcfbde9",
+    "rush7180",
+    [
+      "活动　首领生存连战",
+      "沃伦基地封印区域・强敌连战",
+      "赢取活动限定装备与神秘水晶！"
+    ]
+  ]
+}
