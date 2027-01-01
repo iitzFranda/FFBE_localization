@@ -16,6 +16,7 @@ from build_shop_catalog import digest, load
 from build_unit_item_zh_cn import CONTROL, HAN, same_format
 from ffbe_cpk import _TocParser, iter_sg_records, patch_cpk_sg_zh_cn_column, to_fullwidth_display
 from prepare_official_inputs import MAINLAND_SHA256
+from puzzle_scenes import map_additions
 
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
@@ -201,13 +202,24 @@ def append_fields(apk, bundle, base, output, convert):
                         info = tarfile.TarInfo(path)
                         info.size = len(updated)
                         target.addfile(info, BytesIO(updated))
+                        previous.add(path)
                         counts["new_packs"] += 1
-            counts["retained_packs"] = len(previous)
+            counts["retained_packs"] = len(previous) - counts["new_packs"]
             shared, counts["common_speakers"] = shared_speakers(r54, mainland, convert)
             info = tarfile.TarInfo(COMMON_PACK)
             info.size = len(shared)
             target.addfile(info, BytesIO(shared))
             counts["new_packs"] += 1
+            for path, data, prompt_count, filled in map_additions(r54, load(LOCALE / "dollhouse-maps.json")):
+                if path in previous:
+                    raise ValueError("Duplicate puzzle map: " + path)
+                info = tarfile.TarInfo(path)
+                info.size = len(data)
+                target.addfile(info, BytesIO(data))
+                counts["new_packs"] += 1
+                counts["puzzle_maps"] += 1
+                counts["puzzle_prompts"] += prompt_count
+                counts["puzzle_previously_empty"] += filled
         pending.replace(output)
     return dict(counts)
 

@@ -17,6 +17,14 @@ PANEL_COST = {
 }
 PANEL_LABEL = re.compile(r"MST_PANEL_QUEST_(?:NAME|DES|MOOGLE_TEXT|SCHEDULE_NAME|SCHEDULE_DES)_\d+"
                          r"|MST_ITEM_NAME_120900186[89]")
+DISPLAY = re.compile(
+    r"MST_(?:(?:MISSION|DUNGEONS|AREA|NPC|MONSTER|MONSTER_SKILL|MONSTERDICTIONARY|STORY|STORYSUB"
+    r"|LAND|TOWN|RECIPE_BOOK|BEAST|QUEST|BEASTSKILL)_NAME|CHALLENGE_(?:NAME|COND_INFO_DETAIL|REWARD_DETAIL)"
+    r"|CAPTURE_INFO|(?:MONSTERDICTIONARY|MATERIA)_(?:SHORT|LONG)DESCRIPTION|BEASTSKILL_DESCRIPTION"
+    r"|SEASON_EVENT_(?:ABILITY_(?:TYPE_)?(?:NAME|DESCRIPTION)|NAME|DESCRIPTION)"
+    r"|EMBLEM_ITEM(?:_EXPLAIN)?|RULE_(?:COND|DESC|UNIT_DES|NAME)|QUESTSUB_(?:NAME|STORY|TARGET_PARAM|GOAL_DETAIL)"
+    r"|DAILY_QUEST_DETAIL)_\d+[A-Z]?"
+)
 
 
 def numbers(text):
@@ -34,6 +42,22 @@ def check_label(key, source, text):
         raise ValueError(f"Invalid Chinese display text for {key}")
 
 
+def additions(english, occupied, reviewed):
+    """Only fill missing, individually reviewed r54 display fields."""
+    result = {}
+    for key, (expected, text) in reviewed.items():
+        if not DISPLAY.fullmatch(key) or key not in english or key in occupied:
+            raise ValueError("Unsupported or already translated r54 field: " + key)
+        source = english[key]
+        if digest(source) != expected:
+            raise ValueError("Review updated r54 text: " + key)
+        check_label(key, source, text)
+        if numbers(source) != numbers(text):
+            raise ValueError("Changed numeric data: " + key)
+        result[key] = text
+    return result
+
+
 def panel_labels(english, localized, reviewed):
     """r54 supplies the actual Lapis targets. Never reuse an amount from another release."""
     changes, costs, used = {}, {}, set()
@@ -47,7 +71,9 @@ def panel_labels(english, localized, reviewed):
             if costs.setdefault(m[2], amount) != amount:
                 raise ValueError("Panel name and instruction disagree: " + key)
             number = to_fullwidth_display(amount)
-            text = (f"累计使用{number}宝石" if m[1] == "NAME" else
+            # The same title is used in an eight-glyph grid and in a
+            # single-line details header. Keep the amount in one piece.
+            text = (f"花{number}宝石" if m[1] == "NAME" else
                     f"在游戏中累计使用{number}宝石。每次消费都会计入进度。")
         elif key in reviewed:
             expected, text = reviewed[key]

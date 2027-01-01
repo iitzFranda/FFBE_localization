@@ -567,6 +567,7 @@ def patch_cpk_sg_zh_cn_column(
     column: int = 9,
     *,
     teller_names_only: bool = False,
+    skip_unlisted: bool = False,
 ) -> tuple[bytes, dict[str, int]]:
     """
     在 CPK 的每个 _sg.txt 行尾追加一列简中译文（原地修补字节流）。
@@ -589,7 +590,7 @@ def patch_cpk_sg_zh_cn_column(
     rows_by_file = cn_rows or {}
 
     for fn, plain, fsize_pos, exsize_pos, foff_pos, fsize_dt, exsize_dt, foff_dt in parser.sg_entries():
-        if teller_names_only and fn not in rows_by_file:
+        if (teller_names_only or skip_unlisted) and fn not in rows_by_file:
             continue
         text = plain.decode("utf-8", "replace")
         translations = rows_by_file.get(fn, {})

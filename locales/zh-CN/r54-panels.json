@@ -333,139 +333,275 @@
   ],
   "MST_PANEL_QUEST_NAME_1000104": [
     "10c3b1be3aabbbe1",
-    "在任务中使用极限技！"
+    "任务中使用极限技"
   ],
   "MST_PANEL_QUEST_NAME_1000105": [
     "b216cfd2e30fafc6",
-    "击败塞壬，让她成为伙伴！"
+    "击败并招募塞壬"
+  ],
+  "MST_PANEL_QUEST_NAME_1000107": [
+    "184d65256168a6b5",
+    "探索土之神殿"
   ],
   "MST_PANEL_QUEST_NAME_1000108": [
     "21db1d1748c5dabf",
-    "在任务中使用召唤兽！"
+    "任务中使用召唤兽"
+  ],
+  "MST_PANEL_QUEST_NAME_1000109": [
+    "1dfff00e5cee971e",
+    "通关「芙兰街道」海潮大道"
+  ],
+  "MST_PANEL_QUEST_NAME_1000202": [
+    "5a6dd1732206fe8d",
+    "参加斗技场参战"
   ],
   "MST_PANEL_QUEST_NAME_1000205": [
     "8560f62dc2398a3d",
-    "击败伊弗利特，让它成为伙伴！"
+    "击败伊弗利特"
+  ],
+  "MST_PANEL_QUEST_NAME_1000207": [
+    "8c26025fffeb88ba",
+    "参加竞技场战斗"
   ],
   "MST_PANEL_QUEST_NAME_1000208": [
     "962a916fe77e5baa",
-    "将能力觉醒至＋１！"
+    "能力觉醒至＋１"
+  ],
+  "MST_PANEL_QUEST_NAME_1000209": [
+    "b16c922b0c3b9a46",
+    "通关兰泽尔特遗迹最深处"
   ],
   "MST_PANEL_QUEST_NAME_1010101": [
     "21c8adddaed626b1",
-    "累计发动１０次极限技！"
+    "极限技达１０次"
   ],
   "MST_PANEL_QUEST_NAME_1010102": [
     "659a3413b269fb8b",
-    "累计发动２０次极限技！"
+    "极限技达２０次"
+  ],
+  "MST_PANEL_QUEST_NAME_1010103": [
+    "97df533c1e257055",
+    "完成２５次任务"
   ],
   "MST_PANEL_QUEST_NAME_1010104": [
     "aa944db218006f1b",
-    "累计发动１００次连锁！"
+    "连锁达１００次"
   ],
   "MST_PANEL_QUEST_NAME_1010105": [
     "0e589c535247971e",
-    "累计发动２５０次连锁！"
+    "连锁达２５０次"
+  ],
+  "MST_PANEL_QUEST_NAME_1010106": [
+    "3d9c823e47267dcd",
+    "完成５０次任务"
   ],
   "MST_PANEL_QUEST_NAME_1010107": [
     "fea4f6a0423df7be",
-    "累计发动５０次属性连锁！"
+    "属性连锁５０次"
   ],
   "MST_PANEL_QUEST_NAME_1010108": [
     "82215e6502e40159",
-    "累计发动１００次属性连锁！"
+    "属性连锁１００次"
   ],
   "MST_PANEL_QUEST_NAME_1010109": [
     "35539c969e5be509",
-    "参加７０次斗技场战斗！"
+    "斗技场７０战"
   ],
   "MST_PANEL_QUEST_NAME_1010201": [
     "3bcc293c1f4a371e",
-    "累计发动３０次极限技！"
+    "极限技达３０次"
   ],
   "MST_PANEL_QUEST_NAME_1010202": [
     "22d9c1a0c3179713",
-    "累计发动４０次极限技！"
+    "极限技达４０次"
+  ],
+  "MST_PANEL_QUEST_NAME_1010203": [
+    "b36be3d5146363c8",
+    "完成７５次任务"
   ],
   "MST_PANEL_QUEST_NAME_1010204": [
     "bc1f2cbbad3637ad",
-    "累计发动５００次连锁！"
+    "连锁达５００次"
   ],
   "MST_PANEL_QUEST_NAME_1010205": [
     "4ff3dc2219c9ac7d",
-    "累计发动７００次连锁！"
+    "连锁达７００次"
+  ],
+  "MST_PANEL_QUEST_NAME_1010206": [
+    "20d9eddf66427646",
+    "完成１００次任务"
   ],
   "MST_PANEL_QUEST_NAME_1010207": [
     "e0b953ad5a08206d",
-    "累计发动１５０次属性连锁！"
+    "属性连锁１５０次"
   ],
   "MST_PANEL_QUEST_NAME_1010208": [
     "4a17f98d68aeb978",
-    "累计发动２００次属性连锁！"
+    "属性连锁２００次"
   ],
   "MST_PANEL_QUEST_NAME_1010209": [
     "d4804cd12211c28f",
-    "参加１４０次斗技场战斗！"
+    "斗技场１４０战"
   ],
   "MST_PANEL_QUEST_NAME_1020104": [
     "10c3b1be3aabbbe1",
-    "在任务中使用极限技！"
+    "任务中使用极限技"
   ],
   "MST_PANEL_QUEST_NAME_1020105": [
     "b216cfd2e30fafc6",
-    "击败塞壬，让她成为伙伴！"
+    "击败并招募塞壬"
+  ],
+  "MST_PANEL_QUEST_NAME_1020107": [
+    "184d65256168a6b5",
+    "探索土之神殿"
   ],
   "MST_PANEL_QUEST_NAME_1020108": [
     "21db1d1748c5dabf",
-    "在任务中使用召唤兽！"
+    "任务中使用召唤兽"
+  ],
+  "MST_PANEL_QUEST_NAME_1020109": [
+    "1dfff00e5cee971e",
+    "通关「芙兰街道」海潮大道"
+  ],
+  "MST_PANEL_QUEST_NAME_1020202": [
+    "5a6dd1732206fe8d",
+    "参加斗技场参战"
   ],
   "MST_PANEL_QUEST_NAME_1020205": [
     "8560f62dc2398a3d",
-    "击败伊弗利特，让它成为伙伴！"
+    "击败伊弗利特"
+  ],
+  "MST_PANEL_QUEST_NAME_1020207": [
+    "8c26025fffeb88ba",
+    "参加竞技场战斗"
   ],
   "MST_PANEL_QUEST_NAME_1020208": [
     "962a916fe77e5baa",
-    "将能力觉醒至＋１！"
+    "能力觉醒至＋１"
+  ],
+  "MST_PANEL_QUEST_NAME_1020209": [
+    "b16c922b0c3b9a46",
+    "通关兰泽尔特遗迹最深处"
   ],
   "MST_PANEL_QUEST_NAME_1030102": [
     "c7a156d6b37a025f",
-    "在任务中累计造成３次火属性伤害！"
+    "造成３次火伤害"
   ],
   "MST_PANEL_QUEST_NAME_1030104": [
     "10c3b1be3aabbbe1",
-    "在任务中使用极限技！"
+    "任务中使用极限技"
   ],
   "MST_PANEL_QUEST_NAME_1030105": [
     "b216cfd2e30fafc6",
-    "击败塞壬，让她成为伙伴！"
+    "击败并招募塞壬"
+  ],
+  "MST_PANEL_QUEST_NAME_1030107": [
+    "184d65256168a6b5",
+    "探索土之神殿"
   ],
   "MST_PANEL_QUEST_NAME_1030108": [
     "21db1d1748c5dabf",
-    "在任务中使用召唤兽！"
+    "任务中使用召唤兽"
+  ],
+  "MST_PANEL_QUEST_NAME_1030109": [
+    "1dfff00e5cee971e",
+    "通关「芙兰街道」海潮大道"
+  ],
+  "MST_PANEL_QUEST_NAME_1030202": [
+    "5a6dd1732206fe8d",
+    "参加斗技场参战"
+  ],
+  "MST_PANEL_QUEST_NAME_1030203": [
+    "e9905698d064ccc1",
+    "完成５次任务"
   ],
   "MST_PANEL_QUEST_NAME_1030205": [
     "8560f62dc2398a3d",
-    "击败伊弗利特，让它成为伙伴！"
+    "击败伊弗利特"
+  ],
+  "MST_PANEL_QUEST_NAME_1030207": [
+    "8c26025fffeb88ba",
+    "参加竞技场战斗"
   ],
   "MST_PANEL_QUEST_NAME_1030208": [
     "962a916fe77e5baa",
-    "将能力觉醒至＋１！"
+    "能力觉醒至＋１"
+  ],
+  "MST_PANEL_QUEST_NAME_1030209": [
+    "b16c922b0c3b9a46",
+    "通关兰泽尔特遗迹最深处"
   ],
   "MST_PANEL_QUEST_NAME_1030301": [
     "ac59c065066fd181",
-    "将３名ＮＶ兵员觉醒至ＥＸ＋１或以上！"
+    "３名ＮＶ兵员升至ＥＸ＋１以上"
   ],
   "MST_PANEL_QUEST_NAME_1030302": [
     "8dda4bb410e02d08",
-    "将５名ＮＶ兵员觉醒至ＥＸ＋１或以上！"
+    "５名ＮＶ兵员升至ＥＸ＋１以上"
+  ],
+  "MST_PANEL_QUEST_NAME_1030303": [
+    "80cf4942af9a9794",
+    "召唤３００次以上"
+  ],
+  "MST_PANEL_QUEST_NAME_1030304": [
+    "a9fb384198319459",
+    "召唤４００次以上"
   ],
   "MST_PANEL_QUEST_NAME_1030305": [
     "eda2cbaa64adb037",
-    "击败布拉斯卡的究极召唤兽！"
+    "击败「布拉斯卡的究极召唤兽」"
+  ],
+  "MST_PANEL_QUEST_NAME_1030306": [
+    "dd6f79e36ac3f1ae",
+    "力量考验Ｉ"
+  ],
+  "MST_PANEL_QUEST_NAME_1030307": [
+    "95d5cc104eeac2a0",
+    "魔力考验Ｉ"
+  ],
+  "MST_PANEL_QUEST_NAME_1030308": [
+    "752a677907b41156",
+    "力量考验ＩＩ"
+  ],
+  "MST_PANEL_QUEST_NAME_1030309": [
+    "8481f9519c9db743",
+    "魔力考验ＩＩ"
+  ],
+  "MST_PANEL_QUEST_NAME_1030401": [
+    "339c10184d650cdc",
+    "召唤７００次以上"
+  ],
+  "MST_PANEL_QUEST_NAME_1030402": [
+    "bbced7245db3783a",
+    "防御考验Ｉ"
+  ],
+  "MST_PANEL_QUEST_NAME_1030403": [
+    "d967e2526522d734",
+    "精神考验Ｉ"
+  ],
+  "MST_PANEL_QUEST_NAME_1030404": [
+    "a2696f09dfd04a0e",
+    "防御考验ＩＩ"
+  ],
+  "MST_PANEL_QUEST_NAME_1030405": [
+    "8c5030052bc5385e",
+    "赛法·萨菲罗斯战（极级）"
+  ],
+  "MST_PANEL_QUEST_NAME_1030406": [
+    "64ba217d5b705922",
+    "精神考验ＩＩ"
   ],
   "MST_PANEL_QUEST_NAME_1030407": [
     "f274ebcd8340382a",
-    "将５名ＮＶ兵员觉醒至ＥＸ＋２或以上！"
+    "５名ＮＶ兵员升至ＥＸ＋２以上"
+  ],
+  "MST_PANEL_QUEST_NAME_1030408": [
+    "c80dc9b4941152b8",
+    "力量考验ＩＩＩ"
+  ],
+  "MST_PANEL_QUEST_NAME_1030409": [
+    "fcb09c7841c58af2",
+    "魔力考验ＩＩＩ"
   ],
   "MST_PANEL_QUEST_SCHEDULE_DES_100": [
     "be93031ec99ff066",
