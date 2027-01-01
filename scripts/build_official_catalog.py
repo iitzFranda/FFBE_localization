@@ -19,7 +19,7 @@ from ffbe_cpk import to_fullwidth_display
 from ffbe_utils import FILE_PAT, get_latest_files, load_manifest_cache_from_paths
 from prepare_official_inputs import TABLE_SCOPE
 from official_terms import equivalent_descriptions, normalize_names
-from r54_display import additions, canonical_actors, panel_labels
+from r54_display import additions, canonical_actors, panel_labels, prose_changes, simplified_prose
 
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
@@ -474,10 +474,22 @@ def run(args, convert):
     archived_ui = unique_pairs(rows_of(refs[main][1], metadata[main]))
     mainland = mainland_rows(args.inputs / "cn/main.csv")
     master = load(args.base / "mst-text.json")
-    prior = load(args.base / "unit-ui.json") | load(args.options) | load(args.navigation) | load(args.npc_names)
+    unit_ui = load(args.base / "unit-ui.json")
+    navigation = load(args.navigation)
+    for group in (unit_ui, navigation):
+        for key, value in group.items():
+            if key in english_ui and key not in SPECIAL and not key.startswith(("LANGUAGE_", "MST_")):
+                revised = simplified_prose(value)
+                if revised != value and safe(english_ui[key], revised):
+                    group[key] = revised
+    prior = unit_ui | load(args.options) | navigation | load(args.npc_names)
     protected = master.keys() | prior.keys()
     patches, sources = ui_catalog(english_ui, mainland, archived_ui, protected,
                                   load(LOCALE / "official-ui.json"), convert)
+    for key, value in patches.items():
+        revised = simplified_prose(value)
+        if revised != value and safe(english_ui[key], revised):
+            patches[key] = revised
     # Include safe r54 labels previously limited to individual scenes. Do
     # not register literal names, locale identifiers, game data or player strings.
     shared = {k: v for k, v in prior.items()
@@ -530,6 +542,10 @@ def run(args, convert):
         output.update(labels)
     actors = canonical_actors(english, output)
     output.update(actors)
+    prose = prose_changes(english, output)
+    output.update(prose)
+    for key in prose.keys() & quest_pages["zh-CN"].keys():
+        quest_pages["zh-CN"][key] = prose[key]
     active = output | prior
     missing = {key for key, value in english_ui.items() if key not in protected and key not in patches
                and visible(value) and re.search(r"[a-zA-Z]{2,}", TAG.sub("", value))}
@@ -548,7 +564,7 @@ def run(args, convert):
         "quest_page_keys": len(quest_pages["en"]), "quest_corrections": len(corrections),
         "panel_labels": len(panels),
         "r54_reviewed": reviewed,
-        "npc_unit_names": len(actors),
+        "npc_unit_names": len(actors), "simplified_prose": len(prose),
         "mainland_help": len(help_rows), "area_names": len(extra),
         "regional_corrections": len(regional), "terminology": terms, "mainland_prose": len(descriptions),
         "prior_master_changes": sum(output[k] != value for k, value in master.items()),
@@ -561,7 +577,7 @@ def run(args, convert):
     }
     args.output.mkdir(parents=True, exist_ok=True)
     for name, obj in (("official-ui", shared | patches), ("mst-text", output), ("official-coverage", report),
-                      ("official-ui-sources", sources), ("quest-details", quest_pages)):
+                      ("official-ui-sources", sources), ("quest-details", quest_pages), ("unit-ui", unit_ui)):
         (args.output / (name + ".json")).write_text(
             json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     return {k: v for k, v in report.items() if k not in (

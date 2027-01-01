@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from build_shop_catalog import digest, load
 from extend_unit_catalog import english_index
-from r54_display import check_label, numbers
+from r54_display import check_label, numbers, simplified_prose
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
 TABLES = {
@@ -91,6 +91,9 @@ def route_labels(english, installed, existing, data):
 
 def build(args):
     navigation = load(args.navigation)
+    paralysis = "SUMMON_BEAST_BOARD_RESIST_BAD_STATE_PARALYSIS"
+    if paralysis in navigation:
+        navigation[paralysis] = simplified_prose(navigation[paralysis])
     master = load(args.master)
     paths = installed_titles(args.bundle)
     text = english_index((args.packs / "mst_text.bin").read_bytes(), include=lambda k: bool(ROUTE.fullmatch(k)))

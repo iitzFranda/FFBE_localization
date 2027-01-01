@@ -71,6 +71,55 @@ def additions(english, occupied, reviewed):
     return result
 
 
+PROSE_KEY = re.compile(
+    r"MST_(?:(?:[A-Z_]+_)?(?:LONGDESCRIPTION|SHORTDESCRIPTION|NAME|EXPLAIN|DESCRIPTION|"
+    r"DESC|DES|LONG_DES|MSG|SUMMON|FUSION|AFFINITY|EVOLUTION|SHOP|GOAL_DETAIL)|"
+    r"CAPTURE_INFO|RECIPE_EXPLAINLONG|TOWNSTORE_COMMENT|(?:GACHA|PROCESS_TYPE)_EXPLAIN_LONG|"
+    r"NV_CLASS_UP|VISION_CARD_(?:DICTIONARY|EXPLAIN_LONG|EXPLAIN_SHORT))_[0-9]+[A-Z0-9_]*"
+)
+PROSE_CHARS = re.compile(r"著|妳|牠|麻痺|沃尔斯托克|安洁莉丝剧团|莫古力(?!量)")
+PROTECTED_PROSE = re.compile(r"<[^<>]*>|\{[^{}]*\}|%(?:\d+\$)?[dfsux]")
+
+
+def simplified_prose(text):
+    """Resolve specific conversion ambiguities in translated r54 descriptions."""
+    if not PROSE_CHARS.search(text) or re.search(r"://|[/\\]", PROTECTED_PROSE.sub("", text)):
+        return text
+
+    def revise(m):
+        if m[0].startswith(("<", "{")):
+            return m[0]
+        part = m[0].replace("妳", "你").replace("牠", "它").replace("麻痺", "麻痹")
+        part = part.replace("沃尔斯托克", "弗尔斯特克").replace("安洁莉丝剧团", "安洁莉克剧团")
+        part = re.sub("莫古力(?=王|抓捕者|会依照)", "莫古利", part)
+        # 穿著者 and 存著作为 contain no author, and 配合著
+        # describes an action. Keep actual works and proper adjectives.
+        part = re.sub("著(?=名为|名字|名副其实|称呼|作为)", "着", part)
+        part = part.replace("穿著者", "穿着者").replace("配合著", "配合着")
+        part = part.replace("附著著斑斑锈迹", "附着斑斑锈迹")
+        return re.sub("(?<![显卓原名土巨编合遗])著(?!名|称|作|者|述|书|录|文)", "着", part)
+
+    return re.sub(r"<[^<>]*>|\{[^{}]*\}|[^<>{}]+", revise, text)
+
+
+def prose_changes(english, localized):
+    result = {}
+    for key, before in localized.items():
+        if not PROSE_CHARS.search(before) or not PROSE_KEY.fullmatch(key):
+            continue
+        if key not in english or before == english[key]:
+            continue
+        after = simplified_prose(before)
+        if after == before:
+            continue
+        if (not same_format(before, after) or numbers(before) != numbers(after)
+                or PROTECTED_PROSE.findall(before) != PROTECTED_PROSE.findall(after)
+                or simplified_prose(after) != after):
+            raise ValueError("Unexpected prose change: " + key)
+        result[key] = after
+    return result
+
+
 def canonical_actors(english, localized):
     """Use the display name players can find on the required unit's detail page."""
     out = {}

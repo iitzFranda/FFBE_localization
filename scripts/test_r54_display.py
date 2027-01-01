@@ -1,11 +1,35 @@
 import unittest
 
 from build_shop_catalog import digest
-from r54_display import additions, canonical_actors, check_label, numbers, panel_labels
+from r54_display import (additions, canonical_actors, check_label, numbers, panel_labels,
+                         prose_changes, simplified_prose)
 from verify_challenge_text import check_condition
 
 
 class ConditionTests(unittest.TestCase):
+    def test_simplify_display_prose_without_changing_authors_or_markup(self):
+        source = ("著名剧作家编著的名著，战功卓著，疗效显著。穿著者持有著名为"
+                  "「剑」的武器。<color=1>妳让牠麻痺了。</color>{妳}%1$s"
+                  "配合著使用。莫古力量与莫古力卫队。")
+        expected = ("著名剧作家编著的名著，战功卓著，疗效显著。穿着者持有着名为"
+                    "「剑」的武器。<color=1>你让它麻痹了。</color>{妳}%1$s"
+                    "配合着使用。莫古力量与莫古力卫队。")
+        self.assertEqual(simplified_prose(source), expected)
+        self.assertEqual(simplified_prose(expected), expected)
+        for value in ("https://example.invalid/牠", r"C:\素材\妳", "assets/穿著", "<note=妳>原著"):
+            self.assertEqual(simplified_prose(value), value)
+
+    def test_display_changes_respect_source_and_skip_data_fields(self):
+        changes = {"MST_ITEM_LONGDESCRIPTION_5": "带著麻痺箭",
+                   "MST_ITEM_LONGDESCRIPTION_6": "沃尔斯托克的安洁莉丝剧团",
+                   "MST_MONSTER_NAME_3A": "迷你莫古力抓捕者",
+                   "MST_QUESTSUB_TARGET_PARAM_4": "带著麻痺箭"}
+        english = dict.fromkeys(changes, "Text")
+        english["MST_ITEM_LONGDESCRIPTION_5"] = changes["MST_ITEM_LONGDESCRIPTION_5"]
+        self.assertEqual(prose_changes(english, changes),
+                         {"MST_ITEM_LONGDESCRIPTION_6": "弗尔斯特克的安洁莉克剧团",
+                          "MST_MONSTER_NAME_3A": "迷你莫古利抓捕者"})
+
     def test_target_and_role_names(self):
         master = {"MST_UNIT_NAME_401008507": "海斗", "MST_ABILITY_NAME_910487": "黑雾",
                   "MST_UNIT_SUB_CATEGORY_NAME_10000003": "雷"}

@@ -15,6 +15,7 @@ from prepare_script_anchors import checked_anchors
 from puzzle_scenes import EVENT, MAP, controls
 from script_matches import RECAP, archive_text, native, recap_index, recap_text
 from scene_inventory import check_numbered, inventory
+from r54_display import simplified_prose
 
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
@@ -242,17 +243,13 @@ def restore_tellers(cache, book):
 
 def mainland_wording(text):
     """Mainland wording in dialogue only. Do not touch tags or formatted identifiers."""
-    if not re.search(r"妳|牠|著|Ｇ[Ｉｉ][Ｌｌ]", text) or "://" in text or "\\" in text:
+    text = simplified_prose(text)
+    if not re.search(r"Ｇ[Ｉｉ][Ｌｌ]", text) or "://" in text or "\\" in TAG.sub("", text):
         return text
     def revise(match):
         if match[0].startswith("<"):
             return match[0]
-        part = match[0].replace("妳", "你").replace("牠", "它")
-        part = re.sub("Ｇ[Ｉｉ][Ｌｌ]", "金币", part)
-        # Preserve 显著、卓著、著称、著名 and authorship. A name can also
-        # follow the aspect particle, as in 写着名字 or 有着名为…的事物.
-        part = re.sub("著(?=名[字为]|称呼)", "着", part)
-        return re.sub("(?<!显)(?<!卓)(?<!原)(?<!名)著(?!名|称|作|述|者)", "着", part)
+        return re.sub("Ｇ[Ｉｉ][Ｌｌ]", "金币", match[0])
     return re.sub(r"<[^<>]*>|[^<>]+", revise, text)
 
 
