@@ -104,6 +104,16 @@ def recap_index(cache, refs, chosen):
                         continue
                     for anchor in keys(key, en, native(jp, file, key)):
                         choices(index, anchor, zh)
+                    # For some third-season files r54 replaced the original
+                    # Japanese script with English. Recover the original from
+                    # that exact archive row only when its English still agrees.
+                    previous = cache["references"].get(path, {}).get(file, {}).get(key)
+                    if (previous and not JAPANESE.search(native(jp, file, key))
+                            and compact(previous[0]) == compact(en)):
+                        previous_jp = native(refs["archive"].get(path, {}), file, key)
+                        for anchor in keys(key, en, previous_jp):
+                            if anchor[0] != "english":
+                                choices(index, anchor, zh)
     return index
 
 

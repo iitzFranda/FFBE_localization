@@ -141,6 +141,8 @@ PAUSE_TYPOS = {
     "b1c1083726e8b9a9": ("<wait0=110>", "<wait=110>"),
 }
 BROKEN_BRACKETS = {
+    "f891cd3f0d32666c": ("<br<invalid_touchwait>", "<br><invalid_touchwait>"),
+    "ee92ca56c434dbdd": ("<<wait=140>", "<wait=140>"),
     "201c32423cb291e7": ("<wait=60 ", "<wait=60> "),
     "932d492e91d550c3": ("<wait=50<", "<wait=50><"),
     "084450f4e9413aa6": ("<wait=30<", "<wait=30><"),
@@ -166,7 +168,7 @@ def chapter_edits(cache, book, *, revisions=False):
     """Anchor authored lines to one pack, table, row ID and all source columns."""
     result = {}
     for path, entries in book.items():
-        m = re.fullmatch(r"common_lang/sd/(map|event)[2-5]?/(?:sub)?[0-9]+/Ver[0-9]+_([0-9]+)\.cpk", path)
+        m = re.fullmatch(r"common_lang/sd/(map|event)[2-5]?/(?:(?:sub|floor|chara|SPR)?[0-9]+|SP[0-9]?|SG|rtg|digest|ex)/Ver[0-9]+_([0-9]+)\.cpk", path)
         if not m:
             raise ValueError("Unexpected chapter path: " + path)
         name = "map_text_sg.txt" if m[1] == "map" else m[2] + "_event_text_sg.txt"
@@ -176,6 +178,13 @@ def chapter_edits(cache, book, *, revisions=False):
         original = tables.get(name, {})
         for key, (expected, text) in entries.items():
             row = original.get(key)
+            if "/event/SG/" in path:
+                # Short stories can also carry a map table in the event pack.
+                other = tables.get("map_text_sg.txt", {}).get(key)
+                if other and digest(other) == expected:
+                    if row and digest(row) == expected:
+                        raise ValueError("Ambiguous short-story table: " + path)
+                    row = other
             if not row or digest(row) != expected:
                 raise ValueError(f"Review source for {path}:{key}")
             fields = row.split("^")

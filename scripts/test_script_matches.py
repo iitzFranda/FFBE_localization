@@ -2,7 +2,7 @@ import unittest
 
 from build_scene_rows import generate, mainland_wording
 from prepare_script_anchors import checked_anchors, script_lines
-from scene_inventory import inventory
+from scene_inventory import inventory, layout_check
 from script_matches import bind_speaker, projection
 
 
@@ -65,6 +65,34 @@ class OriginalScriptTests(unittest.TestCase):
         self.assertNotIn(target, run()[0])
         refs["installed"][q][recap]["10"] = jp.replace("100001", "100002")
         self.assertNotIn(target, run()[0])
+
+    def test_recap_recovers_an_original_only_from_the_matching_edition(self):
+        p = "common_lang/sd/event3/01/Ver1_123.cpk"
+        q = "common_lang/sd/event3/digest/Ver0_456.cpk"
+        text, recap = "123_event_text_sg.txt", "456_event_text_sg.txt"
+        en, jp, cn = "<name=1>One day.", "<name=1>ある日。", "<name=1>有一天。"
+        target = row("<name=1>Once.")
+        cache = {"earlier": {p: {text: {"10": row(en) + "^" + cn}}},
+                 "installed": {q: {recap: {"10": target}}},
+                 "references": {p: {text: {"10": [en, cn]}}}}
+        refs = {"installed": {q: {recap: {"10": jp}}}, "prior": {p: {text: {"10": en}}},
+                "archive": {p: {text: {"10": jp}}}}
+        def run():
+            return generate(cache, str, {}, {}, {}, anchors=refs)[0]
+        self.assertEqual(run().get(target), cn)
+        refs["prior"][p][text]["10"] = "<name=1>別の日に。"
+        self.assertNotIn(target, run())
+        refs["prior"][p][text]["10"] = en
+        cache["references"][p][text]["10"][0] = "<name=1>Some day."
+        self.assertNotIn(target, run())
+
+    def test_recap_diagnostics_are_identified_by_file_id_and_content(self):
+        p = "common_lang/sd/event3/digest/Ver0_650010101.cpk"
+        en = "Auto-advance check<br>Text advances after a wait of 120.<wait=120>"
+        self.assertTrue(layout_check(p, "210836", en))
+        self.assertFalse(layout_check(p, "210831", en))
+        self.assertFalse(layout_check(p, "210836", "Look out!"))
+        self.assertFalse(layout_check(p.replace("Ver0", "Ver1"), "210836", en))
 
     def test_inventory_counts_positions_separately_from_keys_and_skips_internal_rows(self):
         live = row("<name=1>Over here!")

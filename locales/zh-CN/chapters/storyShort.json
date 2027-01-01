@@ -1,0 +1,251 @@
+{
+  "common_lang/sd/event/SPR5/Ver17_746050101.cpk": {
+    "210012": ["40ad48071633d419", "<name_npc=100006300><br>别、<wait=20>别这样说。<wait=40><br>没什么了不起的。<wait=120>"]
+  },
+  "common_lang/sd/event/SPR5/Ver18_746020101.cpk": {
+    "210003": ["ee92ca56c434dbdd", "<name_npc=100006300><br>那、那个，<wait=20>好惊人的……<wait=40><br>魔力……<wait=140>"]
+  },
+  "common_lang/sd/event2/SPR22/Ver5_833020701.cpk": {
+    "210007": ["a96dd90388b128d5", "<name_npc=100017900><br>咦？<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR22/Ver5_833080101.cpk": {
+    "210018": ["12690e718dc79a95", "<name_npc=100017900><br>我……<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR22/Ver5_833080701.cpk": {
+    "210006": ["4ac699ac784ed152", "<name_npc=100018100><br><speed=5>阿修罗的代纹……<wait=20>就在这里……<wait=40>我一直……<wait=40>都带在身上。<wait=120><br>"],
+    "210007": ["b7ee2cf1f203d403", "<name_npc=100018100><br><speed=5>呵呵……接下来，你只要为父报仇就行了。<wait=120><br>"],
+    "210010": ["4bf40c48c9eb6b63", "<name_npc=100018100><br><speed=5>你已经赢了，巴……<wait=40>来啊……你是来了结这笔旧账的吧？<wait=120><br>"],
+    "210011": ["3d8fc5f4a804a48d", "<name_npc=100018100><br><speed=5>那就别犹豫。堂堂一族之长……<wait=40>就该昂首挺胸……亲手报仇。<wait=120><br>"]
+  },
+  "common_lang/sd/event2/SPR22/Ver6_833070701.cpk": {
+    "210006": ["56f28744b3ad9147", "<name_npc=100018000><br>呜啊啊啊！我重生了……货真价实地重生了！<wait=120><br>"],
+    "210010": ["52690fa515c9ca45", "<name_npc=100017900><br>你这家伙……！<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR22/Ver9_833040701.cpk": {
+    "210003": ["df1ab597bc144244", "<name_npc=100017900><br>我不管你有什么理由！偷了别人的东西，就该还给人家！<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR23/Ver5_838050101.cpk": {
+    "210030": ["98fca15cd5e7c68f", "<invalid_touchwait><br><name=100000><br>有什么话，<wait=100>等救出大家再慢慢说吧。<wait=10><br> <wait=120><invalid_touchwait><br><br>"]
+  },
+  "common_lang/sd/event2/SPR23/Ver5_838080701.cpk": {
+    "210049": ["6bc76142f5e94d74", "<name=100000><br>（点燃这把火的火种……就是他们。）<wait=120><br>"]
+  },
+  "common_lang/sd/event2/SPR23/Ver8_838010601.cpk": {
+    "210002": ["cdb7ca4a86fe65c6", "<name=100000><br><speed=5>水……<wait=40>就一口……<wait=40>好吗？<wait=120><br>"],
+    "210003": ["31c1d1565d4e2b5f", "<name=100000><br><speed=5>哈……<wait=40>看来把他们吓跑了……<wait=120><br>"]
+  },
+  "common_lang/sd/event2/SPR23/Ver8_838020101.cpk": {
+    "210011": ["f945fe103eaf578b", "<name_npc=100017100><br>阿尔多尔的士兵每隔一段时间就会来扎哈。<wait=80>他们会把身强力壮的大人抓去当奴隶。<wait=100><page><br>被他们带走可就完了。<wait=100><page><br>要么被关进苦役场，活活累死，<wait=80>要么被拿去做人体实验，死在实验台上……<wait=100>只有这两条路……<wait=100>"]
+  },
+  "common_lang/sd/event2/SPR23/Ver8_838030701.cpk": {
+    "210012": ["c8179bec67fc71ad", "<name=300001><br>格兰谢尔特？<wait=80>没听说过。<wait=110><page><br>不过，你的眼睛……<wait=100>"],
+    "210014": ["58646fbe63699623", "<name=300001><br>……好吧。<wait=100>刚才承蒙你出手相救，<wait=130><page><br>你想知道的事，我就告诉你吧。<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR23/Ver8_838050701.cpk": {
+    "210025": ["fa1e46660013abe4", "<name_npc=100017200><br>该我出场了。<wait=120><keywait>"],
+    "210026": ["699c7652067144bf", "<invalid_touchwait><br><name=100000><br>住手！<wait=60>一口气释放那么大的力量，你会没命的！<wait=120>快停下！<wait=100><br><invalid_touchwait><br>"]
+  },
+  "common_lang/sd/event2/SPR23/Ver8_838080401.cpk": {
+    "210026": ["117014fd16843287", "<name_npc=100017100><br><speed=8>雷……<wait=40><speed=6>雷因……<wait=140>"]
+  },
+  "common_lang/sd/event2/SPR23/Ver9_838080101.cpk": {
+    "210014": ["2964a5fc1ca25b8f", "<name=100000><br>你说希望是不幸的种子……<wait=80>少在这儿胡说八道了！<wait=180>"]
+  },
+  "common_lang/sd/event2/SPR24/Ver11_845020701.cpk": {
+    "210005": ["e8c07c262fb7cd59", "<name=300001><br><speed=4>……主人。<wait=40>您最后的那道命令，<wait=20>对我来说太难了。<wait=160><br>"],
+    "210006": ["0966e8477f49df61", "<name=300001><br>我明白，自己接下来的目标是活下去……<wait=40><speed=5>可是，我不知道该怎么做才能实现这个目标。<wait=140><br>"]
+  },
+  "common_lang/sd/event2/SPR24/Ver11_845060101.cpk": {
+    "210018": ["b45dfc95bbb21436", "<name=300003><br>站住！<wait=80>什么人！？<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR24/Ver12_845060701.cpk": {
+    "210003": ["7d978f2345f0f067", "<name=300001><br>……唔！<wait=120>"],
+    "210024": ["09e5a693117e237d", "<name=300001><br>（…………<wait=80>一点也不像我……）<wait=140>"]
+  },
+  "common_lang/sd/event2/SPR24/Ver13_845080701.cpk": {
+    "210003": ["a5aa3b0ccb3da85e", "<name_npc=100014200><br>干脆就在这座遗迹里了结自己的生命，或许也不错……<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR24/Ver14_845050101.cpk": {
+    "210013": ["75c768ba42977053", "<name=300002><br><speed=5>姑娘？<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR24/Ver9_845050701.cpk": {
+    "210010": ["d0e3fd3edb7956e3", "<name=300000><br>Ｄ００１。<wait=120>"],
+    "210011": ["1335e375ac7dbd17", "<name_npc=100014200><br>不，我问的不是编号。<wait=40>平时大家都怎么称呼你？<wait=120><br>"]
+  },
+  "common_lang/sd/event2/SPR25/Ver12_849010701.cpk": {
+    "210010": ["e8731f22fe4eca27", "<name_npc=100020500><br>可人家最先冲着笑的是我哦～？<wait=80><br>你只是顺带的吧？<wait=100>"]
+  },
+  "common_lang/sd/event2/SPR27/Ver11_861070101.cpk": {
+    "210021": ["1740658b7598aa9f", "<name_npc=100008000><br>一直没接到出击命令，闲得发慌，就想跟谁一起去出个任务。<wait=140>"]
+  },
+  "common_lang/sd/event2/SPR27/Ver11_861080101.cpk": {
+    "210003": ["3b6e189f29906f61", "<name_npc=100008050><br>出击命令！<wait=20>出击命令下来了！<wait=120>"],
+    "210007": ["e667e12c7bcc591e", "<name_npc=100008000><br>是时候让他们见识一下，为什么我这个十六斗星才是最强的了！<wait=140>"]
+  },
+  "common_lang/sd/event2/SPR27/Ver12_861040101.cpk": {
+    "210015": ["f3cf45f24d2d0804", "<name_npc=100008030><br><speed=20>哦——啊哦啊哦——！<wait=140>"]
+  },
+  "common_lang/sd/event2/SPR27/Ver12_861040701.cpk": {
+    "210006": ["062be7cab7253c31", "<name_npc=100008030><br><speed=1>啊～！<wait=10>古利！<wait=40>是住在这附近的人！<wait=40>前面一定就有城镇了。<wait=140>"]
+  },
+  "common_lang/sd/event2/SPR27/Ver14_861010701.cpk": {
+    "210013": ["21974decf06b3dc6", "<name_npc=100008030><br><speed=4>因为那个朋友会把自己的朋友介绍给我呀！<speed=4>新朋友又会把别的朋友介绍给我！这样一直下去，朋友就越来越多啦！<wait=120><br>"],
+    "210022": ["95cedab5d240696b", "<name_npc=100008030><br>什么！？<wait=40>真、真的吗？<wait=40><speed=4>……我还以为咱们这么要好，以后也会一直这么好呢……<wait=120><br>"]
+  },
+  "common_lang/sd/event2/SPR27/Ver14_861030101.cpk": {
+    "210006": ["9bc10b727ceb0b44", "<name=300001><br><speed=4>……<wait=40><speed=5>呼噜……<wait=140><br>"],
+    "210007": ["04660d6fc1e55555", "<name=300001><br><speed=4>嗯……？<wait=40>啊——舒坦……<wait=40>这一觉睡得真香。<wait=160>"]
+  },
+  "common_lang/sd/event2/SPR27/Ver15_861030701.cpk": {
+    "210008": ["d4037679c5058a1a", "<name=300002><br>那个觉醒的人……<wait=40>叫法伊萨利斯，是吗？<wait=140><br>"]
+  },
+  "common_lang/sd/event2/SPR27/Ver18_861020701.cpk": {
+    "210013": ["8a2400092acbf367", "<invalid_touchwait><name=300000><br><speed=4>别过来……<wait=40>不、不关我们的事啊……！<wait=80><br>"]
+  },
+  "common_lang/sd/event2/SPR29/Ver11_872030101.cpk": {
+    "210013": ["9802f4634eaba20f", "<name_npc=100000310><br>这下，<wait=20>我可得好好刨根问底了～！<wait=135><br>"]
+  },
+  "common_lang/sd/event2/SPR31/Ver11_883080701.cpk": {
+    "210015": ["ec4ef03c9390efa5", "<name_npc=100008200><br><speed=4>拉斯韦尔啊。<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR31/Ver16_883020701.cpk": {
+    "210026": ["7fcbb93e7bdb90be", "<name=100001><br><speed=3>（看见你的身影，听见你的声音，我便有了力量。）<wait=140><br>"]
+  },
+  "common_lang/sd/event2/SPR31/Ver16_883030701.cpk": {
+    "210017": ["1f55422d27fb52cf", "<name=361007><br><speed=3>咦？<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR32/Ver10_888030701.cpk": {
+    "210003": ["b7e9b42d6151ffd9", "<name=300003><br><speed=5>呜……！<wait=60>咕……！<wait=140><br>"]
+  },
+  "common_lang/sd/event2/SPR32/Ver14_888070101.cpk": {
+    "210011": ["1bcddfb691898973", "<name=300005><br>……唔！<wait=120>"]
+  },
+  "common_lang/sd/event2/SPR32/Ver15_888010701.cpk": {
+    "210003": ["dac4f5b59173b84d", "<br><speed=4>然后……<wait=50>嘿咻……<wait=50>往这边一拧，再……<wait=120><br>"],
+    "210034": ["9a94f9872e08fcc3", "<name=306607><br>原来如此，<wait=20>拒绝得真干脆啊……<name=306607><wait=100>为了下次能有长进，我能问问为什么不行吗？<wait=120><br>"],
+    "210044": ["2b11930ebd82f28a", "<name=306605><br><wait=40>好。<wait=50>我接受你的挑战。<wait=100><br>"]
+  },
+  "common_lang/sd/event2/SPR32/Ver9_888060101.cpk": {
+    "210003": ["cc3ff6208b77672c", "然而，世上没有永恒。<wait=40>他们那段令人目眩神迷的冒险岁月，也即将暂告一段落。<wait=160>"],
+    "210008": ["f6644a63de66a1b6", "<name=300000><br><speed=4>嗯……<wait=30>阿尔玛斯啊。<wait=30>遇见你之前，我到底是怎么过的呢……？<wait=140>"]
+  },
+  "common_lang/sd/event3/SPR34/Ver20_3008010102.cpk": {
+    "210017": ["f7e6eb9cd0e6590d", "<name=100005><br>原来是这么回事啊……<wait=120>"]
+  },
+  "common_lang/sd/event3/SPR37/Ver6_3040010301.cpk": {
+    "210018": ["25e1f88a59991e58", "<name=100002><br>你们两个……！<wait=120>"]
+  },
+  "common_lang/sd/event3/SPR44/Ver5_3154010101.cpk": {
+    "210004": ["a0a4616fb3004218", "<name=300001><br><speed=3>（可是那双手……）<wait=100>"],
+    "210037": ["106c0e69793f5510", "<name=300001><br>嗯，<wait=40>那我出发了。<wait=110>"]
+  },
+  "common_lang/sd/event3/SPR44/Ver5_3154010301.cpk": {
+    "210014": ["451583dfba66896a", "<name=300000><br>这条河……<wait=20>原来如此。<wait=60>"]
+  },
+  "common_lang/sd/event3/SPR47/Ver1_3199010101.cpk": {
+    "210004": ["f891cd3f0d32666c", "<name=300000><br><invalid_touchwait>咕嘟……<wait=40>喂，让我尝一口好不好？<wait=90><br>"]
+  },
+  "common_lang/sd/event3/SPR47/Ver1_3199010301.cpk": {
+    "210013": ["a030d015f325921b", "<name_npc=100005900><br><speed=4>啊……<wait=40>哈哈……<wait=40>别这么说嘛，拜托你了，<wait=40>威廉先生。<wait=140>"]
+  },
+  "common_lang/sd/event3/SPR47/Ver1_3199010302.cpk": {
+    "210021": ["954c4208ad88e0a1", "<name_npc=100006200><br>要动手的话，<wait=40>就得趁现在。<wait=100>"]
+  },
+  "common_lang/sd/event3/SPR47/Ver1_3199010601.cpk": {
+    "210018": ["605f5bc20e226f67", "<name_npc=100013400><br><wait=40>哈哈，<wait=20>真是个蹩脚的借口。<wait=20>准备炮击！<wait=110>"]
+  },
+  "common_lang/sd/event3/SPR48/Ver2_3212010302.cpk": {
+    "210019": ["01ca390130f068ad", "<name_npc=100012600><br><speed=1>再次感谢您！<wait=30>我绝不会让您失望的！<wait=90>"],
+    "210020": ["b8f0753c2537b442", "<name_npc=100013100><br><speed=1>太好了！<wait=30>看来父亲也相当喜欢你呢。<wait=90>"]
+  },
+  "common_lang/sd/event3/SPR48/Ver5_3212010101.cpk": {
+    "210012": ["9c1a20b79980326f", "<name=300001><br>算下来，我是２４３０胜２４３１负。<wait=60>……被你反超一场啊，<wait=50>可恶。<wait=100><br>"],
+    "210018": ["eee6b9b8ac54d588", "<name=300000><br>我可没说我想啊。<wait=70>就是……<wait=40>让我问你几个问题吧。<wait=70>比较一下嘛，懂吧？<wait=100><br>"]
+  },
+  "common_lang/sd/event3/SPR48/Ver5_3212010102.cpk": {
+    "210025": ["9c15e42d9e93a158", "<name=300001><br>……由此拉开了席卷整个帕拉迪亚的大战的序幕。<wait=150><br>"]
+  },
+  "common_lang/sd/event3/SPR48/Ver5_3212010202.cpk": {
+    "210006": ["4888c235170a7bec", "<name_npc=100012600><br><wait=40><speed=5>……<wait=30>你说我是来自异界、长生不老的贤者？<wait=120><br>"],
+    "210011": ["d7ee1f17445aafb6", "<name_npc=100012600><br><speed=4>你叫……<wait=30>雷根，对吧？<wait=40>你为什么要帮我？<wait=120><br>"]
+  },
+  "common_lang/sd/event3/SPR48/Ver5_3212010301.cpk": {
+    "210028": ["44d452134e70a748", "<name=300002><br>也是啊……<wait=40>嗯，该怎么办才好呢……<wait=120>"]
+  },
+  "common_lang/sd/event3/SPR49/Ver2_3219010702.cpk": {
+    "210006": ["dc624510eaa396c2", "<name_npc=100003000><br>拉斯韦尔……！<wait=40>没错……<wait=20>我……<wait=20>绝不能在这种地方倒下！<wait=90>"]
+  },
+  "common_lang/sd/event3/SPR50/Ver1_3233010502.cpk": {
+    "210034": ["091855dca13fed12", "<name_npc=100023100><br><name_npc=100023100><br>不会吧……<wait=20>这样就行了……？<wait=110>"]
+  },
+  "common_lang/sd/event3/SPR50/Ver1_3233010602.cpk": {
+    "210016": ["3a9cff54030d694e", "<name_npc=100023100><br><name_npc=100023100><br>啊！<wait=20>给我站住！<wait=20>不许跑～～！！<wait=80>"]
+  },
+  "common_lang/sd/event3/SPR50/Ver1_3233010802.cpk": {
+    "210016": ["da294bb1460c9fbb", "<name=300001><br><name=300001><br>对、<wait=20>对啊！<wait=30>我就是那个意思！<wait=120><br>"]
+  },
+  "common_lang/sd/event3/SPR50/Ver5_3233010201.cpk": {
+    "210008": ["d07d5f2778b827fe", "<name=300002><br><speed=4>呼……<wait=40><speed=4>我……<wait=30><speed=4>没事……<wait=120><br>"],
+    "210013": ["767c4f7332864bd0", "<name=300002><br><speed=3>不必了。<wait=40><speed=3>我不需要任何人帮忙……<wait=40><speed=3>告辞了！<wait=120><br>"]
+  },
+  "common_lang/sd/event3/SPR50/Ver5_3233010202.cpk": {
+    "210002": ["38f225190f7cf605", "<name_npc=100032500><br><speed=4>呼……<wait=40><speed=4>呼……<wait=40><speed=3>整、<wait=20>整座城都快找遍了，<wait=20><speed=3>居然还是没找到……<wait=120><br>"]
+  },
+  "common_lang/sd/event3/SPR50/Ver5_3233010302.cpk": {
+    "210012": ["cd88a299c1ae8577", "<name=300001><br>也许我……<wait=40>再也见不到恰克了……<br><wait=100>"]
+  },
+  "common_lang/sd/event3/SPR51/Ver6_3244010702.cpk": {
+    "210033": ["a3cd052a6f44889d", "<name=300003><br>跟我们作对就是这个下场。<wait=60>支持使用魔法的各位，<wait=20>希望你们牢牢记住。<br><wait=120>"]
+  },
+  "common_lang/sd/event3/SPR53/Ver1_5000100102.cpk": {
+    "210019": ["466ee30fe5d82d6d", "<name=300000><br><wait=60>（一个被虚无夺去了所有色彩的世界……<wait=50>当万物看起来都一样，或许就能实现真正的平等。）<wait=100><br><br>"],
+    "210020": ["db18d339f3454f02", "<name=300000><br>除非发生天翻地覆的变故……<wait=60>否则这个国家怕是永远也不会改变。<wait=120><br>"]
+  },
+  "common_lang/sd/event3/SPR53/Ver1_5000100301.cpk": {
+    "210002": ["3fc2258b0e6b125e", "<name_npc=100023100><br><speed=4>呜呜……<wait=40><speed=4>呜……<wait=50><speed=4>为什么……<wait=20>每次……<wait=40><speed=4>都是我……<wait=120><br>"],
+    "210004": ["ede7cbc4657b0736", "<name_npc=100023300><br><name_npc=100023300><br>你为什么哭？<wait=120>"]
+  },
+  "common_lang/sd/event4/SPR57/Ver2_5000500401.cpk": {
+    "210017": ["ecf6ecb3c3851040", "<name=300002><br>这么说……从一开始，他们就在好几个地方都放了地图啊。<br><wait=150>"]
+  },
+  "common_lang/sd/event4/SPR57/Ver2_5000500402.cpk": {
+    "210006": ["d945a82c31da5c53", "<name=300002><br>找到了！<wait=40>第二个宝箱！<wait=130>"]
+  },
+  "common_lang/sd/event4/SPR63/Ver1_5001700201.cpk": {
+    "210033": ["a16629e6379cda0a", "<name=300004><br><wait=40>当年，镇上的人都害怕毛尔波尔。我向大家保证过，绝不会让它惹出任何麻烦。<br><wait=140>"],
+    "210034": ["fc564851c75f26a0", "<name=300004><br><wait=60>他们这才同意让我和魔物一起生活。<br><wait=120>"],
+    "210035": ["d5d1b92a6f539761", "<name=300004><br><wait=60>有些人心里还是不情愿，可也勉强接纳了我们。<wait=40>如今担心的事终于发生了。<br><wait=160>"],
+    "210036": ["84c2d2088b18fd77", "<name=300004><br><wait=40>这不能怪他们。<br><wait=100>"]
+  },
+  "common_lang/sd/event4/SPR63/Ver1_5001700402.cpk": {
+    "210001": ["ff7f6f8b8f6df287", "<name=300002><br>不会吧……这么快就把铠甲拿来了！<wait=90>"],
+    "210006": ["240d1316f136dca1", "<name=300004><br><wait=40>我请人去了一趟危险的武器库，把铠甲取了回来。那里到处都是处于战斗模式的警备机械。<wait=110><br>"]
+  },
+  "common_lang/sd/event4/SPR66/Ver1_5002000104.cpk": {
+    "210001": ["c49444aa5a747c7c", "<name=300001><br><speed=3>这可……<wait=20>真够厉害的啊！<wait=40>对吧，姐姐！<br><wait=120>"]
+  },
+  "common_lang/sd/event4/SPR66/Ver1_5002000206.cpk": {
+    "210026": ["bf63e1ffdd04155d", "<name=300006><br>装置好像停下来了！<wait=100>"],
+    "210027": ["16e52ccc8e880c26", "<name=300007><br>可是水晶本身的力量丝毫没有减弱……<wait=100>"],
+    "210028": ["281a08e18016ecbc", "<name=300007><br>你那边解决了吧，里希特？<wait=100>"],
+    "210037": ["893098616e5b9fba", "<name=300008><br>吾乃漆黑的始祖，掌握漆黑水晶之力者……<wait=120>"],
+    "210038": ["170ecddd5d2284e4", "<name=300008><wait=40><br>……亦是终结尔等性命之人。<wait=100>"],
+    "210039": ["b2c191e1e78efb6b", "<name=300006><br>哼。<wait=40>事到如今，逞强也没用！<wait=60>你面对的可是五名水晶战士！<wait=120>"],
+    "210040": ["27032908c493319f", "<name=300008><br>……愚蠢。<wait=100>"],
+    "210041": ["7d30c074109bbdb5", "<name=300008><wait=40><br>尔等同样受过水晶的庇佑，理应早就有所预料……<wait=110>"],
+    "210042": ["1a7f856732dd89f7", "<name=300008><wait=40><br>还有一名战士，接受了吾之漆黑水晶的庇佑。<wait=110>"],
+    "210043": ["e1cfa89121bbb4cf", "<name=300007><br>什么……？<wait=100>"],
+    "210047": ["ca6bff860470c669", "<name=300008><br>这名少女，当得起吾的庇佑。<wait=110>"],
+    "210048": ["04478e7fc152cb60", "<name=300008><wait=40><br>她有潜力成为远比尔等任何一人都要强大的战士。<wait=110>"],
+    "210052": ["234cbf910982add5", "<name=300008><br>尔等无一人明白，何谓真正的和平。<wait=110>"],
+    "210053": ["5184cff5b39d1b3d", "<name=300006><br>我们只知道，有你在就别想有和平！<wait=110>"],
+    "210054": ["c84b83b8919fffc3", "<name=300008><br>即使驱尽世间黑暗，让光明洒遍大地，光投下的阴影仍会再次招来黑暗！<wait=110>"],
+    "210055": ["d9dac449fd1b2b55", "<name=300008><wait=40><br>纵使尔等能击败吾，宇宙的法则也绝不会改变！<wait=110>"],
+    "210056": ["bdf039b655b54538", "<name=300008><wait=40><br>既然有光便有暗，何不索性让世界沉入永夜！<wait=110>"],
+    "210057": ["dce34c5d22f89c41", "<name=300008><wait=40><br>唯有笼罩在黑暗中的世界，才能孕育真正的和平！<wait=70>为了实现这样的和平……<wait=120>"],
+    "210059": ["72010360ea5bc476", "<name=300009><br>以漆黑水晶战士的身份！<wait=100>"]
+  },
+  "common_lang/sd/event4/SPR66/Ver1_5002000207.cpk": {
+    "210031": ["b51e2c2a5316e379", "<name=300006><br>我是基本力量的艾琳娜。<wait=50><br>身为光明的守护者，我要将黑暗从这个世界驱逐出去！<wait=120>"]
+  }
+}

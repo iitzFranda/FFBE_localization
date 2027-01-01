@@ -10,6 +10,20 @@ LATIN = re.compile("[a-zA-Z]")
 WIDE_LATIN = re.compile("[Ａ-Ｚａ-ｚ]{3,}")
 TEST = re.compile(r"(?:test\d*|dummy|placeholder|debug|xxx|none|null|n/a|tbd|not used|aaaa|a|stop)", re.I)
 TITLE = {"FINAL FANTASY", "BRAVE EXVIUS"}
+LAYOUT_CHECKS = {
+    "210833": "Maximum character count per line check",
+    "210834": "Maximum line count check",
+    "210836": "Auto-advance check",
+    "210837": "Automatic advancement and next-page check",
+    "210838": "Movie scheduled to play<br>(Currently hidden due to an error)",
+}
+
+
+def layout_check(path, key, en):
+    # Keep the width, timing, and placeholder media probes in their original form.
+    if path != "common_lang/sd/event3/digest/Ver0_650010101.cpk":
+        return False
+    return key in LAYOUT_CHECKS and en.startswith(LAYOUT_CHECKS[key])
 
 
 def inventory(cache, choices):
@@ -25,14 +39,14 @@ def inventory(cache, choices):
                 dest = (label, kind)
                 count = groups[dest]
                 packs[dest].add(path)
-                for row in lines.values():
+                for key, row in lines.items():
                     fields = row.split("^")
                     en = fields[1]
                     printable = CONTROL.sub("", en).strip()
                     if not LATIN.search(printable):
                         count["other_input"] += 1
                         continue
-                    if TEST.fullmatch(printable):
+                    if TEST.fullmatch(printable) or layout_check(path, key, en):
                         count["internal"] += 1
                         continue
                     if printable in TITLE:
