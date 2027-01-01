@@ -14,6 +14,26 @@ COLORS = {
 }
 
 
+def footer(original, reference, text, font, active):
+    """The glowing overlay reuses the full 100px button, including its lettering."""
+    if original.size != (100, 100) or reference.size != original.size:
+        raise ValueError("Unexpected footer geometry")
+    # The Global Chinese frames retain both ends of the artwork around
+    # the narrower CJK glyphs, including the tip of the shop sign.
+    tile = reference.copy()
+    for y in range(63, 96):
+        for x in range(23, 78):
+            amount = min(1., (y - 61) / 4., (x - 22) / 5., (79 - x) / 5.)
+            strength = max(0., 1. - ((x - 50) / 53.)**2 - ((y - 75) / 18.)**2)
+            glow = (0, 116 + round(52 * strength), 255, round(238 * strength))
+            color = glow if active else (0, 2, 6, round(193 * strength))
+            original_color = tile.getpixel((x, y))
+            pixel = tuple(round(a * (1 - amount) + b * amount) for a, b in zip(original_color, color))
+            tile.putpixel((x, y), pixel)
+    return draw_caption(tile, (17, 63, 83, 89), text, font, size=21, stroke=2,
+                        outline="#005ab1" if active else "#000409")
+
+
 def render_control(key, original, reference, role, text, font):
     """All labels and hand-selected regions are bound to both source pixel hashes."""
     w, h = original.size
@@ -24,6 +44,10 @@ def render_control(key, original, reference, role, text, font):
         return reference
     if not text:
         raise ValueError("Missing control caption: " + key)
+    if role == "footer":
+        if not key.startswith("footer_btn_") or not key.endswith(("_off.png", "_on.png")):
+            raise ValueError("Invalid footer key: " + key)
+        return footer(original, reference, text, font, key.endswith("_on.png"))
     if role in COLORS:
         dest = Image.new("RGBA", original.size)
         lines = text.split("｜")

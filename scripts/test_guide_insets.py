@@ -10,9 +10,26 @@ from build_official_frames import LOCALE, check_unit_guides
 from build_unit_captions import GUIDE_FILES
 from extract_sort_ui_zh_cn import premultiplied_rgba
 from guide_insets import apply_insets, load_insets, validate
+from render_global_controls import footer
 
 
 class GuideInsets(unittest.TestCase):
+    def test_match_both_footer_states_without_replacing_the_original_icon(self):
+        controls = json.loads((LOCALE / "global-controls.json").read_text(encoding="utf8"))
+        menu = json.loads((LOCALE / "navigation.json").read_text(encoding="utf8"))
+        for name in ("home", "unit", "item", "shop", "gacha", "friend"):
+            for state in ("on", "off"):
+                key = f"footer_btn_{name}_{state}.png"
+                self.assertEqual(controls[key][-2:], ["footer", menu[key]])
+        original = Image.new("RGBA", (100, 100), "red")
+        reference = Image.new("RGBA", (100, 100), "blue")
+        with patch("render_global_controls.draw_caption", side_effect=lambda tile, *a, **kw: tile):
+            for active in (True, False):
+                result = footer(original, reference, "召唤", None, active)
+                self.assertEqual(result.crop((0, 0, 100, 63)).tobytes(), reference.crop((0, 0, 100, 63)).tobytes())
+                self.assertNotEqual(result.getpixel((50, 75)), reference.getpixel((50, 75)))
+        self.assertEqual(original.getpixel((50, 75)), (255, 0, 0, 255))
+
     def test_every_caption_is_owned_by_one_source(self):
         def keys(name):
             return set(json.loads((LOCALE / (name + ".json")).read_text(encoding="utf8")))

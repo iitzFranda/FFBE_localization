@@ -100,6 +100,12 @@ def build(args):
     edits = {k: name for k, name in replay.items()
              if navigation.get(k, "").replace(" ", "") != name.replace(" ", "")}
     counts = Counter()
+    direct = load(LOCALE / "navigation.json")
+    for key in ("All Events", "Other Events"):
+        check_label(key, key, direct[key])
+        if key in master or navigation.get(key, direct[key]) != direct[key]:
+            raise ValueError("Conflicting filter name: " + key)
+        navigation[key] = direct[key]
     for entry in ("r54-areas", "r54-dungeons", "r54-missions"):
         changes = route_labels(text, paths, master.keys() | navigation.keys() | replay.keys() | edits.keys(),
                                load(LOCALE / (entry + ".json")))
