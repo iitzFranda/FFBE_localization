@@ -1,0 +1,82 @@
+import unittest
+
+from build_scene_rows import generate, mainland_wording
+from prepare_script_anchors import checked_anchors, script_lines
+from scene_inventory import inventory
+from script_matches import bind_speaker, projection
+
+
+def row(en, key="10"):
+    return "^".join([key, en] + [""] * 7)
+
+
+class OriginalScriptTests(unittest.TestCase):
+    def test_source_tables_preserve_commas_and_exclude_duplicate_keys(self):
+        self.assertEqual(script_lines("10,a,b\r\n9,a\r\n9,b\nnope,foo\n11,"), {"10": "a,b"})
+        with self.assertRaisesRegex(ValueError, "anchors"):
+            checked_anchors(b"{}")
+
+    def test_match_a_retranslated_line_only_on_exact_original(self):
+        p = "common_lang/sd/event2/sub05/Ver1_30.cpk"
+        name = "30_event_text_sg.txt"
+        en = "<name=300015>Can you see it?<wait=30><keywait>"
+        jp = "<name=300015>見えますか？<wait=30><keywait>"
+        cn = "<name=200015>看得見嗎？<wait=60><keywait>"
+        old = jp.replace("300015", "200015")
+        raw = row(en)
+        people = {"300015": row("Scout", "300015")}
+        cache = {"earlier": {}, "installed": {p: {name: {"10": raw}, "30_event_teller_sg.txt": people}},
+                 "references": {p: {name: {"10": ["Do you see it?", cn]}}}}
+        refs = {"installed": {p: {name: {"10": jp}}}, "archive": {p: {name: {"10": old}}}, "prior": {}}
+        def run():
+            return generate(cache, lambda x: x.replace("見嗎", "见吗"), {}, {}, {}, anchors=refs)[0]
+        self.assertEqual(run()[raw], "<name=300015>看得见吗？<wait=30><keywait>")
+        people["200015"] = row("Other", "200015")
+        self.assertNotIn(raw, run())
+        del people["200015"]
+        refs["archive"][p][name]["10"] = old.replace("？", "！")
+        self.assertNotIn(raw, run())
+        self.assertIsNone(bind_speaker(old, jp.replace("15", "16"), cn, people))
+        self.assertIsNone(projection(en, cn))
+        self.assertIsNone(projection(en, en.replace("keywait", "page")))
+
+    def test_recap_uses_same_id_and_japanese_when_english_was_edited(self):
+        p = "common_lang/sd/event3/02/Ver1_100.cpk"
+        q = "common_lang/sd/event3/digest/Ver0_30.cpk"
+        text = "100_event_text_sg.txt"
+        recap = "30_event_text_sg.txt"
+        en = "<name=100001>Wait!<wait=30>"
+        revised = "<name=100001>Stop!<wait=50>"
+        cn = "<name=100001>等一下！<wait=30>"
+        jp = "<name=100001>待って！<wait=60>"
+        target = row(revised)
+        cache = {"earlier": {p: {text: {"10": row(en) + "^" + cn}}},
+                 "installed": {q: {recap: {"10": target}}}, "references": {}}
+        refs = {"installed": {q: {recap: {"10": jp}}}, "prior": {p: {text: {"10": jp}}}, "archive": {}}
+        def run():
+            return generate(cache, str, {}, {}, {}, anchors=refs)
+        got, status, missing = run()
+        self.assertEqual(got, {target: "<name=100001>等一下！<wait=50>"})
+        self.assertEqual(status["matched_keys"], {"recap": 1})
+        self.assertFalse(missing)
+        second = "common_lang/sd/event3/03/Ver1_100.cpk"
+        cache["earlier"][second] = {text: {"10": row(en) + "^" + cn.replace("等一下", "站住")}}
+        refs["prior"][second] = refs["prior"][p]
+        self.assertNotIn(target, run()[0])
+        refs["installed"][q][recap]["10"] = jp.replace("100001", "100002")
+        self.assertNotIn(target, run()[0])
+
+    def test_inventory_counts_positions_separately_from_keys_and_skips_internal_rows(self):
+        live = row("<name=1>Over here!")
+        tables = {"map_text_sg.txt": {"10": live, "11": row("test", "11"), "12": row("...", "12")}}
+        data = {"earlier": {}, "installed": {"common_lang/sd/map/01/Ver0_1.cpk": tables,
+                                            "common_lang/sd/map/02/Ver0_2.cpk": tables}}
+        report = inventory(data, {live: "<name=1>这边！"})["map/numbered"]["text"]
+        self.assertEqual((report["distinct"], report["positions"], report["localized"]), (1, 2, 2))
+        self.assertEqual((report["internal"], report["other_input"]), (2, 2))
+
+    def test_pronouns_and_currency_avoid_lexical_and_formatting_changes(self):
+        self.assertEqual(mainland_wording("妳看著牠。<wait=50>著名，显著。２Ｇｉｌ。"),
+                         "你看着它。<wait=50>著名，显著。２金币。")
+        self.assertEqual(mainland_wording("刻著名字<note=妳>"), "刻着名字<note=妳>")
+        self.assertEqual(mainland_wording("https://example.invalid/著"), "https://example.invalid/著")

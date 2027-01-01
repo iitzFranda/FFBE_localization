@@ -1,0 +1,62 @@
+"""Inspect r54 script coverage by actual directory, independent of patch sizes."""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+import re
+
+
+CONTROL = re.compile(r"<[^<>]*>")
+LATIN = re.compile("[a-zA-Z]")
+WIDE_LATIN = re.compile("[Ａ-Ｚａ-ｚ]{3,}")
+TEST = re.compile(r"(?:test\d*|dummy|placeholder|debug|xxx|none|null|n/a|tbd|not used|aaaa|a|stop)", re.I)
+TITLE = {"FINAL FANTASY", "BRAVE EXVIUS"}
+
+
+def inventory(cache, choices):
+    groups = defaultdict(Counter)
+    occurrences = defaultdict(set)
+    packs = defaultdict(set)
+    for section in ("installed", "earlier"):
+        for path, tables in cache[section].items():
+            _, _, family, area, _ = path.split("/")
+            label = family + "/" + ("numbered" if area.isdecimal() else area)
+            for name, lines in tables.items():
+                kind = "speaker" if name.endswith("_teller_sg.txt") else "text"
+                dest = (label, kind)
+                count = groups[dest]
+                packs[dest].add(path)
+                for row in lines.values():
+                    fields = row.split("^")
+                    en = fields[1]
+                    printable = CONTROL.sub("", en).strip()
+                    if not LATIN.search(printable):
+                        count["other_input"] += 1
+                        continue
+                    if TEST.fullmatch(printable):
+                        count["internal"] += 1
+                        continue
+                    if printable in TITLE:
+                        count["brand"] += 1
+                        continue
+                    text = choices.get(row, fields[9] if len(fields) == 10 else "")
+                    count["positions"] += 1
+                    occurrences[dest].add(row)
+                    if not text or text == en:
+                        count["fallback"] += 1
+                    else:
+                        count["localized"] += 1
+                        display = CONTROL.sub("", text).strip()
+                        if LATIN.search(display) or WIDE_LATIN.search(display):
+                            count["latin_review"] += 1
+    return {label: {kind: dict(groups[label, kind], distinct=len(occurrences[label, kind]),
+                               packs=len(packs[label, kind])) for kind in ("text", "speaker")}
+            for label in sorted({label for label, _ in groups})}
+
+
+def check_numbered(report):
+    for family in ("event", "event2", "event3", "event4", "event5"):
+        rows = report[family + "/numbered"]
+        for field in ("text", "speaker"):
+            info = rows[field]
+            if not info.get("localized") or info.get("fallback"):
+                raise ValueError(f"Missing translations in {family} {field}")

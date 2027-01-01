@@ -11,7 +11,10 @@ import re
 from build_shop_catalog import digest, load
 from ffbe_cpk import to_fullwidth_display
 from prepare_story_rows import checked, document
+from prepare_script_anchors import checked_anchors
 from puzzle_scenes import EVENT, MAP, controls
+from script_matches import RECAP, archive_text, native, recap_index, recap_text
+from scene_inventory import check_numbered, inventory
 
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
@@ -218,7 +221,60 @@ def restore_tellers(cache, book):
     return chapter_edits(cache, corrected, revisions=True)
 
 
-def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None, resolutions=None):
+def mainland_wording(text):
+    """Mainland wording in dialogue only. Do not touch tags or formatted identifiers."""
+    if not re.search(r"妳|牠|著|Ｇ[Ｉｉ][Ｌｌ]", text) or "://" in text or "\\" in text:
+        return text
+    def revise(match):
+        if match[0].startswith("<"):
+            return match[0]
+        part = match[0].replace("妳", "你").replace("牠", "它")
+        part = re.sub("Ｇ[Ｉｉ][Ｌｌ]", "金币", part)
+        # Preserve 显著、卓著、著称、著名 and authorship. A name can also
+        # follow the aspect particle, as in 写着名字 or 有着名为…的事物.
+        part = re.sub("著(?=名[字为]|称呼)", "着", part)
+        return re.sub("(?<!显)(?<!卓)(?<!原)(?<!名)著(?!名|称|作|述|者)", "着", part)
+    return re.sub(r"<[^<>]*>|[^<>]+", revise, text)
+
+
+def add_matches(cache, anchors, chosen, records, conflicts, convert):
+    """Fill remaining gaps, never override an existing choice or a known conflict."""
+    index = recap_index(cache, anchors, chosen)
+    candidates, origin = {}, {}
+
+    @lru_cache(maxsize=None)
+    def valid_table(path, file):
+        return roles(cache["references"][path][file])
+
+    def render(source, translated):
+        if JAPANESE.search(translated):
+            return None
+        return clean_reference(source, translated, convert)
+
+    for row, path, _, teller, section, _, _, name in records:
+        if section != "installed" or teller or row in chosen or row in conflicts:
+            continue
+        key, en = row.split("^", 2)[:2]
+        if RECAP.fullmatch(path):
+            current = native(anchors["installed"].get(path, {}), name, key)
+            text = recap_text(index, current, key, en)
+            source = "recap"
+        else:
+            text = archive_text(cache, anchors, path, name, key, en, render, valid_table)
+            source = "same_original"
+        if (text and applicable(en, text) and controls(en) == controls(text)
+                and not re.search(r"※|[Ａ-Ｚａ-ｚ]{6,}", body(text))):
+            add_reference(candidates, row, text)
+            origin[row] = source
+    for row, value in candidates.items():
+        if value is not None:
+            chosen[row] = value
+        else:
+            del origin[row]
+    return origin
+
+
+def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None, resolutions=None, anchors=None):
     puzzles = puzzles or {}
     chapters = chapters or {}
     resolutions = resolutions or {}
@@ -227,6 +283,7 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
     chosen = {}
     conflicts = set()
     missing = {}
+    wording = set()
     used = set()
     records = []
     for section in ("earlier", "installed"):
@@ -239,8 +296,11 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
                 for key, row in lines.items():
                     cols = row.split("^")
                     en = cols[1]
+                    polish = None
                     if section == "earlier" and cols[9] and cols[9] != en and row not in chapters:
-                        continue
+                        polish = None if teller else mainland_wording(cols[9])
+                        if not polish or polish == cols[9] or not applicable(en, polish):
+                            continue
                     plain = body(en)
                     puzzle = EVENT.fullmatch(path) and not teller and digest(row) in puzzles
                     hidden = teller and plain == "???"
@@ -253,7 +313,10 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
                     norm = canonical(en)
                     mark = ("teller:" if teller else "line:") + digest(en)
                     source, text = exact.get((path, name, key, norm), ("", None))
-                    if authored:
+                    if polish:
+                        source, text = "wording", polish
+                        wording.add(row)
+                    elif authored:
                         source, text = "chapter", chapters[row]
                     elif puzzle:
                         source, text = "dollhouse", puzzles[digest(row)]
@@ -287,9 +350,7 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
                                 text = text.replace(*typo)
                         if chosen.setdefault(row, text) != text:
                             conflicts.add(row)
-                    else:
-                        missing.setdefault(mark, [en, []])[1].append([path, name, key])
-                    records.append((row, path, group, teller, section, source, mark))
+                    records.append((row, path, group, teller, section, source, mark, name))
     if used != edits.keys():
         raise ValueError("Unmatched scene amendments: " + ", ".join(sorted(edits.keys() - used)))
     if puzzle_rows != puzzles.keys():
@@ -310,30 +371,44 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
         raise ValueError("Unmatched reviewed conflict")
     if not chapters.keys() <= chosen.keys():
         raise ValueError("Missing or conflicting authored chapter text")
+    added = add_matches(cache, anchors, chosen, records, conflicts, convert) if anchors else {}
+    for row, text in chosen.items():
+        revised = mainland_wording(text)
+        if revised != text:
+            if hard(revised) != hard(text) or controls(revised) != controls(text):
+                raise ValueError("Unexpected control change while normalizing a line")
+            chosen[row] = revised
+            wording.add(row)
     totals = Counter()
     by_source, by_group = Counter(), defaultdict(Counter)
     paths = set()
-    for row, path, group, teller, section, source, mark in records:
+    for row, path, group, teller, section, source, mark, name in records:
         totals["candidate_rows"] += 1
         by_group[group]["candidates"] += 1
         if row not in chosen:
+            key, en = row.split("^", 2)[:2]
+            missing.setdefault(mark, [en, []])[1].append([path, name, key])
             continue
         paths.add(path)
         totals["speaker_rows" if teller else "dialogue_rows"] += 1
         totals["existing_pack_rows" if section == "earlier" else "additional_pack_rows"] += 1
-        by_source[source or "identical"] += 1
+        by_source[added.get(row) or source or "identical"] += 1
         by_group[group]["localized"] += 1
     totals["packs"] = len(paths)
     totals["distinct_rows"] = len(chosen)
     totals["ambiguous_rows"] = len(conflicts) - len(resolved)
     totals["resolved_conflicts"] = len(resolved)
     totals["authored_chapter_keys"] = len(chapters)
+    totals["matched_keys"] = dict(Counter(added.values()))
+    totals["mainland_wording"] = len(wording)
     return chosen, dict(totals, by_source=by_source, by_group=by_group), missing
 
 
-def build(cache, destination):
+def build(cache, destination, anchors=None):
     from opencc import OpenCC
     material = json.loads(checked(cache.read_bytes()))
+    companion = anchors or cache.with_name("r54-anchors.cache")
+    scripts = json.loads(checked_anchors(companion.read_bytes()))
     chapters = restore_tellers(material, load(LOCALE / "restore-tellers.json"))
     stats_by_file = {"restore-tellers.json": len(chapters)}
     edited = LOCALE / "revisions"
@@ -346,9 +421,13 @@ def build(cache, destination):
     data, stats, missing = generate(material, OpenCC("t2s").convert, load(LOCALE / "speaker-names.json"),
                                     load(LOCALE / "scene-edits.json"), load(LOCALE / "official-field.json"),
                                     load(LOCALE / "dollhouse-lines.json"), chapters,
-                                    load(LOCALE / "scene-resolutions.json"))
+                                    load(LOCALE / "scene-resolutions.json"), scripts)
     stats["authored_files"] = stats_by_file
+    report = inventory(material, data)
+    check_numbered(report)
     destination.mkdir(exist_ok=True, parents=True)
+    (destination / "scene-inventory.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf8")
     (destination / "scene-rows.json").write_bytes(document(data))
     (destination / "scene-coverage.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf8")
@@ -359,6 +438,7 @@ def build(cache, destination):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--anchors", type=Path, help="Verified original scripts (default alongside --cache)")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(build(args.cache, args.output), ensure_ascii=False))
+    print(json.dumps(build(args.cache, args.output, args.anchors), ensure_ascii=False))

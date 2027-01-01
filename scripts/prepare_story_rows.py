@@ -57,7 +57,7 @@ def script_tables(blob, reference=False):
     return tables
 
 
-def read_originals(bundle, base):
+def read_originals(bundle, base, extract=script_tables):
     installed, earlier, owner = {}, {}, {}
     with tarfile.open(base, "r:*") as source:
         for member in source:
@@ -67,7 +67,7 @@ def read_originals(bundle, base):
                 continue
             if member.name in earlier:
                 raise ValueError("Duplicate base scene: " + member.name)
-            earlier[member.name] = script_tables(source.extractfile(member).read())
+            earlier[member.name] = extract(source.extractfile(member).read())
     with ZipFile(bundle) as outer:
         # The phone import ZIP lists the separate data packages in installation
         # order. In particular a late repair supersedes an identically named CPK.
@@ -87,7 +87,7 @@ def read_originals(bundle, base):
         for package, paths in groups.items():
             with outer.open(package) as raw, ZipFile(raw) as inner:
                 for path in sorted(paths, key=lambda p: inner.getinfo("native/" + p).header_offset):
-                    tables = script_tables(inner.read("native/" + path))
+                    tables = extract(inner.read("native/" + path))
                     if tables:
                         installed[path] = tables
     return installed, earlier
