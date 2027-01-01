@@ -14,6 +14,7 @@ class ConditionTests(unittest.TestCase):
         expected = ("著名剧作家编著的名著，战功卓著，疗效显著。穿着者持有着名为"
                     "「剑」的武器。<color=1>你让它麻痹了。</color>{妳}%1$s"
                     "配合着使用。莫古力量与莫古力卫队。")
+        self.assertEqual(simplified_prose("臭名昭著、恶名昭着、土着蛮族"), "臭名昭著、恶名昭著、土著蛮族")
         self.assertEqual(simplified_prose("伊尔梅亚的枯萎病"), "伊鲁米亚的枯木病")
         self.assertEqual(simplified_prose(source), expected)
         self.assertEqual(simplified_prose(expected), expected)
