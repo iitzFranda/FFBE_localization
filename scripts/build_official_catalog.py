@@ -19,7 +19,7 @@ from ffbe_cpk import to_fullwidth_display
 from ffbe_utils import FILE_PAT, get_latest_files, load_manifest_cache_from_paths
 from prepare_official_inputs import TABLE_SCOPE
 from official_terms import equivalent_descriptions, normalize_names
-from r54_display import additions, panel_labels
+from r54_display import additions, canonical_actors, panel_labels
 
 
 LOCALE = Path(__file__).resolve().parents[1] / "locales/zh-CN"
@@ -522,11 +522,13 @@ def run(args, convert):
     more.update({k: t for k, t in panels.items() if k not in master})
     output.update(panels)
     reviewed = {}
-    for topic in ("dollhouse",):
+    for topic in ("dollhouse", "quests", "monsters", "monster-skills", "events", "rewards", "challenges"):
         labels = additions(english, output.keys() | prior.keys(), load(LOCALE / f"r54-{topic}.json"))
         reviewed[topic] = len(labels)
         more.update(labels)
         output.update(labels)
+    actors = canonical_actors(english, output)
+    output.update(actors)
     active = output | prior
     missing = {key for key, value in english_ui.items() if key not in protected and key not in patches
                and visible(value) and re.search(r"[a-zA-Z]{2,}", TAG.sub("", value))}
@@ -545,6 +547,7 @@ def run(args, convert):
         "quest_page_keys": len(quest_pages["en"]), "quest_corrections": len(corrections),
         "panel_labels": len(panels),
         "r54_reviewed": reviewed,
+        "npc_unit_names": len(actors),
         "mainland_help": len(help_rows), "area_names": len(extra),
         "regional_corrections": len(regional), "terminology": terms, "mainland_prose": len(descriptions),
         "prior_master_changes": sum(output[k] != value for k, value in master.items()),

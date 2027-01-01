@@ -70,7 +70,8 @@ def clean_reference(english, translated, convert):
     parts = re.split(r"(<[^<>]*>)", translated)
     clean = "".join(line if i % 2 else to_fullwidth_display(convert(line)) for i, line in enumerate(parts))
     # Repeated 的 is a source typo in some labels. 目的的 is grammatical.
-    return re.sub("(?<!目)的的", "的", clean).replace("啊ー啊", "啊——啊")
+    clean = re.sub("(?<!目)的的", "的", clean).replace("啊ー啊", "啊——啊")
+    return clean.replace("米莉埃塔", "米莉耶塔").replace("阿乌露", "奥尔")
 
 
 def roles(table):

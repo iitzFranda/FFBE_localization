@@ -17,18 +17,26 @@ PANEL_COST = {
 }
 PANEL_LABEL = re.compile(r"MST_PANEL_QUEST_(?:NAME|DES|MOOGLE_TEXT|SCHEDULE_NAME|SCHEDULE_DES)_\d+"
                          r"|MST_ITEM_NAME_120900186[89]")
+NPC_UNITS = {
+    "MST_NPC_NAME_100024800": ("MST_UNIT_NAME_100028404", "Milietta"),
+    "MST_NPC_NAME_100028100": ("MST_UNIT_NAME_100030305", "Owl"),
+}
 DISPLAY = re.compile(
     r"MST_(?:(?:MISSION|DUNGEONS|AREA|NPC|MONSTER|MONSTER_SKILL|MONSTERDICTIONARY|STORY|STORYSUB"
     r"|LAND|TOWN|RECIPE_BOOK|BEAST|QUEST|BEASTSKILL)_NAME|CHALLENGE_(?:NAME|COND_INFO_DETAIL|REWARD_DETAIL)"
     r"|CAPTURE_INFO|(?:MONSTERDICTIONARY|MATERIA)_(?:SHORT|LONG)DESCRIPTION|BEASTSKILL_DESCRIPTION"
     r"|SEASON_EVENT_(?:ABILITY_(?:TYPE_)?(?:NAME|DESCRIPTION)|NAME|DESCRIPTION)"
     r"|EMBLEM_ITEM(?:_EXPLAIN)?|RULE_(?:COND|DESC|UNIT_DES|NAME)|QUESTSUB_(?:NAME|STORY|TARGET_PARAM|GOAL_DETAIL)"
-    r"|DAILY_QUEST_DETAIL)_\d+[A-Z]?"
+    r"|DAILY_QUEST_DETAIL|MONSTERPARTDICTIONARY_NAME|MONSTER_PARTS_BREAK_DESCRIPTION"
+    r"|MORALE_BEFORE_BATTLE_RULE|TELEPO_NAME)_\d+[A-Z]?"
+    r"|MST_ARCHIVE_NAME_AWARD_(?:ARENA|COLOSSEUM|EXPLOIT|QUEST)_TROPHY_CNT"
 )
 
 
 def numbers(text):
     clean = re.sub(r"<[^>]*>", "", normalize("NFKC", text))
+    # The four Dark Visions ranks include the month in words in English.
+    clean = clean.replace("November 2024", "11 2024")
     # Join only thousands groups. A list such as 1,2 must never turn into 12.
     clean = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", clean)
     return Counter(re.findall(r"\d+", clean))
@@ -56,6 +64,18 @@ def additions(english, occupied, reviewed):
             raise ValueError("Changed numeric data: " + key)
         result[key] = text
     return result
+
+
+def canonical_actors(english, localized):
+    """Use the display name players can find on the required unit's detail page."""
+    out = {}
+    for key, (unit, name) in NPC_UNITS.items():
+        if english.get(key) != name or english.get(unit) != name or not localized.get(unit):
+            raise ValueError("Review the NPC and unit pairing: " + key)
+        if localized.get(key) != localized[unit]:
+            check_label(key, name, localized[unit])
+            out[key] = localized[unit]
+    return out
 
 
 def panel_labels(english, localized, reviewed):
