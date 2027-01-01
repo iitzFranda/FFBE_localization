@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import tarfile
 from zipfile import ZipFile
 
 from ffbe_cpk import _TocParser, decomp_crilayla, iter_sg_records, patch_cpk_sg_zh_cn_column, to_fullwidth_display
@@ -72,6 +73,49 @@ def patch_map(blob, labels):
     if tables(result) != before or map_script(result) != script:
         raise ValueError("Unexpected puzzle map changes")
     return result, filled
+
+
+def checked_prompts(path, table, cached, labels):
+    """Read the real tenth column, including prompts with no source English."""
+    seen, values = set(), {}
+    if not cached:
+        raise ValueError("Missing map text in snapshot: " + path)
+    for record, _ in iter_sg_records(table.decode("utf-8-sig")):
+        fields = record.split("^")
+        key = fields[0]
+        if len(fields) != 10 or not key.isdecimal() or key in seen:
+            raise ValueError(f"Unexpected puzzle output layout at {path}:{key}")
+        seen.add(key)
+        if fields[9] != labels.get(key, fields[1]):
+            raise ValueError(f"Stale puzzle translation at {path}:{key}")
+        if bool(fields[1]) != (key in cached):
+            raise ValueError(f"Changed puzzle source at {path}:{key}")
+        if fields[1]:
+            if cached.get(key) != "^".join(fields[:9]):
+                raise ValueError(f"Changed puzzle source at {path}:{key}")
+            if key in labels:
+                values[key] = fields[9]
+    if not seen.issuperset(labels) or not seen.issuperset(cached):
+        raise ValueError("Incomplete puzzle map: " + path)
+    return values
+
+
+def packed_prompts(story, cache, specs):
+    """An r54 source snapshot intentionally excludes the eight translated maps."""
+    result = {}
+    with tarfile.open(story, "r:*") as archive:
+        for member in archive:
+            path = member.name
+            if not MAP.fullmatch(path):
+                continue
+            if not member.isfile() or path in result or path not in specs:
+                raise ValueError("Unexpected puzzle map: " + path)
+            table = tables(archive.extractfile(member).read())[TABLE]
+            result[path] = checked_prompts(path, table, cache["installed"][path][TABLE],
+                                           specs[path]["labels"])
+    if len(specs) != 8 or result.keys() != specs.keys():
+        raise ValueError("Missing puzzle maps in story archive")
+    return result
 
 
 def map_additions(bundle, specs):

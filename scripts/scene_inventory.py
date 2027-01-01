@@ -26,7 +26,8 @@ def layout_check(path, key, en):
     return key in LAYOUT_CHECKS and en.startswith(LAYOUT_CHECKS[key])
 
 
-def inventory(cache, choices):
+def inventory(cache, choices, *, packed_maps=None):
+    packed_maps = packed_maps or {}
     groups = defaultdict(Counter)
     occurrences = defaultdict(set)
     packs = defaultdict(set)
@@ -53,10 +54,19 @@ def inventory(cache, choices):
                         count["brand"] += 1
                         continue
                     text = choices.get(row, fields[9] if len(fields) == 10 else "")
+                    if name == "map_text_sg.txt" and key in packed_maps.get(path, {}):
+                        if text and text != packed_maps[path][key]:
+                            raise ValueError(f"Conflicting puzzle labels at {path}:{key}")
+                        text = packed_maps[path][key]
+                        count["packed_puzzle"] += 1
                     count["positions"] += 1
                     occurrences[dest].add(row)
                     if not text or text == en:
                         count["fallback"] += 1
+                        # Retain scene labels (including OP, ED and map codes)
+                        # in the fallback total, but expose their separate count.
+                        if name == "map_text_sg.txt" and re.fullmatch(r"120\d{3}", key):
+                            count["map_label_fallback"] += 1
                     else:
                         count["localized"] += 1
                         display = CONTROL.sub("", text).strip()

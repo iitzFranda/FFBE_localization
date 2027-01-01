@@ -1,6 +1,9 @@
 import unittest
 
-from build_scene_rows import ELLE_REPLIES, check_quiz_colors, corrected_source, digest, generate, mainland_wording
+from build_scene_rows import (
+    ELLE_REPLIES, chapter_edits, check_quiz_colors, corrected_source, digest, generate, mainland_wording,
+)
+from puzzle_scenes import TABLE, checked_prompts
 from prepare_script_anchors import checked_anchors, script_lines
 from scene_inventory import check_story_events, inventory, layout_check
 from script_matches import bind_speaker, projection
@@ -18,6 +21,55 @@ class OriginalScriptTests(unittest.TestCase):
         for bad in ("绿：乙<br>红：甲<br>蓝：丙", "红：甲<br>蓝：丙", "红：甲绿：乙蓝：丙"):
             with self.assertRaisesRegex(ValueError, "quiz"):
                 check_quiz_colors(en, bad)
+
+    def test_map_quiz_cannot_reorder_or_merge_answer_colors(self):
+        path = "common_lang/sd/map4/SP7/Ver0_5165010100.cpk"
+        src = row("Green: Gold<br>Blue: Silver<keywait>")
+        cache = {"earlier": {}, "installed": {path: {TABLE: {"10": src}}}}
+        book = {path: {"10": [digest(src), "绿：金<br>蓝：银<keywait>"]}}
+        self.assertEqual(chapter_edits(cache, book)[src], book[path]["10"][1])
+        book[path]["10"][1] = "蓝：银<br>绿：金<keywait>"
+        with self.assertRaisesRegex(ValueError, "quiz"):
+            chapter_edits(cache, book)
+
+    def test_map_pagination_keeps_page_breaks_waits_and_parameter(self):
+        path = "common_lang/sd/map/SP/Ver31_221010310.cpk"
+        src = row("One. Two.<keywait><page><br><keywait><page>Three <param=4>.")
+        cache = {"earlier": {}, "installed": {path: {TABLE: {"10": src}}}}
+        text = "一。<keywait><page><br>二。<keywait><page>三。<param=4>"
+        for v in (text, text.replace("<page>", "", 1), text.replace("param=4", "param=3"),
+                  text.replace("<keywait><page>", "<page><keywait>", 1)):
+            book = {path: {"10": [digest(src), v]}}
+            if v == text:
+                self.assertEqual(chapter_edits(cache, book), {src: text})
+            else:
+                with self.assertRaisesRegex(ValueError, "controls"):
+                    chapter_edits(cache, book)
+
+    def test_puzzle_inventory_reads_actual_tenth_column_by_path_and_table(self):
+        path = "common_lang/sd/map/SP4/Ver13_3033010100.cpk"
+        source, empty = row("First?"), row("", "11")
+        other = row("OP", "120001")
+        cached = {"10": source, "120001": other}
+        labels = {"10": "第一个？", "11": "第二个？"}
+        blob = (source + "^第一个？\r\n" + empty + "^第二个？\r\n" + other + "^OP").encode()
+        actual = checked_prompts(path, blob, cached, labels)
+        self.assertEqual(actual, {"10": "第一个？"})
+        archive = {"earlier": {}, "installed": {path: {TABLE: cached, "map_teller_sg.txt": {"10": source}},
+                                               path.replace("13_", "12_"): {TABLE: cached}}}
+        report = inventory(archive, {}, packed_maps={path: actual})["map/SP4"]
+        self.assertEqual(report["text"]["localized"], 1)
+        self.assertEqual(report["text"]["packed_puzzle"], 1)
+        self.assertEqual(report["text"]["fallback"], 3)
+        self.assertEqual(report["text"]["map_label_fallback"], 2)
+        self.assertEqual(report["speaker"]["fallback"], 1)
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            inventory(archive, {source: "另一个？"}, packed_maps={path: actual})
+        for damage in (blob.replace(b"First", b"Worst"), blob.replace("第二个".encode(), b""),
+                       blob.splitlines()[0], blob + b"\n" + blob, source.encode(),
+                       blob.replace(b"First?", b"")):
+            with self.assertRaises(ValueError):
+                checked_prompts(path, damage, cached, labels)
 
     def test_story_event_check_includes_tellers_and_separate_map_recaps(self):
         for label in ("event/SPR1", "event3/SPR55", "event4/SPR62", "map/digest", "event3/digest"):

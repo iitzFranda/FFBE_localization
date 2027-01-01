@@ -12,7 +12,7 @@ from build_shop_catalog import digest, load
 from ffbe_cpk import to_fullwidth_display
 from prepare_story_rows import checked, document
 from prepare_script_anchors import checked_anchors
-from puzzle_scenes import EVENT, MAP, controls
+from puzzle_scenes import EVENT, MAP, controls, packed_prompts
 from script_matches import RECAP, archive_text, native, recap_index, recap_text
 from scene_inventory import check_numbered, check_story_events, inventory
 from r54_display import simplified_prose
@@ -222,7 +222,7 @@ def chapter_edits(cache, book, *, revisions=False):
             # Validate the approved display source, including pinned repairs,
             # then allow only discretionary line wrapping.
             en = corrected_source(expected, fields[1])
-            if "/event/SP2/" in path or "/event4/SP7/" in path:
+            if any(p in path for p in ("/event/SP2/", "/event4/SP7/", "/map4/SP7/")):
                 check_quiz_colors(en, text)
             if broken(en) or not applicable(en, text) or controls(en) != controls(text):
                 raise ValueError(f"Unexpected chapter controls or display text at {path}:{key}")
@@ -441,7 +441,7 @@ def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None
     return chosen, dict(totals, by_source=by_source, by_group=by_group), missing
 
 
-def build(cache, destination, anchors=None):
+def build(cache, destination, anchors=None, story=None):
     from opencc import OpenCC
     material = json.loads(checked(cache.read_bytes()))
     companion = anchors or cache.with_name("r54-anchors.cache")
@@ -460,7 +460,9 @@ def build(cache, destination, anchors=None):
                                     load(LOCALE / "dollhouse-lines.json"), chapters,
                                     load(LOCALE / "scene-resolutions.json"), scripts)
     stats["authored_files"] = stats_by_file
-    report = inventory(material, data)
+    prompts = packed_prompts(story or destination / "official-story.tar", material,
+                             load(LOCALE / "dollhouse-maps.json"))
+    report = inventory(material, data, packed_maps=prompts)
     check_numbered(report)
     check_story_events(report)
     destination.mkdir(exist_ok=True, parents=True)
@@ -477,6 +479,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--anchors", type=Path, help="Verified original scripts (default alongside --cache)")
+    parser.add_argument("--story", type=Path, help="Verified official-story.tar (default inside --output)")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(build(args.cache, args.output, args.anchors), ensure_ascii=False))
+    print(json.dumps(build(args.cache, args.output, args.anchors, args.story), ensure_ascii=False))
