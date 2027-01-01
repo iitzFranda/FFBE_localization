@@ -1,7 +1,8 @@
 import unittest
 
 from build_scene_rows import (
-    LOCALE, applicable, canonical, clean_reference, digest, generate, hard, load, roles
+    LOCALE, applicable, canonical, chapter_edits, clean_reference, corrected_source,
+    digest, generate, hard, load, roles
 )
 from prepare_story_rows import checked, select_members
 from puzzle_scenes import MAP, validate_answer
@@ -16,6 +17,40 @@ def shelf(data):
 
 
 class StoryText(unittest.TestCase):
+    def test_chapter_requires_exact_table_source_and_unchanged_actions(self):
+        path = "common_lang/sd/event5/01/Ver1_100.cpk"
+        name = "100_event_text_sg.txt"
+        sentence = row("10", "<name=1>Are you<br>there?<wait=40><keywait>")
+        cn = "<name=1>在吗？<wait=40><keywait>"
+        cache = shelf({path: {name: {"10": sentence}}})
+        def book(text=cn, source=sentence, route=path):
+            return {route: {"10": [digest(source), text]}}
+        edits = chapter_edits(cache, book())
+        got, stats, _ = generate(cache, str, {}, {}, {}, chapters=edits)
+        self.assertEqual(got, {sentence: cn})
+        self.assertEqual(stats["by_source"], {"chapter": 1})
+        self.assertEqual(stats["authored_chapter_keys"], 1)
+        for invalid in (book(source=sentence + "^"), book(route=path.replace("/01/", "/../")),
+                        book(route=path.replace("Ver1", "Ver2")),
+                        book(cn.replace("40", "50")), book(cn.replace("<name=1>", "<name=2>")),
+                        book(cn.replace("<keywait>", "")), book(cn.replace("？", "?"))):
+            with self.assertRaises(ValueError):
+                chapter_edits(cache, invalid)
+        previous = sentence + "^已有翻译"
+        cache["installed"][path][name]["10"] = previous
+        with self.assertRaisesRegex(ValueError, "already"):
+            chapter_edits(cache, book(source=previous))
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            generate(shelf({}), str, {}, {}, {}, chapters=edits)
+
+    def test_pause_recovery_does_not_change_unreviewed_sources(self):
+        malformed = "<wait=50<speed=4>"
+        self.assertEqual(corrected_source("932d492e91d550c3", malformed), "<wait=50><speed=4>")
+        self.assertEqual(corrected_source("unrelated", malformed), malformed)
+        with self.assertRaisesRegex(ValueError, "damaged"):
+            corrected_source("932d492e91d550c3", malformed * 2)
+        self.assertEqual(corrected_source("efdee8ad4cc0d461", "<wait-30>"), "<wait=30>")
+
     def test_same_title_different_scripts_and_language_gaps(self):
         en = "<name=300101><br>I’m here!<wait=60><keywait>"
         live = row("100011", en, en)

@@ -125,8 +125,71 @@ def references(cache, convert):
     return exact, inside, names
 
 
-def generate(cache, convert, speakers, edits, field, puzzles=None):
+# Keys are the SHA-256 prefixes of the complete r54 source rows. Correct only
+# the display copy. The lookup key and the English fallback keep the original.
+PAUSE_TYPOS = {
+    "d62e6ceab0252259": ("<wait-20>", "<wait=20>"),
+    "efdee8ad4cc0d461": ("<wait-30>", "<wait=30>"),
+    "7d91ed83f0c42847": ("<wait110>", "<wait=110>"),
+    "a7aa32e8f7e5ca13": ("<wait120>", "<wait=120>"),
+    "e4b851b74646f82d": ("<wait40>", "<wait=40>"),
+    "58eb7b4d72ef31e6": ("<wait40>", "<wait=40>"),
+    "18a966d9b6e7d8d2": ("<wait100>", "<wait=100>"),
+    "b1c1083726e8b9a9": ("<wait0=110>", "<wait=110>"),
+}
+BROKEN_BRACKETS = {
+    "201c32423cb291e7": ("<wait=60 ", "<wait=60> "),
+    "932d492e91d550c3": ("<wait=50<", "<wait=50><"),
+    "084450f4e9413aa6": ("<wait=30<", "<wait=30><"),
+    "e49b61a886d28181": ("<With ", "With "),
+    "3b1f374db5d526b7": ("<wait=30>>", "<wait=30>"),
+    "d0444581a9d71ed6": ("<wait=60<", "<wait=60><"),
+    "f5a886b28a051708": ("<wait=60<", "<wait=60><"),
+    "b87e3a7ae02425e9": ("<wait=60<", "<wait=60><"),
+    "e074535d7b195631": ("<wait=45<", "<wait=45><"),
+}
+
+
+def corrected_source(key, en):
+    repair = PAUSE_TYPOS.get(key) or BROKEN_BRACKETS.get(key)
+    if not repair:
+        return en
+    if en.count(repair[0]) != 1:
+        raise ValueError("Review damaged source marker: " + key)
+    return en.replace(*repair)
+
+
+def chapter_edits(cache, book):
+    """Anchor authored lines to one pack, table, row ID and all source columns."""
+    result = {}
+    for path, entries in book.items():
+        m = re.fullmatch(r"common_lang/sd/(map|event)[2-5]?/[0-9]+/Ver[0-9]+_([0-9]+)\.cpk", path)
+        if not m:
+            raise ValueError("Unexpected chapter path: " + path)
+        name = "map_text_sg.txt" if m[1] == "map" else m[2] + "_event_text_sg.txt"
+        tables = cache["installed"].get(path, cache["earlier"].get(path, {}))
+        original = tables.get(name, {})
+        for key, (expected, text) in entries.items():
+            row = original.get(key)
+            if not row or digest(row) != expected:
+                raise ValueError(f"Review source for {path}:{key}")
+            fields = row.split("^")
+            if (len(fields) not in (7, 8, 9, 10) or fields[0] != key or not fields[1]
+                    or (len(fields) == 10 and fields[9] not in ("", fields[1]))):
+                raise ValueError(f"Chapter row already has a translation: {path}:{key}")
+            # Retain the speaker, speed, timing and interaction commands. Only
+            # discretionary word wrapping may differ from the original line.
+            en = corrected_source(expected, fields[1])
+            if broken(en) or not applicable(en, text) or controls(en) != controls(text):
+                raise ValueError(f"Unexpected chapter controls or display text at {path}:{key}")
+            if result.setdefault(row, text) != text:
+                raise ValueError(f"Duplicate row with different translations at {path}:{key}")
+    return result
+
+
+def generate(cache, convert, speakers, edits, field, puzzles=None, chapters=None):
     puzzles = puzzles or {}
+    chapters = chapters or {}
     puzzle_rows = set()
     exact, inside, names = references(cache, lru_cache(maxsize=60000)(convert))
     chosen = {}
@@ -149,15 +212,18 @@ def generate(cache, convert, speakers, edits, field, puzzles=None):
                     plain = body(en)
                     puzzle = EVENT.fullmatch(path) and not teller and digest(row) in puzzles
                     hidden = teller and plain == "???"
-                    if not puzzle and not hidden and (
+                    authored = not teller and row in chapters
+                    if not puzzle and not hidden and not authored and (
                             not plain or FILLER.fullmatch(plain) or not re.search(r"[a-zA-Z]", plain)):
                         continue
-                    if len(row.encode("utf8")) > 65535 or broken(en):
+                    if len(row.encode("utf8")) > 65535 or (not authored and broken(en)):
                         continue
                     norm = canonical(en)
                     mark = ("teller:" if teller else "line:") + digest(en)
                     source, text = exact.get((path, name, key, norm), ("", None))
-                    if puzzle:
+                    if authored:
+                        source, text = "chapter", chapters[row]
+                    elif puzzle:
                         source, text = "dollhouse", puzzles[digest(row)]
                         puzzle_rows.add(digest(row))
                         # Letter puzzles intentionally retain their individual kana.
@@ -177,11 +243,16 @@ def generate(cache, convert, speakers, edits, field, puzzles=None):
                         source, text = "same_name", names[en]
                     elif not text and digest(en) in field:
                         source, text = "field", field[digest(en)]
-                    if text and not puzzle and not applicable(en, text):
-                        if source in ("review", "speaker"):
+                    source_text = corrected_source(digest(row), en) if authored else en
+                    if text and not puzzle and not applicable(source_text, text):
+                        if source in ("review", "speaker", "chapter"):
                             raise ValueError("Invalid reviewed scene row: " + mark)
                         text = None
                     if text:
+                        if not authored and "<wait" in en:
+                            typo = PAUSE_TYPOS.get(digest(row))
+                            if typo:
+                                text = text.replace(*typo)
                         if chosen.setdefault(row, text) != text:
                             conflicts.add(row)
                     else:
@@ -193,6 +264,8 @@ def generate(cache, convert, speakers, edits, field, puzzles=None):
         raise ValueError("Unknown Dollhouse line: " + ", ".join(sorted(puzzles.keys() - puzzle_rows)))
     for key in conflicts:
         del chosen[key]
+    if not chapters.keys() <= chosen.keys():
+        raise ValueError("Missing or conflicting authored chapter text")
     totals = Counter()
     by_source, by_group = Counter(), defaultdict(Counter)
     paths = set()
@@ -209,15 +282,24 @@ def generate(cache, convert, speakers, edits, field, puzzles=None):
     totals["packs"] = len(paths)
     totals["distinct_rows"] = len(chosen)
     totals["ambiguous_rows"] = len(conflicts)
+    totals["authored_chapter_keys"] = len(chapters)
     return chosen, dict(totals, by_source=by_source, by_group=by_group), missing
 
 
 def build(cache, destination):
     from opencc import OpenCC
     material = json.loads(checked(cache.read_bytes()))
+    chapters, stats_by_file = {}, {}
+    for file in sorted((LOCALE / "chapters").glob("*.json")):
+        rows = chapter_edits(material, load(file))
+        for key, value in rows.items():
+            if chapters.setdefault(key, value) != value:
+                raise ValueError("Inconsistent chapter translations in " + file.name)
+        stats_by_file[file.stem] = len(rows)
     data, stats, missing = generate(material, OpenCC("t2s").convert, load(LOCALE / "speaker-names.json"),
                                     load(LOCALE / "scene-edits.json"), load(LOCALE / "official-field.json"),
-                                    load(LOCALE / "dollhouse-lines.json"))
+                                    load(LOCALE / "dollhouse-lines.json"), chapters)
+    stats["authored_files"] = stats_by_file
     destination.mkdir(exist_ok=True, parents=True)
     (destination / "scene-rows.json").write_bytes(document(data))
     (destination / "scene-coverage.json").write_text(
